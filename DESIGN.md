@@ -136,7 +136,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 **The Un Solo Fieltro Rule.** Hay un único color de acento y una única acción principal por pantalla. Si dos elementos compiten por el Verde fieltro, uno sobra.
 
-**The Contorno Negro Rule.** Las piezas de ambos bandos tienen el contorno negro, así que ninguna casilla puede ser muy oscura, aunque el fondo lo sea. Piezas y marcas mantienen al menos 3:1 con las dos casillas; `e2e/design.spec.ts` lo comprueba.
+**The Contorno Negro Rule.** Las piezas de ambos bandos tienen el contorno negro, así que ninguna casilla puede ser muy oscura, aunque el fondo lo sea. Piezas y marcas mantienen al menos 3:1 con las dos casillas; `e2e/design.spec.ts` lo comprueba. Con colores forzados (el contraste alto del sistema), el tablero conserva los suyos y el resto de la página adopta los del usuario.
 
 **The Sin Rojo Rule.** Un error no introduce otro color: se distingue por un borde más grueso y por el texto en negrita.
 

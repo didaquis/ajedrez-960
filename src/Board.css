@@ -66,6 +66,16 @@
   background: var(--square-dark);
 }
 
+/*
+ * Las piezas son imágenes y conservan sus colores en el modo de contraste alto
+ * del sistema. Las casillas, sus marcas y las flechas también tienen que
+ * conservarlos: sobre un fondo negro, las piezas negras no se verían.
+ */
+.board tbody td,
+.castling-arrows {
+  forced-color-adjust: none;
+}
+
 /* Mantiene cuadradas las casillas, también las vacías. */
 .board tbody td::before {
   display: block;

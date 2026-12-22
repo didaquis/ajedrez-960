@@ -166,29 +166,50 @@ test('la página 404 cumple WCAG 2.1 AA', async ({ page }) => {
   expect(violations).toEqual([]);
 });
 
-test('las piezas y las marcas del enroque contrastan con las casillas', async ({
-  page,
-}) => {
-  await page.goto('/518');
-  await page.getByRole('radio', { name: 'Enroque corto' }).check();
+for (const { name, media } of [
+  { name: 'con los colores de la web', media: {} },
+  {
+    name: 'con colores forzados oscuros',
+    media: { forcedColors: 'active', colorScheme: 'dark' },
+  },
+  {
+    name: 'con colores forzados claros',
+    media: { forcedColors: 'active', colorScheme: 'light' },
+  },
+] as const) {
+  test(`las piezas y las marcas del enroque contrastan con las casillas ${name}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia(media);
+    await page.goto('/518');
+    await page.getByRole('radio', { name: 'Enroque corto' }).check();
 
-  // a8 es blanca y b8, negra.
-  const squares = [
-    await colorOf(page, 'tbody td:nth-of-type(1)', 'background-color'),
-    await colorOf(page, 'tbody td:nth-of-type(2)', 'background-color'),
-  ];
-  const marks = [
-    await colorOf(page, '.mark-from', 'border-top-color', '::before'),
-    await colorOf(page, '.mark-to', 'border-top-color', '::after'),
-    await colorOf(page, '.castling-arrow', 'stroke'),
-  ];
+    // a8 es blanca y b8, negra.
+    const lightSquare = await colorOf(
+      page,
+      'tbody td:nth-of-type(1)',
+      'background-color',
+    );
+    const darkSquare = await colorOf(
+      page,
+      'tbody td:nth-of-type(2)',
+      'background-color',
+    );
+    const marks = [
+      await colorOf(page, '.mark-from', 'border-top-color', '::before'),
+      await colorOf(page, '.mark-to', 'border-top-color', '::after'),
+      await colorOf(page, '.castling-arrow', 'stroke'),
+      await colorOf(page, '.castling-arrows marker', 'fill'),
+    ];
 
-  for (const square of squares) {
-    // Las piezas de ambos bandos tienen el contorno negro.
-    for (const drawing of [BLACK, ...marks]) {
-      expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
-        MIN_GRAPHIC_CONTRAST,
-      );
+    expect(lightSquare).not.toEqual(darkSquare);
+    for (const square of [lightSquare, darkSquare]) {
+      // Las piezas de ambos bandos tienen el contorno negro.
+      for (const drawing of [BLACK, ...marks]) {
+        expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
+          MIN_GRAPHIC_CONTRAST,
+        );
+      }
     }
-  }
-});
+  });
+}
