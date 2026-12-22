@@ -78,7 +78,7 @@ test('con el texto al doble de tamaño nada se corta ni se sale en el móvil', a
     360,
   );
   const overflowing = await page
-    .locator('h1, h2, button, label, p')
+    .locator('h1, h2, button, label, p:not(.visually-hidden)')
     .evaluateAll((elements) =>
       elements
         .filter((element) => element.scrollWidth > element.clientWidth)
@@ -94,7 +94,13 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
   await page.goto('/518');
 
   await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
-  for (const name of ['Anterior', 'Sortear', 'Siguiente', 'Ver posición']) {
+  for (const name of [
+    'Anterior',
+    'Sortear',
+    'Siguiente',
+    'Ver posición',
+    'Girar el tablero',
+  ]) {
     await expect(page.getByRole('button', { name })).toBeInViewport({
       ratio: 1,
     });

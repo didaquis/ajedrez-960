@@ -45,7 +45,11 @@ export const texts = {
   previousPosition: 'Anterior',
   nextPosition: 'Siguiente',
   drawPosition: 'Sortear',
-  boardFromWhite: 'Tablero visto desde las blancas',
+  flipBoard: 'Girar el tablero',
+  boardSeenFrom: {
+    white: 'Tablero visto desde las blancas',
+    black: 'Tablero visto desde las negras',
+  },
   viewPicker: 'Ver en el tablero',
   views: {
     initial: 'Inicial',

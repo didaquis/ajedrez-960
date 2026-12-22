@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import './Board.css';
 import { type Castling, firstRankAfter } from './castling';
 import { CastlingArrows } from './CastlingArrows';
@@ -12,7 +13,14 @@ import {
 } from './position';
 import { texts } from './texts';
 
-const RANKS = [8, 7, 6, 5, 4, 3, 2, 1];
+/** Filas y columnas en el orden en que se ven, de arriba abajo y de izquierda a derecha. */
+const LAYOUTS: Record<
+  Color,
+  { ranks: readonly number[]; files: readonly BoardFile[] }
+> = {
+  white: { ranks: [8, 7, 6, 5, 4, 3, 2, 1], files: FILES },
+  black: { ranks: [1, 2, 3, 4, 5, 6, 7, 8], files: [...FILES].reverse() },
+};
 
 interface PlacedPiece {
   color: Color;
@@ -25,11 +33,11 @@ function pieceAt(
   firstRank: readonly (FirstRankPiece | undefined)[],
   hasPawns: boolean,
   rank: number,
-  fileIndex: number,
+  file: BoardFile,
 ): PlacedPiece | undefined {
   const color = rank <= 2 ? 'white' : 'black';
   if (rank === 1 || rank === 8) {
-    const piece = firstRank[fileIndex];
+    const piece = firstRank[FILES.indexOf(file)];
     return piece && { color, piece };
   }
   if (hasPawns && (rank === 2 || rank === 7)) {
@@ -61,26 +69,34 @@ interface BoardProps {
   positionNumber: number;
   /** Enroque cuyo resultado se muestra; sin él, se ve la posición inicial. */
   castling: Castling | undefined;
+  /** Bando que queda abajo. */
+  orientation: Color;
 }
 
 /**
  * Es una tabla para que un lector de pantalla pueda recorrer las casillas y
  * anuncie la coordenada de cada una.
  */
-export function Board({ positionNumber, castling }: BoardProps) {
+export function Board({ positionNumber, castling, orientation }: BoardProps) {
+  const nameId = useId();
+  const { ranks, files } = LAYOUTS[orientation];
   const firstRank = castling
     ? firstRankAfter(castling)
     : firstRankOf(positionNumber);
 
   return (
     <div className="board">
-      <table aria-label={texts.boardFromWhite}>
+      {/* Da nombre a la tabla y, como región activa, anuncia cada giro. */}
+      <p id={nameId} className="visually-hidden" aria-live="polite">
+        {texts.boardSeenFrom[orientation]}
+      </p>
+      <table aria-labelledby={nameId}>
         {/* Los encabezados van primero en el documento para que se asocien a sus
           columnas; el CSS los coloca debajo del tablero. */}
         <thead>
           <tr>
             <td />
-            {FILES.map((file) => (
+            {files.map((file) => (
               <th key={file} scope="col">
                 {file}
               </th>
@@ -88,11 +104,11 @@ export function Board({ positionNumber, castling }: BoardProps) {
           </tr>
         </thead>
         <tbody>
-          {RANKS.map((rank) => (
+          {ranks.map((rank) => (
             <tr key={rank}>
               <th scope="row">{rank}</th>
-              {FILES.map((file, fileIndex) => {
-                const placed = pieceAt(firstRank, !castling, rank, fileIndex);
+              {files.map((file) => {
+                const placed = pieceAt(firstRank, !castling, rank, file);
                 const mark = castling && markAt(castling, rank, file);
                 return (
                   <td key={file}>
@@ -117,7 +133,7 @@ export function Board({ positionNumber, castling }: BoardProps) {
         </tbody>
       </table>
       {castling && (
-        <CastlingArrows castling={castling} files={FILES} ranks={RANKS} />
+        <CastlingArrows castling={castling} files={files} ranks={ranks} />
       )}
     </div>
   );
