@@ -45,8 +45,11 @@ export const texts = {
       'Ajedrez 960, con las ocho piezas blancas de una posición inicial en su primera fila.',
   },
   position: (positionNumber: number) => `Posición ${String(positionNumber)}`,
-  invalidUrl:
-    'Esa dirección no corresponde a ninguna posición. Te mostramos una al azar.',
+  notFound: {
+    pageTitle: 'Página no encontrada · Ajedrez 960',
+    heading: 'Esta dirección no corresponde a ninguna posición',
+    validNumbers: 'Las posiciones van de la 0 a la 959.',
+  },
   positionNumber: 'Número de posición',
   showPosition: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',

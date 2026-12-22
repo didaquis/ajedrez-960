@@ -56,10 +56,22 @@ a {
   line-height: 1;
 }
 
-.notice {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius);
-  background: var(--accent-soft);
+/* La página 404: una sola columna, también en escritorio. */
+.not-found {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  max-width: calc(var(--panel-width) + 2 * var(--space-3));
+  margin-inline: auto;
+  padding: var(--space-3);
+}
+
+.not-found-heading {
+  font-size: var(--text-title);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 /* Cada grupo de controles es un hijo directo. */
@@ -100,6 +112,10 @@ a {
   .layout > .board {
     grid-row: 1 / -1;
     grid-column: 1;
+  }
+
+  .not-found {
+    padding-block: var(--space-5);
   }
 
   .controls {

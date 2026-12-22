@@ -1,29 +1,35 @@
 import { useEffect, useState } from 'react';
-import { type OpenedPosition, openPosition, pathOf } from './position-url';
+import { pathOf, positionNumberAt } from './position-url';
 
-interface PositionNavigation extends OpenedPosition {
+interface PositionNavigation {
+  /** `undefined` si la URL no corresponde a ninguna posición. */
+  positionNumber: number | undefined;
   /** Muestra otra posición y añade una entrada al historial. */
   goTo: (positionNumber: number) => void;
 }
 
 /** Posición que se muestra, sincronizada con la URL y el historial del navegador. */
 export function usePosition(): PositionNavigation {
-  const [opened, setOpened] = useState(() =>
-    openPosition(window.location.pathname),
+  const [positionNumber, setPositionNumber] = useState(() =>
+    positionNumberAt(window.location.pathname),
   );
 
   // Sustituye la entrada del historial en lugar de añadir otra: así «atrás» no
-  // vuelve a una URL que llevaría de nuevo a una posición al azar.
+  // vuelve a una URL que llevaría de nuevo a una posición al azar. Una URL no
+  // válida se conserva.
   useEffect(() => {
-    const path = pathOf(opened.positionNumber);
+    if (positionNumber === undefined) {
+      return;
+    }
+    const path = pathOf(positionNumber);
     if (window.location.pathname !== path) {
       window.history.replaceState(null, '', path);
     }
-  }, [opened]);
+  }, [positionNumber]);
 
   useEffect(() => {
     const showCurrentUrl = () => {
-      setOpened(openPosition(window.location.pathname));
+      setPositionNumber(positionNumberAt(window.location.pathname));
     };
     window.addEventListener('popstate', showCurrentUrl);
     return () => {
@@ -31,13 +37,13 @@ export function usePosition(): PositionNavigation {
     };
   }, []);
 
-  const goTo = (positionNumber: number) => {
+  const goTo = (picked: number) => {
     // Elegir la que ya se muestra no es un cambio: repetiría la entrada.
-    if (positionNumber !== opened.positionNumber) {
-      window.history.pushState(null, '', pathOf(positionNumber));
+    if (picked !== positionNumber) {
+      window.history.pushState(null, '', pathOf(picked));
     }
-    setOpened({ positionNumber, invalidUrl: false });
+    setPositionNumber(picked);
   };
 
-  return { ...opened, goTo };
+  return { positionNumber, goTo };
 }

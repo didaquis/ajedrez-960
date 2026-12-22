@@ -10,7 +10,7 @@ export const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
 
 export type BoardFile = (typeof FILES)[number];
 
-const POSITION_COUNT = 960;
+export const POSITION_COUNT = 960;
 
 /** Las diez formas de repartir dos caballos en cinco casillas libres, en el orden de Scharnagl. */
 const KNIGHT_PLACEMENTS = [

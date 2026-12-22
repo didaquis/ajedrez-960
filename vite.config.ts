@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import type { HtmlTagDescriptor, Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { netlifyRedirects } from './src/netlify-redirects.ts';
 import { previewImage } from './src/preview-image.ts';
 import { texts } from './src/texts.ts';
 
@@ -59,6 +60,17 @@ function pageMetadata(): Plugin {
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'netlify-redirects',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: '_redirects',
+          source: netlifyRedirects(),
+        });
+      },
+    },
     pageMetadata(),
     VitePWA({
       // El registro es un script aparte y no `virtual:pwa-register`, que

@@ -12,8 +12,10 @@
       ":(exclude)*.test.*" ":(exclude).github"
   '''
 
-# Las rutas como /518 no son ficheros: las resuelve la aplicación.
+# Las rutas como /518 no son ficheros: tienen su regla en `_redirects`, que se
+# genera al compilar y se evalúa antes que esta. Cualquier otra ruta que no sea
+# un fichero no existe, y la aplicación muestra la página 404.
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404

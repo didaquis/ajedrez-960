@@ -142,7 +142,7 @@ test('un lector de pantalla anuncia la nueva orientación', () => {
   expect(region).toHaveAttribute('aria-live', 'polite');
 });
 
-test('/ muestra una posición al azar, sin aviso, y la pone en la URL', () => {
+test('/ muestra una posición al azar y la pone en la URL', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   const entries = window.history.length;
 
@@ -154,20 +154,81 @@ test('/ muestra una posición al azar, sin aviso, y la pone en la URL', () => {
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
 });
 
-test.each(['/1200', '/960', '/-1', '/abc', '/5.5', '/0518', '/518/abc'])(
-  '%s no es válida: avisa y muestra una posición al azar',
-  (path) => {
-    vi.spyOn(Math, 'random').mockReturnValue(0);
+test('/index.html equivale a la portada', () => {
+  vi.spyOn(Math, 'random').mockReturnValue(0);
 
+  openAt('/index.html');
+
+  expect(screen.getByText('Posición 0')).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/0');
+});
+
+const notFoundHeading = () =>
+  screen.getByRole('heading', {
+    level: 2,
+    name: 'Esta dirección no corresponde a ninguna posición',
+  });
+
+test.each(['/1200', '/960', '/-1', '/abc', '/5.5', '/0518', '/518/abc'])(
+  '%s no es válida: muestra la página 404 y conserva la URL',
+  (path) => {
     openAt(path);
 
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Esa dirección no corresponde a ninguna posición. Te mostramos una al azar.',
-    );
-    expect(screen.getByText('Posición 0')).toBeInTheDocument();
-    expect(window.location.pathname).toBe('/0');
+    expect(notFoundHeading()).toBeInTheDocument();
+    expect(document.title).toBe('Página no encontrada · Ajedrez 960');
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(window.location.pathname).toBe(path);
+    // En la primera carga el foco no se mueve.
+    expect(document.body).toHaveFocus();
   },
 );
+
+test('en la página 404, «Sortear» lleva a una posición y el foco pasa a su titular', () => {
+  vi.spyOn(Math, 'random').mockReturnValue(0);
+  openAt('/abc');
+  const entries = window.history.length;
+
+  press('Sortear');
+
+  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+    'Posición 0',
+  );
+  expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
+  expect(document.title).toBe('Ajedrez 960: posiciones iniciales de Chess960');
+  expect(window.location.pathname).toBe('/0');
+  expect(window.history).toHaveLength(entries + 1);
+});
+
+test('en la página 404 se puede elegir un número, y «atrás» vuelve a ella', async () => {
+  openAt('/abc');
+
+  choose('960');
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'Escribe un número entre 0 y 959',
+  );
+  expect(window.location.pathname).toBe('/abc');
+
+  choose('518');
+  expect(screen.getByText('Posición 518')).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/518');
+
+  window.history.back();
+
+  await waitFor(() => {
+    expect(notFoundHeading()).toHaveFocus();
+  });
+  expect(window.location.pathname).toBe('/abc');
+});
+
+test('al cambiar entre posiciones el foco no se mueve', () => {
+  openAt('/518');
+  const button = screen.getByRole('button', { name: 'Siguiente' });
+  button.focus();
+
+  press('Siguiente');
+
+  expect(button).toHaveFocus();
+});
 
 test('/518/ equivale a /518', () => {
   openAt('/518/');
@@ -231,14 +292,6 @@ test('«atrás» vuelve a la posición anterior', async () => {
     'torre blanca',
     'alfil blanco',
   ]);
-});
-
-test('el aviso de dirección no válida desaparece al cambiar de posición', () => {
-  openAt('/abc');
-
-  press('Siguiente');
-
-  expect(screen.queryByRole('status')).not.toBeInTheDocument();
 });
 
 test('un lector de pantalla anuncia la nueva posición completa', () => {

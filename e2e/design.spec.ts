@@ -89,6 +89,22 @@ test('con el texto al doble de tamaño nada se corta ni se sale en el móvil', a
   expect(overflowing).toEqual([]);
 });
 
+test('la página 404 cabe en el móvil, también con el texto al doble de tamaño', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/hola');
+  await page.getByRole('button', { name: 'Ver posición' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+
+  for (const fontSize of ['100%', '200%']) {
+    await page.addStyleTag({ content: `html { font-size: ${fontSize}; }` });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
+});
+
 test('en una pantalla de escritorio el tablero y los controles se ven sin desplazarse', async ({
   page,
 }) => {
@@ -146,6 +162,17 @@ for (const colorScheme of THEMES) {
           .analyze();
         expect(violations).toEqual([]);
       }
+    });
+
+    test('la página 404 cumple WCAG 2.1 AA', async ({ page }) => {
+      await page.goto('/hola');
+      await page.getByRole('button', { name: 'Ver posición' }).click();
+      await expect(page.getByRole('alert')).toBeVisible();
+
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      expect(violations).toEqual([]);
     });
 
     test('las piezas y las marcas del enroque contrastan con las casillas', async ({
