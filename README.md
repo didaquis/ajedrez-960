@@ -4,7 +4,7 @@ Generador de posiciones iniciales de Chess960. Aplicación estática hecha con V
 
 ## Requisitos
 
-Node.js 22 (versión indicada en `.nvmrc`) o 24.
+Node.js 22.22.2 o posterior de la rama 22 (la que usa `.nvmrc`), o 24.15.0 o posterior de la rama 24.
 
 ## Arrancar
 

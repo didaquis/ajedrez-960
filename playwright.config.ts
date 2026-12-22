@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env.CI);
-const baseURL = 'http://localhost:4173';
+const port = 4173;
+const baseURL = `http://localhost:${String(port)}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -16,7 +17,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // Los tests se ejecutan contra la versión compilada, la misma que se publica.
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    command: `npm run build && npm run preview -- --port ${String(port)} --strictPort`,
     url: baseURL,
     reuseExistingServer: false,
   },
