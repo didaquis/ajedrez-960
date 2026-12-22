@@ -107,7 +107,7 @@ La pantalla se mira de reojo mientras se colocan piezas de verdad, así que tien
 - Un solo tono, el verde del fieltro, en fondo, grises, casillas y acento.
 - Solo tema oscuro, con un tablero claro que destaca sobre él.
 - Una familia tipográfica y dos grosores.
-- Superficies planas: línea y tono, nunca sombra.
+- Superficies planas: línea y tono en lugar de sombra.
 - El significado nunca depende solo del color.
 
 ## Colors
@@ -180,11 +180,11 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ## Elevation & Depth
 
-No hay sombras, ni degradados, ni desenfoques. La profundidad se expresa con el tono (tablero claro sobre fondo oscuro) y con la línea. El único apilamiento ocurre dentro del tablero: las piezas van sobre las casillas, y las marcas y flechas del enroque, sobre las piezas.
+Hoy no hay sombras, ni degradados, ni desenfoques. La profundidad se expresa con el tono (tablero claro sobre fondo oscuro) y con la línea. El único apilamiento ocurre dentro del tablero: las piezas van sobre las casillas, y las marcas y flechas del enroque, sobre las piezas.
 
 ### Named Rules
 
-**The Fieltro Plano Rule.** Nunca se usan sombras. Si un elemento necesita destacar, se le da más tamaño, más espacio, una línea o un cambio de tono.
+**The Fieltro Plano Rule.** Lo que está en la página es plano: si necesita destacar, se le da más tamaño, más espacio, una línea o un cambio de tono. Solo un elemento que flote sobre ella, como un diálogo o un menú, puede llevar una sombra discreta.
 
 ## Shapes
 
@@ -237,7 +237,7 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 
 ### Don't:
 
-- **Don't** usar sombras, degradados, brillos ni desenfoques.
+- **Don't** usar sombras, degradados, brillos ni desenfoques como decoración. Solo un elemento que flote sobre la página, como un diálogo o un menú, puede llevar una sombra discreta.
 - **Don't** meter los controles en tarjetas ni añadir insignias o iconos decorativos.
 - **Don't** acercarse a una plataforma de ajedrez: ni paneles densos, ni barras laterales, ni relojes, ni estadísticas.
 - **Don't** recurrir al ajedrez de lujo: ni madera, ni dorados, ni texturas, ni serifas ornamentales.

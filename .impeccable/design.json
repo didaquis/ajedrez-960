@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T19:53:24.881Z",
+  "generatedAt": "2026-12-22T19:58:09.062Z",
   "title": "Design System: Ajedrez 960",
   "extensions": {
     "colorMeta": {
@@ -261,7 +261,7 @@
       "Un solo tono, el verde del fieltro, en fondo, grises, casillas y acento.",
       "Solo tema oscuro, con un tablero claro que destaca sobre él.",
       "Una familia tipográfica y dos grosores.",
-      "Superficies planas: línea y tono, nunca sombra.",
+      "Superficies planas: línea y tono en lugar de sombra.",
       "El significado nunca depende solo del color."
     ],
     "rules": [
@@ -302,7 +302,7 @@
       },
       {
         "name": "The Fieltro Plano Rule",
-        "body": "Nunca se usan sombras. Si un elemento necesita destacar, se le da más tamaño, más espacio, una línea o un cambio de tono.",
+        "body": "Lo que está en la página es plano: si necesita destacar, se le da más tamaño, más espacio, una línea o un cambio de tono. Solo un elemento que flote sobre ella, como un diálogo o un menú, puede llevar una sombra discreta.",
         "section": "elevation"
       }
     ],
@@ -315,7 +315,7 @@
       "Do teñir cualquier gris nuevo con el tono del fieltro."
     ],
     "donts": [
-      "Don't usar sombras, degradados, brillos ni desenfoques.",
+      "Don't usar sombras, degradados, brillos ni desenfoques como decoración. Solo un elemento que flote sobre la página, como un diálogo o un menú, puede llevar una sombra discreta.",
       "Don't meter los controles en tarjetas ni añadir insignias o iconos decorativos.",
       "Don't acercarse a una plataforma de ajedrez: ni paneles densos, ni barras laterales, ni relojes, ni estadísticas.",
       "Don't recurrir al ajedrez de lujo: ni madera, ni dorados, ni texturas, ni serifas ornamentales.",
@@ -327,6 +327,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "77bcdd89dbe95991308fcabd9abf857e7683300d9a179a3aa84e3597df556c32"
+    "digest": "e65f3078198f6277862931a14db678218a3774404793cc4e8da7b19d8d266aa1"
   }
 }
