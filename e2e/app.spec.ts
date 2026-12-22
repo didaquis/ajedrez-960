@@ -4,7 +4,6 @@ import { expectPosition } from './board';
 test('al abrir la URL de una posición se ve su tablero', async ({ page }) => {
   await page.goto('/518');
 
-  await expect(page).toHaveTitle('Ajedrez 960');
   await expect(
     page.getByRole('heading', { level: 1, name: 'Ajedrez 960' }),
   ).toBeVisible();
@@ -32,10 +31,15 @@ test('una dirección no válida muestra la página 404 y «atrás» funciona al 
   await page.goto('/hola');
   await expect(heading).toBeVisible();
   await expect(page).toHaveURL('/hola');
+  await expect(page).toHaveTitle('Página no encontrada · Ajedrez 960');
+  await expect(page.locator('head > title, body > title')).toHaveCount(1);
 
   await page.getByRole('button', { name: 'Sortear' }).click();
   await expect(page).toHaveURL(/\/\d{1,3}$/);
   await expect(page.getByRole('table')).toBeVisible();
+  await expect(page).toHaveTitle(
+    'Ajedrez 960: posiciones iniciales de Chess960',
+  );
 
   await page.goBack();
   await expect(page).toHaveURL('/hola');

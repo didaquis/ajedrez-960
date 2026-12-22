@@ -63,6 +63,18 @@ El service worker guarda la aplicación entera en la primera visita. Cuando se p
 
 Están todos en `src/texts.ts`. Los componentes los importan de ahí.
 
+## Vista previa de los enlaces
+
+El título, la descripción y los metadatos para compartir se escriben en el HTML al compilar (`vite.config.ts`), con los textos de `src/texts.ts`. Son los mismos en todas las rutas.
+
+La imagen es `public/vista-previa.png`. Se genera con los colores, la tipografía y las piezas de la web, y hay que repetirlo a mano si cambian:
+
+```sh
+npm run preview-image
+```
+
+Usa el navegador de los tests end-to-end, que tiene que estar instalado.
+
 ## Diseño
 
 Los colores, la tipografía y el espaciado son variables de `src/tokens.css`, con el tema claro y el oscuro. El color de fondo se repite en `index.html` y en el manifiesto (`vite.config.ts`), que no pueden leer variables de CSS.

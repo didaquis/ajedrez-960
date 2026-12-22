@@ -29,7 +29,6 @@ export function PositionPage({
 
   return (
     <>
-      <title>{texts.appName}</title>
       <main className="layout">
         <h1 className="app-name">{texts.appName}</h1>
         {/* Región activa para que un lector de pantalla anuncie cada cambio. */}
