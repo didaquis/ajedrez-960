@@ -49,6 +49,7 @@ npm run preview  # sirve dist/ en local
 La web está en <https://ajedrez960.netlify.app>. Netlify compila y publica cada cambio que llega a `main`, con la configuración de `netlify.toml`. No espera a la CI: conviene fusionar solo las PR que la tengan en verde.
 
 - **Vista previa**: cada PR tiene la suya, en una URL pública que Netlify enlaza en la propia PR.
+- **Direcciones**: al compilar se genera `dist/_redirects`, con una regla por posición. Las demás direcciones responden con el código 404. `npm run preview` no aplica estas reglas y siempre responde 200: el código se comprueba en la vista previa de la PR.
 - **Créditos**: el plan gratuito da 300 al mes y cada despliegue a producción gasta 15. Si se agotan, la web se pausa hasta el mes siguiente. Por eso no se publica cuando solo cambian la documentación, los tests o la CI.
 - **Volver a una versión anterior**: en Netlify, en «Deploys», se elige un despliegue anterior y se pulsa «Publish deploy».
 

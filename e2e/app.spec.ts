@@ -22,6 +22,30 @@ test('«atrás» no se queda atrapado en la portada', async ({ page }) => {
   await expect(page.getByText('Posición 518')).toBeVisible();
 });
 
+test('una dirección no válida muestra la página 404 y «atrás» funciona al llegar y al salir', async ({
+  page,
+}) => {
+  const heading = page.getByRole('heading', {
+    name: 'Esta dirección no corresponde a ninguna posición',
+  });
+  await page.goto('/518');
+  await page.goto('/hola');
+  await expect(heading).toBeVisible();
+  await expect(page).toHaveURL('/hola');
+
+  await page.getByRole('button', { name: 'Sortear' }).click();
+  await expect(page).toHaveURL(/\/\d{1,3}$/);
+  await expect(page.getByRole('table')).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL('/hola');
+  await expect(heading).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL('/518');
+  await expectPosition(page, 518);
+});
+
 test('la licencia de las piezas se publica con la web', async ({ page }) => {
   await page.goto('/518');
   await page.getByRole('link', { name: 'licencia BSD' }).click();

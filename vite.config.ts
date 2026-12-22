@@ -1,11 +1,23 @@
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import { netlifyRedirects } from './src/netlify-redirects.ts';
 import { texts } from './src/texts.ts';
 
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'netlify-redirects',
+      apply: 'build',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: '_redirects',
+          source: netlifyRedirects(),
+        });
+      },
+    },
     VitePWA({
       // El registro es un script aparte y no `virtual:pwa-register`, que
       // recargaría la página mientras se está usando.

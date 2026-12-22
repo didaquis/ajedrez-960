@@ -37,8 +37,11 @@ function describeMustBeFree(files: readonly BoardFile[]): string {
 export const texts = {
   appName: 'Ajedrez 960',
   position: (positionNumber: number) => `Posición ${String(positionNumber)}`,
-  invalidUrl:
-    'Esa dirección no corresponde a ninguna posición. Te mostramos una al azar.',
+  notFound: {
+    pageTitle: 'Página no encontrada · Ajedrez 960',
+    heading: 'Esta dirección no corresponde a ninguna posición',
+    validNumbers: 'Las posiciones van de la 0 a la 959.',
+  },
   positionNumber: 'Número de posición',
   showPosition: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',

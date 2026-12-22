@@ -1,10 +1,4 @@
-import { isPositionNumber, randomPositionNumber } from './position';
-
-export interface OpenedPosition {
-  positionNumber: number;
-  /** La URL no era ni la portada ni la de una posición. */
-  invalidUrl: boolean;
-}
+import { isPositionNumber, randomPositionNumber } from './position.ts';
 
 export function pathOf(positionNumber: number): string {
   return `/${String(positionNumber)}`;
@@ -15,15 +9,20 @@ export function urlOf(positionNumber: number): string {
   return new URL(pathOf(positionNumber), window.location.origin).href;
 }
 
-/** Posición que corresponde a una ruta; al azar si la ruta no indica ninguna válida. */
-export function openPosition(path: string): OpenedPosition {
+/**
+ * Posición que corresponde a una ruta: al azar en la portada y `undefined` si
+ * la ruta no es válida.
+ */
+export function positionNumberAt(path: string): number | undefined {
+  // `/index.html` es un fichero que existe, así que el servidor también lo
+  // sirve como portada.
+  if (path === '/' || path === '/index.html') {
+    return randomPositionNumber();
+  }
+
   // Sin ceros a la izquierda, para que cada posición tenga una sola URL. La
   // barra final se admite porque algunos servidores la añaden.
   const digits = /^\/(0|[1-9]\d*)\/?$/.exec(path)?.[1];
   const positionNumber = Number(digits);
-
-  if (isPositionNumber(positionNumber)) {
-    return { positionNumber, invalidUrl: false };
-  }
-  return { positionNumber: randomPositionNumber(), invalidUrl: path !== '/' };
+  return isPositionNumber(positionNumber) ? positionNumber : undefined;
 }

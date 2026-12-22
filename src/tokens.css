@@ -40,6 +40,7 @@
   --font: 'Schibsted Grotesk', system-ui, sans-serif;
   --text-small: 0.875rem;
   --text-body: 1rem;
+  --text-title: clamp(1.25rem, 8.5vw, 1.75rem);
   --text-display: clamp(2rem, 15.5vw, 3.75rem);
   --weight-body: 400;
   --weight-strong: 600;
