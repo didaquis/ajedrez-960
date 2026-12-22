@@ -64,7 +64,7 @@ test('elegir un número, avanzar, sortear y volver atrás', async ({ page }) => 
   await expect(page).toHaveURL('/958');
   await expect(page.getByText('Posición 958')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await page.getByRole('button', { name: 'Posición 959' }).click();
   await expect(page).toHaveURL('/959');
   await expect(page.getByText('Posición 959')).toBeVisible();
 
@@ -95,7 +95,7 @@ test('ver un enroque y volver a la vista inicial al cambiar de posición', async
   await expect(pieces).toHaveCount(6);
   await expect(page).toHaveURL('/518');
 
-  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await page.getByRole('button', { name: 'Posición 519' }).click();
   await expect(page.getByRole('radio', { name: 'Inicial' })).toBeChecked();
   await expect(pieces).toHaveCount(32);
 });
@@ -122,7 +122,7 @@ test('girar el tablero con el teclado y mantenerlo al cambiar de posición', asy
     page.getByRole('row', { name: /^1/ }).getByRole('cell').first(),
   ).not.toHaveCSS('background-color', dark);
 
-  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await page.getByRole('button', { name: 'Posición 519' }).click();
   await expect(page).toHaveURL('/519');
   await expect(
     page.getByRole('table', { name: 'Tablero visto desde las negras' }),

@@ -112,9 +112,9 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
 
   await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
   for (const name of [
-    'Anterior',
+    'Posición 517',
     'Sortear',
-    'Siguiente',
+    'Posición 519',
     'Ver posición',
     'Girar el tablero',
     'Copiar enlace',
@@ -175,7 +175,12 @@ for (const { width, height } of [
 
     const board = page.getByRole('table');
     await expect(board).toBeInViewport({ ratio: 1 });
-    for (const name of ['Anterior', 'Sortear', 'Siguiente', 'Ver posición']) {
+    for (const name of [
+      'Posición 517',
+      'Sortear',
+      'Posición 519',
+      'Ver posición',
+    ]) {
       await expect(page.getByRole('button', { name })).toBeInViewport({
         ratio: 1,
       });

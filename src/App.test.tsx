@@ -167,7 +167,7 @@ test('el título de la página dice qué posición se muestra', () => {
   openAt('/518');
   expect(document.title).toBe('Posición 518 · Ajedrez 960');
 
-  press('Siguiente');
+  press('Posición 519');
   expect(document.title).toBe('Posición 519 · Ajedrez 960');
 });
 
@@ -230,10 +230,10 @@ test('en la página 404 se puede elegir un número, y «atrás» vuelve a ella',
 
 test('al cambiar entre posiciones el foco no se mueve', () => {
   openAt('/518');
-  const button = screen.getByRole('button', { name: 'Siguiente' });
+  const button = screen.getByRole('button', { name: 'Posición 519' });
   button.focus();
 
-  press('Siguiente');
+  press('Posición 519');
 
   expect(button).toHaveFocus();
 });
@@ -246,15 +246,32 @@ test('/518/ equivale a /518', () => {
 });
 
 test.each([
-  ['Siguiente', '/518', 519],
-  ['Siguiente', '/959', 0],
-  ['Anterior', '/518', 517],
-  ['Anterior', '/0', 959],
-])('«%s» desde %s lleva a la posición %i', (button, path, expected) => {
+  ['/518', 517, 519],
+  ['/959', 958, 0],
+  ['/0', 959, 1],
+])('en %s, los botones contiguos muestran %i y %i', (path, previous, next) => {
+  openAt(path);
+
+  const steps = [previous, next].map((target) =>
+    screen.getByRole('button', { name: `Posición ${String(target)}` }),
+  );
+
+  expect(steps.map((button) => button.textContent)).toEqual([
+    String(previous),
+    String(next),
+  ]);
+});
+
+test.each([
+  ['/518', 519],
+  ['/959', 0],
+  ['/518', 517],
+  ['/0', 959],
+])('desde %s se pasa a la posición contigua %i', (path, expected) => {
   openAt(path);
   const entries = window.history.length;
 
-  press(button);
+  press(`Posición ${String(expected)}`);
 
   expect(screen.getByText(`Posición ${String(expected)}`)).toBeInTheDocument();
   expect(window.location.pathname).toBe(`/${String(expected)}`);
@@ -273,8 +290,8 @@ test('«Sortear» muestra otra posición y la pone en la URL', () => {
 
 test('«atrás» vuelve a la posición anterior', async () => {
   openAt('/518');
-  press('Siguiente');
-  press('Siguiente');
+  press('Posición 519');
+  press('Posición 520');
 
   window.history.back();
 
@@ -296,7 +313,7 @@ test('un lector de pantalla anuncia la nueva posición completa', () => {
   openAt('/518');
   const heading = screen.getByRole('heading', { level: 2 });
 
-  press('Siguiente');
+  press('Posición 519');
 
   // El anuncio exige que cambie el contenido de la misma región, no que se cree otra.
   expect(screen.getByRole('heading', { level: 2 })).toBe(heading);
@@ -376,7 +393,7 @@ test('el aviso de número no válido desaparece al cambiar de posición', () => 
   openAt('/518');
   choose('1200');
 
-  press('Siguiente');
+  press('Posición 519');
 
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(numberField()).toHaveValue('');
@@ -575,7 +592,7 @@ test('al cambiar de posición se vuelve a la vista «Inicial»', async () => {
   openAt('/518');
   show('Enroque corto');
 
-  press('Siguiente');
+  press('Posición 519');
   expect(screen.getByRole('radio', { name: 'Inicial' })).toBeChecked();
   expect(piecesInRank('2')).toEqual(Array(8).fill('peón blanco'));
 
@@ -603,7 +620,7 @@ test('la orientación se mantiene al cambiar de posición y no pasa a la URL', a
   expect(window.location.href).toBe(new URL('/518', window.origin).href);
   expect(window.history).toHaveLength(entries);
 
-  press('Siguiente');
+  press('Posición 519');
   expect(screen.getByText('Posición 519')).toBeInTheDocument();
   expect(coordinates()).toEqual({ ranks: '12345678', files: 'hgfedcba' });
   expect(window.location.href).toBe(new URL('/519', window.origin).href);
@@ -706,7 +723,7 @@ test('la confirmación desaparece al cambiar de posición', async () => {
   press('Copiar FEN');
   await screen.findByText('FEN copiado');
 
-  press('Siguiente');
+  press('Posición 519');
 
   expect(screen.queryByText('FEN copiado')).not.toBeInTheDocument();
 });
@@ -721,7 +738,7 @@ test('si se cambia de posición antes de terminar de copiar, no se confirma en l
   );
   openAt('/518');
   press('Copiar FEN');
-  press('Siguiente');
+  press('Posición 519');
 
   await act(async () => {
     finish();
@@ -786,7 +803,7 @@ test('una copia que termina tarde no borra la confirmación de otra posterior', 
   );
   openAt('/518');
   press('Copiar FEN');
-  press('Siguiente');
+  press('Posición 519');
   press('Copiar enlace');
   await screen.findByText('Enlace copiado');
 

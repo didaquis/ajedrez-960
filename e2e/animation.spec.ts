@@ -58,7 +58,7 @@ test('al cambiar de posición las piezas se deslizan a su nueva casilla', async 
 }) => {
   await page.goto('/518');
 
-  await clickAndFreeze(page.getByRole('button', { name: 'Siguiente' }));
+  await clickAndFreeze(page.getByRole('button', { name: 'Posición 519' }));
 
   for (const rank of [1, 8] as const) {
     expect(await shownRank(page, rank)).toBe('RNBQKBNR');
@@ -106,7 +106,7 @@ test('con las negras abajo las piezas también salen de su casilla anterior', as
   await page.goto('/518');
   await page.getByRole('button', { name: 'Girar el tablero' }).click();
 
-  await clickAndFreeze(page.getByRole('button', { name: 'Siguiente' }));
+  await clickAndFreeze(page.getByRole('button', { name: 'Posición 519' }));
 
   expect(await shownRank(page)).toBe('RNBKQBNR');
   await moveAnimationsTo(page, DURATION - 1);
@@ -117,13 +117,12 @@ test('si se interrumpe la animación las piezas siguen desde donde se ven', asyn
   page,
 }) => {
   await page.goto('/518');
-  const next = page.getByRole('button', { name: 'Siguiente' });
-  await clickAndFreeze(next);
+  await clickAndFreeze(page.getByRole('button', { name: 'Posición 519' }));
   await moveAnimationsTo(page, DURATION / 2);
   const interrupted = await shownPieces(page, 1);
   expect(interrupted.some(({ at }) => at % 1 > 0.1)).toBe(true);
 
-  await clickAndFreeze(next);
+  await clickAndFreeze(page.getByRole('button', { name: 'Posición 520' }));
 
   const resumed = await shownPieces(page, 1);
   expect(resumed.map(({ name }) => name)).toEqual(
@@ -138,7 +137,7 @@ test('girar el tablero durante la animación deja cada pieza en su casilla', asy
   page,
 }) => {
   await page.goto('/518');
-  await clickAndFreeze(page.getByRole('button', { name: 'Siguiente' }));
+  await clickAndFreeze(page.getByRole('button', { name: 'Posición 519' }));
 
   await clickAndFreeze(page.getByRole('button', { name: 'Girar el tablero' }));
 
@@ -150,7 +149,7 @@ test('pulsar muchas veces seguidas acaba en la posición correcta', async ({
 }) => {
   await page.goto('/518');
   await page
-    .getByRole('button', { name: 'Siguiente' })
+    .getByRole('button', { name: 'Posición 519' })
     .evaluate(async (button: HTMLElement) => {
       for (let i = 0; i < 9; i++) {
         button.click();
@@ -158,9 +157,10 @@ test('pulsar muchas veces seguidas acaba en la posición correcta', async ({
         await Promise.resolve();
       }
     });
-  const previous = page.getByRole('button', { name: 'Anterior' });
-  for (let i = 0; i < 8; i++) {
-    await previous.click();
+  for (let target = 526; target >= 519; target--) {
+    await page
+      .getByRole('button', { name: `Posición ${String(target)}` })
+      .click();
   }
 
   await expect(page).toHaveURL('/519');
@@ -176,7 +176,7 @@ test('sin animación si el sistema pide movimiento reducido', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/518');
 
-  await clickAndFreeze(page.getByRole('button', { name: 'Siguiente' }));
+  await clickAndFreeze(page.getByRole('button', { name: 'Posición 519' }));
 
   expect(await shownRank(page)).toBe('RNBQKNRB');
 });

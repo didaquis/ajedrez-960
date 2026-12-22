@@ -56,8 +56,6 @@ export const texts = {
   positionNumber: 'Posición de 0 a 959',
   showPosition: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',
-  previousPosition: 'Anterior',
-  nextPosition: 'Siguiente',
   drawPosition: 'Sortear',
   flipBoard: 'Girar el tablero',
   boardSeenFrom: {

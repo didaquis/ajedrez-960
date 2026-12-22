@@ -194,7 +194,7 @@ Hoy no hay sombras, ni degradados, ni desenfoques. La profundidad se expresa con
 - **Tablero:** ángulos rectos, sin marco ni separación entre casillas.
 - **Grosor de línea:** 1px en reposo, 2px en el error y el foco, 3px en la vista elegida y en la casilla de destino.
 - **Trazo:** discontinuo o continuo. En las casillas, origen o destino; en las flechas, torre o rey.
-- **Iconos:** lienzo de 24, trazo de 2 y extremos redondeados, dibujados a 1,5rem con el color del texto.
+- **Iconos:** lienzo de 24, trazo de 2 y extremos redondeados, dibujados a 1,5rem con el color del texto. Las flechas de los botones contiguos recortan el lienzo a 10 de ancho.
 
 ## Components
 
@@ -204,6 +204,7 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 
 - **Secundario** (`.button`): transparente, con borde Costura y texto Tiza en negrita. Al pasar el ratón o pulsarlo, el fondo pasa a Fieltro en sombra.
 - **Principal** (`.button-primary`): fondo y borde Verde fieltro, con Tinta sobre fieltro. No cambia al pasar el ratón y baja a una opacidad de 0,85 al pulsarlo. Solo hay uno: «Sortear».
+- **Contiguo** (`.button-step`): un botón secundario con el número de la posición a la que lleva, en cifras tabulares, y una flecha hacia su lado. Su nombre accesible es «Posición 93». No dice «Anterior», que junto a «Sortear» se entendería como volver a la que se veía antes.
 - **De icono** (`.button-icon`): cuadrado de 2,75rem, con el nombre accesible en `aria-label` y `title`. Solo se usa para girar el tablero.
 
 ### Inputs / Fields
