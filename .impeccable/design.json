@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T19:59:40.905Z",
+  "title": "Design System: Ajedrez 960",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Fieltro nocturno",
+        "canonical": "#17251f",
+        "tonalRamp": [
+          "oklch(15% 0.011 166)",
+          "oklch(26% 0.017 166)",
+          "oklch(38% 0.021 166)",
+          "oklch(50% 0.022 166)",
+          "oklch(61% 0.022 166)",
+          "oklch(73% 0.020 166)",
+          "oklch(84% 0.013 166)",
+          "oklch(95% 0.007 166)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tiza",
+        "canonical": "#e9f0ec",
+        "tonalRamp": [
+          "oklch(15% 0.005 161)",
+          "oklch(26% 0.007 161)",
+          "oklch(38% 0.009 161)",
+          "oklch(50% 0.009 161)",
+          "oklch(61% 0.009 161)",
+          "oklch(73% 0.008 161)",
+          "oklch(84% 0.005 161)",
+          "oklch(95% 0.003 161)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tiza gastada",
+        "canonical": "#a9bab1",
+        "tonalRamp": [
+          "oklch(15% 0.011 163)",
+          "oklch(26% 0.017 163)",
+          "oklch(38% 0.021 163)",
+          "oklch(50% 0.023 163)",
+          "oklch(61% 0.023 163)",
+          "oklch(73% 0.020 163)",
+          "oklch(84% 0.014 163)",
+          "oklch(95% 0.007 163)"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Costura",
+        "canonical": "#7c9287",
+        "tonalRamp": [
+          "oklch(15% 0.015 164)",
+          "oklch(26% 0.022 164)",
+          "oklch(38% 0.028 164)",
+          "oklch(50% 0.030 164)",
+          "oklch(61% 0.030 164)",
+          "oklch(73% 0.027 164)",
+          "oklch(84% 0.018 164)",
+          "oklch(95% 0.009 164)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Verde fieltro",
+        "canonical": "#86cfae",
+        "tonalRamp": [
+          "oklch(15% 0.044 164)",
+          "oklch(26% 0.066 164)",
+          "oklch(38% 0.083 164)",
+          "oklch(50% 0.087 164)",
+          "oklch(61% 0.087 164)",
+          "oklch(73% 0.079 164)",
+          "oklch(84% 0.052 164)",
+          "oklch(95% 0.026 164)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Tinta sobre fieltro",
+        "canonical": "#0d1f17",
+        "tonalRamp": [
+          "oklch(15% 0.014 164)",
+          "oklch(26% 0.022 164)",
+          "oklch(38% 0.027 164)",
+          "oklch(50% 0.029 164)",
+          "oklch(61% 0.029 164)",
+          "oklch(73% 0.026 164)",
+          "oklch(84% 0.017 164)",
+          "oklch(95% 0.009 164)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Fieltro en sombra",
+        "canonical": "#263d33",
+        "tonalRamp": [
+          "oklch(15% 0.017 165)",
+          "oklch(26% 0.026 165)",
+          "oklch(38% 0.032 165)",
+          "oklch(50% 0.034 165)",
+          "oklch(61% 0.034 165)",
+          "oklch(73% 0.031 165)",
+          "oklch(84% 0.020 165)",
+          "oklch(95% 0.010 165)"
+        ]
+      },
+      "square-light": {
+        "role": "board",
+        "displayName": "Casilla clara",
+        "canonical": "#c3d0c8",
+        "tonalRamp": [
+          "oklch(15% 0.009 159)",
+          "oklch(26% 0.013 159)",
+          "oklch(38% 0.017 159)",
+          "oklch(50% 0.018 159)",
+          "oklch(61% 0.018 159)",
+          "oklch(73% 0.016 159)",
+          "oklch(84% 0.011 159)",
+          "oklch(95% 0.005 159)"
+        ]
+      },
+      "square-dark": {
+        "role": "board",
+        "displayName": "Casilla oscura",
+        "canonical": "#6d8a7b",
+        "tonalRamp": [
+          "oklch(15% 0.020 162)",
+          "oklch(26% 0.030 162)",
+          "oklch(38% 0.038 162)",
+          "oklch(50% 0.040 162)",
+          "oklch(61% 0.040 162)",
+          "oklch(73% 0.036 162)",
+          "oklch(84% 0.024 162)",
+          "oklch(95% 0.012 162)"
+        ]
+      },
+      "board-mark": {
+        "role": "board",
+        "displayName": "Marca de enroque",
+        "canonical": "#0a3324",
+        "tonalRamp": [
+          "oklch(15% 0.026 165)",
+          "oklch(26% 0.040 165)",
+          "oklch(38% 0.050 165)",
+          "oklch(50% 0.053 165)",
+          "oklch(61% 0.053 165)",
+          "oklch(73% 0.048 165)",
+          "oklch(84% 0.032 165)",
+          "oklch(95% 0.016 165)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el número de posición."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "El titular de la página 404."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto normal, etiquetas y campos."
+      },
+      "body-strong": {
+        "displayName": "Body strong",
+        "purpose": "Botones, nombre de la web, errores y primera frase del enroque."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Coordenadas, leyendas, opciones de vista y explicaciones."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "piece-slide",
+        "value": "250ms ease-in-out",
+        "purpose": "Deslizamiento horizontal de las piezas. No se usa al girar el tablero ni con movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "two-columns",
+        "value": "(min-width: 64rem)"
+      },
+      {
+        "name": "two-columns-landscape",
+        "value": "(min-width: 50rem) and (max-height: 30rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La única acción principal de la pantalla: sortear una posición.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Sortear</button>",
+      "css": ".ds-button-primary { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); padding: var(--space-1) var(--space-3); font: var(--weight-strong) var(--text-body) / 1.5 var(--font); cursor: pointer; touch-action: manipulation; border-color: var(--accent); background: var(--accent); color: var(--on-accent); } .ds-button-primary:active { opacity: 0.85; } .ds-button-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Las demás acciones: anterior, siguiente, ver posición y copiar.",
+      "html": "<button class=\"ds-button\" type=\"button\">Siguiente</button>",
+      "css": ".ds-button { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); padding: var(--space-1) var(--space-3); font: var(--weight-strong) var(--text-body) / 1.5 var(--font); cursor: pointer; touch-action: manipulation; } .ds-button:hover, .ds-button:active { background: var(--accent-soft); } .ds-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón de icono",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Cuadrado, para girar el tablero.",
+      "html": "<button class=\"ds-button-icon\" type=\"button\" aria-label=\"Girar el tablero\" title=\"Girar el tablero\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4\" /></svg></button>",
+      "css": ".ds-button-icon { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); display: grid; place-items: center; width: var(--control-height); padding: 0; cursor: pointer; } .ds-button-icon svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-button-icon:hover, .ds-button-icon:active { background: var(--accent-soft); } .ds-button-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Número de posición, con la etiqueta siempre visible.",
+      "html": "<div class=\"ds-field-row\"><label for=\"ds-field\">Número de posición</label><input class=\"ds-field\" id=\"ds-field\" type=\"text\" inputmode=\"numeric\" /></div>",
+      "css": ".ds-field-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--ink); font: var(--weight-body) var(--text-body) / 1.2 var(--font); } .ds-field-row label { flex: 1; } .ds-field { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); width: 5rem; padding: var(--space-1) var(--space-2); font: var(--weight-body) var(--text-body) / 1.5 var(--font); font-variant-numeric: tabular-nums; } .ds-field:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo con error",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "El error se ve por el grosor del borde y el texto en negrita, sin otro color.",
+      "html": "<div class=\"ds-field-invalid-row\"><label for=\"ds-field-invalid\">Número de posición</label><input class=\"ds-field-invalid\" id=\"ds-field-invalid\" type=\"text\" value=\"960\" aria-invalid=\"true\" aria-describedby=\"ds-field-error\" /><p class=\"ds-field-error\" id=\"ds-field-error\">Escribe un número entre 0 y 959</p></div>",
+      "css": ".ds-field-invalid-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--ink); font: var(--weight-body) var(--text-body) / 1.2 var(--font); } .ds-field-invalid-row label { flex: 1; } .ds-field-invalid { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); width: 5rem; padding: var(--space-1) var(--space-2); font: var(--weight-body) var(--text-body) / 1.5 var(--font); font-variant-numeric: tabular-nums; border: 2px solid var(--ink); } .ds-field-invalid:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-field-error { flex-basis: 100%; margin: 0; font-weight: var(--weight-strong); line-height: 1.5; }"
+    },
+    {
+      "name": "Selector de vista",
+      "kind": "nav",
+      "refersTo": "view-option",
+      "description": "Grupo de botones de opción con aspecto de pestañas.",
+      "html": "<fieldset class=\"ds-view-picker\"><legend>Ver en el tablero</legend><label class=\"ds-view-option\"><input type=\"radio\" name=\"ds-view\" checked />Inicial</label><label class=\"ds-view-option\"><input type=\"radio\" name=\"ds-view\" />Enroque corto</label><label class=\"ds-view-option\"><input type=\"radio\" name=\"ds-view\" />Enroque largo</label></fieldset>",
+      "css": ".ds-view-picker { display: flex; flex-wrap: wrap; min-width: 0; margin: 0; padding: 0; border: 0; font-family: var(--font); } .ds-view-picker legend { padding: 0 0 var(--space-1); color: var(--ink-soft); font-size: var(--text-small); line-height: 1.5; } .ds-view-option { box-sizing: border-box; position: relative; display: grid; flex: 1.4 1 5rem; place-items: center; min-height: var(--control-height); padding: 0 var(--space-1) 2px; border-bottom: 1px solid var(--outline); color: var(--ink-soft); font-size: var(--text-small); line-height: 1.2; text-align: center; } .ds-view-option:first-of-type { flex: 1 1 3.5rem; } .ds-view-option:has(:checked) { padding-bottom: 0; border-bottom: 3px solid var(--accent); color: var(--ink); font-weight: var(--weight-strong); } .ds-view-option:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-view-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }"
+    },
+    {
+      "name": "Fila del tablero con enroque",
+      "kind": "custom",
+      "refersTo": "board-square-light",
+      "description": "Primera fila tras el enroque corto: origen discontinuo y destino continuo.",
+      "html": "<div class=\"ds-rank\" role=\"img\" aria-label=\"Primera fila tras el enroque corto: torre en f1 y rey en g1\"><div class=\"ds-square ds-square-dark\"><svg class=\"ds-piece\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\"><g fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5\" stroke-linecap=\"butt\"/><path d=\"M34 14l-3 3H14l-3-3\"/><path d=\"M31 17v12.5H14V17\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/><path d=\"M31 29.5l1.5 2.5h-20l1.5-2.5\"/><path d=\"M11 14h23\" fill=\"none\" stroke-linejoin=\"miter\"/></g></svg></div><div class=\"ds-square\"></div><div class=\"ds-square ds-square-dark\"></div><div class=\"ds-square\"></div><div class=\"ds-square ds-square-dark ds-mark-from\"></div><div class=\"ds-square ds-mark-to\"><svg class=\"ds-piece\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\"><g fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5\" stroke-linecap=\"butt\"/><path d=\"M34 14l-3 3H14l-3-3\"/><path d=\"M31 17v12.5H14V17\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/><path d=\"M31 29.5l1.5 2.5h-20l1.5-2.5\"/><path d=\"M11 14h23\" fill=\"none\" stroke-linejoin=\"miter\"/></g></svg></div><div class=\"ds-square ds-square-dark ds-mark-to\"><svg class=\"ds-piece\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 45 45\"><g fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22.5 11.63V6M20 8h5\" stroke-linejoin=\"miter\"/><path d=\"M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5\" fill=\"#fff\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\"/><path d=\"M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z\" fill=\"#fff\"/><path d=\"M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0\"/></g></svg></div><div class=\"ds-square ds-mark-from\"></div></div>",
+      "css": ".ds-rank { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 24rem; } .ds-square { position: relative; aspect-ratio: 1; background: var(--square-light); } .ds-square-dark { background: var(--square-dark); } .ds-piece { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-mark-from::before { position: absolute; inset: 8%; border: 2px dashed var(--board-mark); content: \"\"; } .ds-mark-to::after { box-sizing: border-box; position: absolute; inset: 0; border: 3px solid var(--board-mark); content: \"\"; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El fieltro de la pieza",
+    "overview": "El color sale del objeto que los jugadores tienen en la mano: el verde del fieltro que llevan las piezas en la base. Ese verde, muy oscurecido, es el fondo de la página; aclarado, es el único acento; y con poca saturación tiñe los grises y las casillas. Todo parece cortado de la misma tela.\n\nEl tablero es lo más grande y lo más claro de la pantalla. A su alrededor hay un titular enorme con el número de posición y unos controles discretos, dibujados con una línea fina. Es un diseño editorial y minimalista: ordena con el tamaño, el espacio y el grosor de la letra, sin adornos.\n\nLa pantalla se mira de reojo mientras se colocan piezas de verdad, así que tiene que leerse a distancia de brazo y quedarse quieta. Rechaza cuatro aspectos: la plataforma de ajedrez con paneles densos, relojes y estadísticas; el ajedrez de lujo con madera, dorados y serifas ornamentales; el videojuego con neón, brillos y degradados; y el panel SaaS genérico con tarjetas, insignias e iconos decorativos.",
+    "keyCharacteristics": [
+      "Un solo tono, el verde del fieltro, en fondo, grises, casillas y acento.",
+      "Solo tema oscuro, con un tablero claro que destaca sobre él.",
+      "Una familia tipográfica y dos grosores.",
+      "Superficies planas: línea y tono en lugar de sombra.",
+      "El significado nunca depende solo del color."
+    ],
+    "rules": [
+      {
+        "name": "The Un Solo Fieltro Rule",
+        "body": "Hay un único color de acento y una única acción principal por pantalla. Si dos elementos compiten por el Verde fieltro, uno sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contorno Negro Rule",
+        "body": "Las piezas de ambos bandos tienen el contorno negro, así que ninguna casilla puede ser muy oscura, aunque el fondo lo sea. Piezas y marcas mantienen al menos 3:1 con las dos casillas; `e2e/design.spec.ts` lo comprueba.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sin Rojo Rule",
+        "body": "Un error no introduce otro color: se distingue por un borde más grueso y por el texto en negrita.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dos Grosores Rule",
+        "body": "Solo se usan 400 y 600, aunque la fuente variable permita más.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cifras Fijas Rule",
+        "body": "Los números de posición llevan cifras tabulares, en el titular y en el campo, para que no bailen al pasar de una posición a otra.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tablero Manda Rule",
+        "body": "Nada tapa el tablero ni lo empuja fuera de la pantalla. Se ve completo desde 320 px de ancho.",
+        "section": "layout"
+      },
+      {
+        "name": "The Página Quieta Rule",
+        "body": "Un mensaje pasajero, como «Enlace copiado», tiene su línea reservada para no mover el resto.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fieltro Plano Rule",
+        "body": "Lo que está en la página es plano: si necesita destacar, se le da más tamaño, más espacio, una línea o un cambio de tono. Solo un elemento que flote sobre ella, como un diálogo o un menú, puede llevar una sombra discreta.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar las variables de `src/tokens.css` para todo color, tamaño de letra y espacio; solo quedan fuera los grosores de línea y sus ajustes.",
+      "Do reservar Verde fieltro (#86cfae) para la acción principal, la vista elegida y el foco.",
+      "Do acompañar cada diferencia de color con otra de línea, grosor o texto.",
+      "Do dar a todo lo que se pulsa al menos 2,75rem de alto.",
+      "Do comprobar cada cambio a 320 px de ancho y con el texto al 200 %.",
+      "Do teñir cualquier gris nuevo con el tono del fieltro."
+    ],
+    "donts": [
+      "Don't usar sombras, degradados, brillos ni desenfoques como decoración. Solo un elemento que flote sobre la página, como un diálogo o un menú, puede llevar una sombra discreta.",
+      "Don't meter los controles en tarjetas ni añadir insignias o iconos decorativos.",
+      "Don't acercarse a una plataforma de ajedrez: ni paneles densos, ni barras laterales, ni relojes, ni estadísticas.",
+      "Don't recurrir al ajedrez de lujo: ni madera, ni dorados, ni texturas, ni serifas ornamentales.",
+      "Don't añadir un segundo acento, tampoco rojo para los errores.",
+      "Don't oscurecer las casillas hasta que el contorno negro de las piezas baje de 3:1.",
+      "Don't animar como decoración. Una animación tiene que ayudar a entender un cambio, ser breve y desactivarse con movimiento reducido."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "24025ce3310120888eae8b2e20ce212904c2cb00221e135d30ea73114fc75d74"
+  }
+}
