@@ -65,7 +65,7 @@ Están todos en `src/texts.ts`. Los componentes los importan de ahí.
 
 ## Vista previa de los enlaces
 
-El título, la descripción y los metadatos para compartir se escriben en el HTML al compilar (`vite.config.ts`), con los textos de `src/texts.ts`. Son los mismos en todas las rutas.
+El título, la descripción y los metadatos para compartir se escriben en el HTML al compilar (`vite.config.ts`), con los textos de `src/texts.ts`. Son los mismos en todas las rutas. Al cargar, la aplicación cambia el título por el de la posición que se muestra.
 
 La imagen es `public/vista-previa.png`. Se genera con los colores, la tipografía y las piezas de la web, y hay que repetirlo a mano si cambian:
 

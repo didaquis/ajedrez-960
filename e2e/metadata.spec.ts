@@ -49,7 +49,7 @@ test('el título no se duplica al cargar la aplicación', async ({ page }) => {
   await page.goto('/518');
   await expect(page.getByText('Posición 518')).toBeVisible();
 
-  await expect(page).toHaveTitle(title);
+  await expect(page).toHaveTitle('Posición 518 · Ajedrez 960');
   await expect(page.locator('head > title, body > title')).toHaveCount(1);
 });
 

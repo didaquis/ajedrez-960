@@ -1,4 +1,4 @@
-import { type RefObject, useEffect } from 'react';
+import type { RefObject } from 'react';
 import { randomPositionNumber } from './position';
 import { PositionForm } from './PositionForm';
 import { texts } from './texts';
@@ -10,15 +10,6 @@ interface NotFoundPageProps {
 
 /** Página 404: la URL no corresponde a ninguna posición. */
 export function NotFoundPage({ headingRef, onPick }: NotFoundPageProps) {
-  // El título está en el HTML servido. Un `<title>` aquí añadiría otro, y el
-  // navegador solo hace caso del primero.
-  useEffect(() => {
-    document.title = texts.notFound.pageTitle;
-    return () => {
-      document.title = texts.page.title;
-    };
-  }, []);
-
   return (
     <main className="not-found">
       <h1 className="app-name">{texts.appName}</h1>
