@@ -33,7 +33,7 @@ export default defineConfig({
       },
       workbox: {
         // La versión nueva no espera a que se cierren las pestañas abiertas:
-        // se ve en la siguiente visita.
+        // una vez descargada, se ve en la siguiente visita.
         skipWaiting: true,
         globPatterns: ['**/*.{html,js,css,svg,txt}'],
       },

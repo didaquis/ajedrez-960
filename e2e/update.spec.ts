@@ -16,7 +16,7 @@ async function publish(version: number, outDir: string) {
   });
 }
 
-test('una versión nueva se aplica sola en la siguiente visita', async ({
+test('una versión nueva se descarga en una visita y se aplica sola en la siguiente', async ({
   context,
 }, testInfo) => {
   const outDir = testInfo.outputPath('site');

@@ -58,4 +58,4 @@ Están todos en `src/texts.ts`. Los componentes los importan de ahí.
 
 Las piezas de `src/pieces/` son obra de Colin M.L. Burnett y se usan con licencia BSD. El texto de la licencia está en `public/licencia-piezas.txt` y se publica con la web.
 
-Los iconos de `public/icons/` usan el caballo blanco de ese mismo juego.
+Los iconos de `public/icons/` usan el caballo blanco de ese mismo juego. Los PNG se exportan a partir de `icon.svg`; en `icon-maskable-512.png` y `apple-touch-icon.png` el fondo no tiene esquinas redondeadas y la pieza es más pequeña, para que quepa entera cuando el sistema recorta el icono.
