@@ -71,7 +71,7 @@ a {
   gap: var(--space-4);
 }
 
-/* A la derecha del selector de vista cabe un botón cuadrado: girar (#7). */
+/* El selector de vista y, a su derecha, el botón de girar. */
 .board-options {
   display: flex;
   align-items: end;

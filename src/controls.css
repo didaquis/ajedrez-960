@@ -27,6 +27,24 @@
   }
 }
 
+/* Cuadrado, con un icono en lugar de texto. */
+.button-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  padding: 0;
+}
+
+.button-icon svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* La acción principal: solo hay una. */
 .button-primary,
 .button-primary:hover,

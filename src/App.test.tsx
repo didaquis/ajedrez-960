@@ -69,19 +69,69 @@ test('las negras son el reflejo de las blancas', () => {
   ]);
 });
 
+/** Coordenadas en el orden en que se ven, de arriba abajo y de izquierda a derecha. */
+function coordinates() {
+  const headers = (role: 'rowheader' | 'columnheader') =>
+    screen
+      .getAllByRole(role)
+      .map((header) => header.textContent)
+      .join('');
+  return { ranks: headers('rowheader'), files: headers('columnheader') };
+}
+
 test('el tablero se ve desde las blancas, con coordenadas', () => {
   openAt('/518');
 
-  const board = screen.getByRole('table', {
-    name: 'Tablero visto desde las blancas',
-  });
-  const headers = (role: 'rowheader' | 'columnheader') =>
-    within(board)
-      .getAllByRole(role)
-      .map((header) => header.textContent);
+  expect(
+    screen.getByRole('table', { name: 'Tablero visto desde las blancas' }),
+  ).toBeInTheDocument();
+  expect(coordinates()).toEqual({ ranks: '87654321', files: 'abcdefgh' });
+});
 
-  expect(headers('rowheader').join('')).toBe('87654321');
-  expect(headers('columnheader').join('')).toBe('abcdefgh');
+test('«Girar el tablero» lo muestra desde las negras, con sus coordenadas', () => {
+  // 0 = BBQNNRKR
+  openAt('/0');
+
+  press('Girar el tablero');
+
+  expect(
+    screen.getByRole('table', { name: 'Tablero visto desde las negras' }),
+  ).toBeInTheDocument();
+  expect(coordinates()).toEqual({ ranks: '12345678', files: 'hgfedcba' });
+  expect(piecesInRank('1')).toEqual([
+    'torre blanca',
+    'rey blanco',
+    'torre blanca',
+    'caballo blanco',
+    'caballo blanco',
+    'dama blanca',
+    'alfil blanco',
+    'alfil blanco',
+  ]);
+  expect(piecesInRank('7')).toEqual(Array(8).fill('peón negro'));
+});
+
+test('girar dos veces vuelve a la orientación de las blancas', () => {
+  openAt('/518');
+
+  press('Girar el tablero');
+  press('Girar el tablero');
+
+  expect(
+    screen.getByRole('table', { name: 'Tablero visto desde las blancas' }),
+  ).toBeInTheDocument();
+  expect(coordinates()).toEqual({ ranks: '87654321', files: 'abcdefgh' });
+});
+
+test('un lector de pantalla anuncia la nueva orientación', () => {
+  openAt('/518');
+  const region = screen.getByText('Tablero visto desde las blancas');
+
+  press('Girar el tablero');
+
+  // El anuncio exige que cambie el contenido de la misma región, no que se cree otra.
+  expect(region).toHaveTextContent('Tablero visto desde las negras');
+  expect(region).toHaveAttribute('aria-live', 'polite');
 });
 
 test('/ muestra una posición al azar, sin aviso, y la pone en la URL', () => {
@@ -295,7 +345,7 @@ function marksInRank(rank: string) {
     .getAllByRole('cell')
     .flatMap((cell, index) =>
       cell.textContent
-        ? [`${'abcdefgh'.charAt(index)}${rank} ${cell.textContent}`]
+        ? [`${coordinates().files.charAt(index)}${rank} ${cell.textContent}`]
         : [],
     );
 }
@@ -484,4 +534,47 @@ test('se puede volver a la vista «Inicial» sin cambiar de posición', () => {
 
   expect(piecesInRank('2')).toEqual(Array(8).fill('peón blanco'));
   expect(screen.queryByText(/Se ocultan/)).not.toBeInTheDocument();
+});
+
+test('la orientación se mantiene al cambiar de posición y no pasa a la URL', async () => {
+  openAt('/518');
+  const entries = window.history.length;
+
+  press('Girar el tablero');
+  expect(window.location.href).toBe(new URL('/518', window.origin).href);
+  expect(window.history).toHaveLength(entries);
+
+  press('Siguiente');
+  expect(screen.getByText('Posición 519')).toBeInTheDocument();
+  expect(coordinates()).toEqual({ ranks: '12345678', files: 'hgfedcba' });
+  expect(window.location.href).toBe(new URL('/519', window.origin).href);
+
+  window.history.back();
+  expect(await screen.findByText('Posición 518')).toBeInTheDocument();
+  expect(coordinates()).toEqual({ ranks: '12345678', files: 'hgfedcba' });
+});
+
+test('girar el tablero conserva el enroque que se muestra y sus marcas', () => {
+  openAt('/518');
+  show('Enroque corto');
+
+  press('Girar el tablero');
+
+  expect(screen.getByRole('radio', { name: 'Enroque corto' })).toBeChecked();
+  expect(piecesInRank('1')).toEqual([
+    '',
+    'rey blanco',
+    'torre blanca',
+    '',
+    '',
+    '',
+    '',
+    'torre blanca',
+  ]);
+  expect(marksInRank('1')).toEqual([
+    'h1 origen',
+    'g1 destino',
+    'f1 destino',
+    'e1 origen',
+  ]);
 });

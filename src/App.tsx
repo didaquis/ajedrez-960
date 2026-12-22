@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import './tokens.css';
 import './App.css';
 import './controls.css';
 import { Board } from './Board';
 import { castlingOf } from './castling';
 import { CastlingDescription } from './CastlingDescription';
+import { FlipButton } from './FlipButton';
+import type { Color } from './position';
 import { PositionPicker } from './PositionPicker';
 import { texts } from './texts';
 import { useBoardView } from './use-board-view';
@@ -13,6 +16,7 @@ import { ViewPicker } from './ViewPicker';
 export function App() {
   const { positionNumber, invalidUrl, goTo } = usePosition();
   const [view, setView] = useBoardView(positionNumber);
+  const [orientation, setOrientation] = useState<Color>('white');
   const castling =
     view === 'initial' ? undefined : castlingOf(positionNumber, view);
 
@@ -30,12 +34,21 @@ export function App() {
         <h2 className="position" aria-live="polite" aria-atomic="true">
           {texts.position(positionNumber)}
         </h2>
-        <Board positionNumber={positionNumber} castling={castling} />
+        <Board
+          positionNumber={positionNumber}
+          castling={castling}
+          orientation={orientation}
+        />
         <div className="controls">
           <PositionPicker positionNumber={positionNumber} onPick={goTo} />
           <div>
             <div className="board-options">
               <ViewPicker view={view} onPick={setView} />
+              <FlipButton
+                onFlip={() => {
+                  setOrientation(orientation === 'white' ? 'black' : 'white');
+                }}
+              />
             </div>
             <CastlingDescription castling={castling} />
           </div>
