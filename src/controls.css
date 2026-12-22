@@ -1,7 +1,6 @@
 /* Estilo común de los controles. */
 .button,
 .field {
-  min-width: 0;
   min-height: var(--control-height);
   border: 1px solid var(--outline);
   border-radius: var(--radius);
@@ -57,12 +56,14 @@
 }
 
 .position-steps {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr 1fr;
+  display: flex;
+  /* Con el texto ampliado, los botones pasan a otra fila. */
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
 .position-steps .button {
+  flex: 1 1 5.25rem;
   padding-inline: var(--space-1);
 }
 
@@ -84,9 +85,9 @@
 }
 
 .view-picker {
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-columns: 1fr 1.4fr 1.4fr;
+  flex-wrap: wrap;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -102,6 +103,7 @@
 .view-option {
   position: relative;
   display: grid;
+  flex: 1.4 1 5rem;
   place-items: center;
   min-height: var(--control-height);
   padding-inline: var(--space-1);
@@ -112,6 +114,10 @@
   font-size: var(--text-small);
   line-height: 1.2;
   text-align: center;
+}
+
+.view-option:first-of-type {
+  flex: 1 1 3.5rem;
 }
 
 /* La opción elegida se distingue por la línea y el grosor, no solo por el color. */

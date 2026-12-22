@@ -1,6 +1,6 @@
 /*
  * Variables de diseño. Los componentes no usan colores, tamaños de letra ni
- * espacios que no estén aquí.
+ * espacios que no estén aquí, salvo los grosores de línea y sus ajustes.
  *
  * El verde es el del fieltro de la base de las piezas: es el único color de
  * acento, y las casillas y los grises llevan un matiz del mismo tono.
@@ -40,7 +40,7 @@
   --font: 'Schibsted Grotesk', system-ui, sans-serif;
   --text-small: 0.875rem;
   --text-body: 1rem;
-  --text-display: clamp(2.5rem, 15.5vw, 3.75rem);
+  --text-display: clamp(2rem, 15.5vw, 3.75rem);
   --weight-body: 400;
   --weight-strong: 600;
 
@@ -55,6 +55,7 @@
   /* Medidas */
   --control-height: 2.75rem;
   --radius: 0.375rem;
+  --panel-width: 22rem;
 }
 
 @media (prefers-color-scheme: dark) {

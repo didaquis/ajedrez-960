@@ -30,7 +30,7 @@ a {
 
 /*
  * En el móvil, una columna en el orden del documento. En escritorio y en un
- * móvil en horizontal, el tablero ocupa la primera columna y el resto se apila
+ * móvil ancho en horizontal, el tablero ocupa la primera columna y el resto se apila
  * en la segunda. `Board.css` repite la condición.
  */
 .layout {
@@ -54,7 +54,6 @@ a {
   font-weight: var(--weight-strong);
   letter-spacing: -0.04em;
   line-height: 1;
-  white-space: nowrap;
 }
 
 .notice {
@@ -89,7 +88,7 @@ a {
 
 @media (min-width: 64rem), (min-width: 50rem) and (max-height: 30rem) {
   .layout {
-    grid-template-columns: auto 22rem;
+    grid-template-columns: auto var(--panel-width);
     grid-template-rows: auto auto auto 1fr;
     justify-content: center;
     column-gap: var(--space-6);

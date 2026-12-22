@@ -66,6 +66,27 @@ for (const width of [320, 360]) {
   });
 }
 
+test('con el texto al doble de tamaño nada se corta ni se sale en el móvil', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/518');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.getByRole('radio', { name: 'Enroque corto' }).check();
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
+  const overflowing = await page
+    .locator('h1, h2, button, label, p')
+    .evaluateAll((elements) =>
+      elements
+        .filter((element) => element.scrollWidth > element.clientWidth)
+        .map((element) => element.textContent),
+    );
+  expect(overflowing).toEqual([]);
+});
+
 test('en una pantalla de escritorio el tablero y los controles se ven sin desplazarse', async ({
   page,
 }) => {

@@ -14,8 +14,12 @@
 
 @media (min-width: 64rem), (min-width: 50rem) and (max-height: 30rem) {
   .board {
-    /* El ancho que dejan la segunda columna y los márgenes. */
-    width: min(100vw - 34rem, 100svh - 2 * var(--space-5), 48rem);
+    /* El ancho que dejan la segunda columna, su separación y los márgenes. */
+    width: min(
+      100vw - var(--panel-width) - var(--space-6) - 2 * var(--space-5),
+      100svh - 2 * var(--space-5),
+      48rem
+    );
     max-width: none;
   }
 }
