@@ -77,6 +77,37 @@ test('las negras son el reflejo de las blancas', () => {
   ]);
 });
 
+test('cada pieza se dibuja con su imagen', () => {
+  // Al importarlas pueden quedar incrustadas, sin el nombre del fichero.
+  const images = import.meta.glob<string>('./pieces/*.svg', {
+    eager: true,
+    import: 'default',
+  });
+  const fileOf = new Map(
+    Object.entries(images).map(([path, src]) => [src, path.split('/').at(-1)]),
+  );
+  openAt('/518');
+
+  const drawings = screen
+    .getAllByRole<HTMLImageElement>('img')
+    .map((img) => [img.alt, fileOf.get(img.getAttribute('src') ?? '')]);
+
+  expect(Object.fromEntries(drawings)).toEqual({
+    'rey blanco': 'white-king.svg',
+    'dama blanca': 'white-queen.svg',
+    'torre blanca': 'white-rook.svg',
+    'alfil blanco': 'white-bishop.svg',
+    'caballo blanco': 'white-knight.svg',
+    'peón blanco': 'white-pawn.svg',
+    'rey negro': 'black-king.svg',
+    'dama negra': 'black-queen.svg',
+    'torre negra': 'black-rook.svg',
+    'alfil negro': 'black-bishop.svg',
+    'caballo negro': 'black-knight.svg',
+    'peón negro': 'black-pawn.svg',
+  });
+});
+
 /** Coordenadas en el orden en que se ven, de arriba abajo y de izquierda a derecha. */
 function coordinates() {
   const headers = (role: 'rowheader' | 'columnheader') =>
