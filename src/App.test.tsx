@@ -552,6 +552,48 @@ test('una casilla puede ser origen y destino a la vez', () => {
   ]);
 });
 
+/** Casillas que une cada flecha según el lugar en que se dibuja, p. ej. «rey e1-g1». */
+function arrows() {
+  const { ranks, files } = coordinates();
+  const svg = document.querySelector('.castling-arrows');
+  const squareSize = Number(svg?.getAttribute('viewBox')?.split(' ')[2]) / 8;
+  const squareAt = (x: number, y: number) => {
+    // La flecha toca el borde interior de la primera o de la última fila.
+    const row = y === squareSize ? 0 : y === 7 * squareSize ? 7 : NaN;
+    return files.charAt(Math.floor(x / squareSize)) + (ranks[row] ?? '?');
+  };
+
+  return Array.from(svg?.querySelectorAll('.castling-arrow') ?? [], (arrow) => {
+    // M x y V giro H x V y
+    const [startX, startY, , endX, endY] = Array.from(
+      arrow.getAttribute('d')?.matchAll(/\d+/g) ?? [],
+      Number,
+    );
+    const piece = arrow.matches('.castling-arrow-king') ? 'rey' : 'torre';
+    return `${piece} ${squareAt(startX ?? NaN, startY ?? NaN)}-${squareAt(endX ?? NaN, endY ?? NaN)}`;
+  }).sort();
+}
+
+test('las flechas van del origen al destino, también con el tablero girado', () => {
+  openAt('/518');
+  show('Enroque largo');
+  const expected = ['rey e1-c1', 'rey e8-c8', 'torre a1-d1', 'torre a8-d8'];
+
+  expect(arrows()).toEqual(expected);
+
+  press('Girar el tablero');
+  expect(arrows()).toEqual(expected);
+});
+
+test('la pieza que no se mueve en el enroque no tiene flecha', () => {
+  // 0 = BBQNNRKR: el rey ya está en g.
+  openAt('/0');
+
+  show('Enroque corto');
+
+  expect(arrows()).toEqual(['torre h1-f1', 'torre h8-f8']);
+});
+
 test.each([
   [
     '/518',
