@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { failToCopyFen } from './copy';
 
 const VIEWS = ['Inicial', 'Enroque corto', 'Enroque largo'];
 const THEMES = ['light', 'dark'] as const;
@@ -73,6 +74,7 @@ test('con el texto al doble de tamaño nada se corta ni se sale en el móvil', a
   await page.goto('/518');
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   await page.getByRole('radio', { name: 'Enroque corto' }).check();
+  await failToCopyFen(page);
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
@@ -100,6 +102,9 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
     'Siguiente',
     'Ver posición',
     'Girar el tablero',
+    'Copiar enlace',
+    'Copiar notación',
+    'Copiar FEN',
   ]) {
     await expect(page.getByRole('button', { name })).toBeInViewport({
       ratio: 1,
@@ -126,12 +131,13 @@ for (const colorScheme of THEMES) {
   test.describe(`tema ${colorScheme}`, () => {
     test.use({ colorScheme });
 
-    test('cumple WCAG 2.1 AA en todas las vistas y con un aviso de error', async ({
+    test('cumple WCAG 2.1 AA en todas las vistas y con los avisos de error', async ({
       page,
     }) => {
       await page.goto('/518');
       await page.getByRole('button', { name: 'Ver posición' }).click();
       await expect(page.getByRole('alert')).toBeVisible();
+      await failToCopyFen(page);
 
       for (const view of VIEWS) {
         await page.getByRole('radio', { name: view }).check();

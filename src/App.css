@@ -62,10 +62,7 @@ a {
   background: var(--accent-soft);
 }
 
-/*
- * Cada grupo de controles es un hijo directo. Los datos para copiar (#8) irán
- * como un grupo más, al final.
- */
+/* Cada grupo de controles es un hijo directo. */
 .controls {
   display: grid;
   gap: var(--space-4);

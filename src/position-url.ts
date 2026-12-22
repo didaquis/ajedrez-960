@@ -10,6 +10,11 @@ export function pathOf(positionNumber: number): string {
   return `/${String(positionNumber)}`;
 }
 
+/** Enlace completo a una posición, para compartirlo. */
+export function urlOf(positionNumber: number): string {
+  return new URL(pathOf(positionNumber), window.location.origin).href;
+}
+
 /** Posición que corresponde a una ruta; al azar si la ruta no indica ninguna válida. */
 export function openPosition(path: string): OpenedPosition {
   // Sin ceros a la izquierda, para que cada posición tenga una sola URL. La

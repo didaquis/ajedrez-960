@@ -1,6 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import {
   drawPositionNumber,
+  fenOf,
   firstRankOf,
   randomPositionNumber,
 } from './position';
@@ -68,3 +69,11 @@ test.each([0, 518, 959])(
     expect(new Set(drawn)).toEqual(new Set(others));
   },
 );
+
+test.each([
+  [0, 'bbqnnrkr/pppppppp/8/8/8/8/PPPPPPPP/BBQNNRKR w KQkq - 0 1'],
+  [518, 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'],
+  [959, 'rkrnnqbb/pppppppp/8/8/8/8/PPPPPPPP/RKRNNQBB w KQkq - 0 1'],
+])('el FEN de la posición %i es %s', (number, fen) => {
+  expect(fenOf(number)).toBe(fen);
+});
