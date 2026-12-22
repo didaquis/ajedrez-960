@@ -180,3 +180,18 @@ test('sin animación si el sistema pide movimiento reducido', async ({
 
   expect(await shownRank(page)).toBe('RNBQKNRB');
 });
+
+test('al pasar de un enroque al otro, una torre que no se veía sale de su casilla inicial', async ({
+  page,
+}) => {
+  await page.goto('/0'); // BBQNNRKR: en el enroque corto falta la torre de f1
+  await clickAndFreeze(page.getByRole('radio', { name: 'Enroque corto' }));
+  await moveAnimationsTo(page, DURATION);
+
+  await clickAndFreeze(page.getByRole('radio', { name: 'Enroque largo' }));
+
+  // Las dos torres salen de f1.
+  expect(await shownRank(page)).toBe('.....RK.');
+  await moveAnimationsTo(page, DURATION - 1);
+  expect(await shownRank(page)).toBe('..KR...R');
+});

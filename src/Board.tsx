@@ -82,16 +82,18 @@ interface BoardProps {
 export function Board({ positionNumber, castling, orientation }: BoardProps) {
   const nameId = useId();
   const { ranks, files } = LAYOUTS[orientation];
-  const firstRank = castling
-    ? firstRankAfter(castling)
-    : firstRankOf(positionNumber);
+  const initialRank = firstRankOf(positionNumber);
+  const firstRank = castling ? firstRankAfter(castling) : initialRank;
 
   const tableRef = useRef<HTMLTableElement>(null);
   const pieceFiles = pieceFilesOf(firstRank, castling);
-  const pieceIds = new Map(
-    Array.from(pieceFiles, ([id, fileIndex]) => [FILES[fileIndex], id]),
+  const pieceIds = new Map(Array.from(pieceFiles, ([id, file]) => [file, id]));
+  useSlidingPieces(
+    tableRef,
+    pieceFiles,
+    pieceFilesOf(initialRank, undefined),
+    orientation,
   );
-  useSlidingPieces(tableRef, pieceFiles, orientation);
 
   return (
     <div className="board">
