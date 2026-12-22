@@ -1,3 +1,6 @@
+import './tokens.css';
+import './App.css';
+import './controls.css';
 import { Board } from './Board';
 import { castlingOf } from './castling';
 import { CastlingDescription } from './CastlingDescription';
@@ -16,19 +19,29 @@ export function App() {
   return (
     <>
       <title>{texts.appName}</title>
-      <main>
-        <h1>{texts.appName}</h1>
-        {invalidUrl && <p role="status">{texts.invalidUrl}</p>}
+      <main className="layout">
+        <h1 className="app-name">{texts.appName}</h1>
+        {invalidUrl && (
+          <p className="notice" role="status">
+            {texts.invalidUrl}
+          </p>
+        )}
         {/* Región activa para que un lector de pantalla anuncie cada cambio. */}
-        <h2 aria-live="polite" aria-atomic="true">
+        <h2 className="position" aria-live="polite" aria-atomic="true">
           {texts.position(positionNumber)}
         </h2>
         <Board positionNumber={positionNumber} castling={castling} />
-        <ViewPicker view={view} onPick={setView} />
-        <CastlingDescription castling={castling} />
-        <PositionPicker positionNumber={positionNumber} onPick={goTo} />
+        <div className="controls">
+          <PositionPicker positionNumber={positionNumber} onPick={goTo} />
+          <div>
+            <div className="board-options">
+              <ViewPicker view={view} onPick={setView} />
+            </div>
+            <CastlingDescription castling={castling} />
+          </div>
+        </div>
       </main>
-      <footer>
+      <footer className="credits">
         <p>
           {texts.piecesCredit}{' '}
           <a href="/licencia-piezas.txt">{texts.piecesLicense}</a>

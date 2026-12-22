@@ -12,10 +12,10 @@ export function ViewPicker({ view, onPick }: ViewPickerProps) {
   const name = useId();
 
   return (
-    <fieldset>
+    <fieldset className="view-picker">
       <legend>{texts.viewPicker}</legend>
       {VIEWS.map((option) => (
-        <label key={option}>
+        <label key={option} className="view-option">
           <input
             type="radio"
             name={name}

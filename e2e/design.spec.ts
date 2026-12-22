@@ -1,0 +1,145 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page, test } from '@playwright/test';
+
+const VIEWS = ['Inicial', 'Enroque corto', 'Enroque largo'];
+const THEMES = ['light', 'dark'] as const;
+
+/** Mínimo de WCAG 2.1 AA para gráficos y componentes de la interfaz. */
+const MIN_GRAPHIC_CONTRAST = 3;
+
+type Rgb = readonly [number, number, number];
+
+const BLACK: Rgb = [0, 0, 0];
+
+function luminance(color: Rgb) {
+  const [r, g, b] = color.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(one: Rgb, other: Rgb) {
+  const [dark, light] = [luminance(one), luminance(other)].sort(
+    (a, b) => a - b,
+  ) as [number, number];
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/** Color opaco con el que se pinta un elemento. */
+async function colorOf(
+  page: Page,
+  selector: string,
+  property: string,
+  pseudoElement?: string,
+): Promise<Rgb> {
+  const value = await page
+    .locator(selector)
+    .first()
+    .evaluate(
+      (element, [name, pseudo]) =>
+        getComputedStyle(element, pseudo).getPropertyValue(name),
+      [property, pseudoElement] as const,
+    );
+  const channels = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(value);
+  if (!channels) {
+    throw new Error(`${selector}: «${value}» is not an opaque color`);
+  }
+  return [Number(channels[1]), Number(channels[2]), Number(channels[3])];
+}
+
+for (const width of [320, 360]) {
+  test(`a ${String(width)} px de ancho el tablero se ve completo y sin desplazamiento horizontal`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto('/518');
+
+    for (const view of VIEWS) {
+      await page.getByRole('radio', { name: view }).check();
+
+      await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+  });
+}
+
+test('en una pantalla de escritorio el tablero y los controles se ven sin desplazarse', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/518');
+
+  await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
+  for (const name of ['Anterior', 'Sortear', 'Siguiente', 'Ver posición']) {
+    await expect(page.getByRole('button', { name })).toBeInViewport({
+      ratio: 1,
+    });
+  }
+  await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
+});
+
+test('el tema sigue al del sistema, también si cambia con la web abierta', async ({
+  page,
+}) => {
+  const background = async () =>
+    luminance(await colorOf(page, 'body', 'background-color'));
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/518');
+  expect(await background()).toBeGreaterThan(0.8);
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await background()).toBeLessThan(0.05);
+});
+
+for (const colorScheme of THEMES) {
+  test.describe(`tema ${colorScheme}`, () => {
+    test.use({ colorScheme });
+
+    test('cumple WCAG 2.1 AA en todas las vistas y con un aviso de error', async ({
+      page,
+    }) => {
+      await page.goto('/518');
+      await page.getByRole('button', { name: 'Ver posición' }).click();
+      await expect(page.getByRole('alert')).toBeVisible();
+
+      for (const view of VIEWS) {
+        await page.getByRole('radio', { name: view }).check();
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+        expect(violations).toEqual([]);
+      }
+    });
+
+    test('las piezas y las marcas del enroque contrastan con las casillas', async ({
+      page,
+    }) => {
+      await page.goto('/518');
+      await page.getByRole('radio', { name: 'Enroque corto' }).check();
+
+      // a8 es blanca y b8, negra.
+      const squares = [
+        await colorOf(page, 'tbody td:nth-of-type(1)', 'background-color'),
+        await colorOf(page, 'tbody td:nth-of-type(2)', 'background-color'),
+      ];
+      const marks = [
+        await colorOf(page, '.mark-from', 'border-top-color', '::before'),
+        await colorOf(page, '.mark-to', 'border-top-color', '::after'),
+        await colorOf(page, '.castling-arrow', 'stroke'),
+      ];
+
+      for (const square of squares) {
+        // Las piezas de ambos bandos tienen el contorno negro.
+        for (const drawing of [BLACK, ...marks]) {
+          expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
+            MIN_GRAPHIC_CONTRAST,
+          );
+        }
+      }
+    });
+  });
+}
