@@ -144,6 +144,18 @@ test('en el móvil, el selector de enroque se ve sin desplazarse', async ({
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
 });
 
+test('en el móvil, al elegir un enroque asoma su explicación', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/93');
+  await page.getByRole('radio', { name: 'Enroque largo' }).check();
+
+  await expect(
+    page.getByText('El rey va de e1 a c1 y la torre de c1 a d1.'),
+  ).toBeInViewport({ ratio: 1 });
+});
+
 test('a 320 px de ancho la etiqueta del número ocupa como mucho dos líneas', async ({
   page,
 }) => {

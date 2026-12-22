@@ -16,7 +16,7 @@ colors:
 typography:
   display:
     fontFamily: "'Schibsted Grotesk', system-ui, sans-serif"
-    fontSize: 'clamp(2rem, 15.5vw, 3.75rem)'
+    fontSize: 'clamp(2rem, 10.25vw, 2.5rem)'
     fontWeight: 600
     lineHeight: 1
     letterSpacing: '-0.04em'
@@ -105,7 +105,7 @@ components:
 
 El color sale del objeto que los jugadores tienen en la mano: el verde del fieltro que llevan las piezas en la base. Ese verde, muy oscurecido, es el fondo de la página; aclarado, es el único acento; y con poca saturación tiñe los grises y las casillas. Todo parece cortado de la misma tela.
 
-El tablero es lo más grande y lo más claro de la pantalla. A su alrededor hay un titular enorme con el número de posición y unos controles discretos, dibujados con una línea fina. Es un diseño editorial y minimalista: ordena con el tamaño, el espacio y el grosor de la letra, sin adornos.
+El tablero es lo más grande y lo más claro de la pantalla. A su alrededor hay un titular grande con el número de posición y unos controles discretos, dibujados con una línea fina. Es un diseño editorial y minimalista: ordena con el tamaño, el espacio y el grosor de la letra, sin adornos.
 
 La pantalla se mira de reojo mientras se colocan piezas de verdad, así que tiene que leerse a distancia de brazo y quedarse quieta. Rechaza cuatro aspectos: la plataforma de ajedrez con paneles densos, relojes y estadísticas; el ajedrez de lujo con madera, dorados y serifas ornamentales; el videojuego con neón, brillos y degradados; y el panel SaaS genérico con tarjetas, insignias e iconos decorativos.
 
@@ -156,7 +156,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ### Hierarchy
 
-- **Display** (600, `clamp(2rem, 15.5vw, 3.75rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil, «Posición 518» llena casi todo el ancho. En un móvil en horizontal mide 3rem.
+- **Display** (600, `clamp(2rem, 10.25vw, 2.5rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil es el texto más grande, pero deja que mande el tablero. En escritorio, donde no le quita sitio, mide 3,75rem, y en un móvil en horizontal, 3rem.
 - **Title** (600, `clamp(1.25rem, 8.5vw, 1.75rem)`, interlineado 1,2, tracking -0,02em): el titular de la página 404, con líneas equilibradas.
 - **Body** (400, 1rem, interlineado 1,5): el texto normal, las etiquetas, los campos y la descripción del enroque.
 - **Body strong** (600, 1rem, interlineado 1,5): los botones, el nombre de la web y los errores.
@@ -170,7 +170,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ## Layout
 
-**Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. Los controles van de lo que más ayuda a empezar la partida a lo que menos: «Sortear», el selector de vista con el botón de girar, el número de posición con las contiguas y copiar. A 390 × 664 px, el selector de vista se ve sin desplazarse. El margen y la separación son de 1rem.
+**Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. Los controles van de lo que más ayuda a empezar la partida a lo que menos: «Sortear», el selector de vista con el botón de girar, el número de posición con las contiguas y copiar. A 390 × 664 px, el selector de vista se ve sin desplazarse y, al elegir un enroque, asoma debajo el principio de su explicación. El margen y la separación son de 1rem.
 
 **Escritorio** (desde 64rem de ancho): el tablero ocupa la primera columna y todo lo demás se apila en un panel de 22rem a la derecha, separado 4rem. El margen de la página es de 2,5rem.
 
@@ -224,7 +224,7 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 
 ### Navigation
 
-- **Selector de vista** (`.view-picker`): parece una fila de pestañas, pero es un grupo de botones de opción. Comparten una línea base de 1px; la opción elegida lleva una línea de 3px en Verde fieltro, texto Tiza y negrita. Toda la superficie de la opción se puede pulsar.
+- **Selector de vista** (`.view-picker`): parece una fila de pestañas, pero es un grupo de botones de opción. Comparten una línea base de 1px; la opción elegida lleva una línea de 3px en Verde fieltro, texto Tiza y negrita. Toda la superficie de la opción se puede pulsar. Su leyenda, «Ver en el tablero», es solo para lectores de pantalla: las opciones se entienden sin ella.
 
 ### Tablero (componente propio)
 
