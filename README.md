@@ -44,6 +44,14 @@ npm run build    # genera dist/
 npm run preview  # sirve dist/ en local
 ```
 
+## Desplegar
+
+La web está en <https://ajedrez960.netlify.app>. Netlify compila y publica cada cambio que llega a `main`, con la configuración de `netlify.toml`. No espera a la CI: conviene fusionar solo las PR que la tengan en verde.
+
+- **Vista previa**: cada PR tiene la suya, en una URL pública que Netlify enlaza en la propia PR.
+- **Créditos**: el plan gratuito da 300 al mes y cada despliegue a producción gasta 15. Si se agotan, la web se pausa hasta el mes siguiente. Por eso no se publica cuando solo cambian la documentación, los tests o la CI.
+- **Volver a una versión anterior**: en Netlify, en «Deploys», se elige un despliegue anterior y se pulsa «Publish deploy».
+
 ## Uso sin conexión
 
 La web es una PWA instalable. `vite-plugin-pwa` genera el manifiesto y el service worker al compilar, así que en `npm run dev` no están activos: para probarlos hay que usar `npm run build` y `npm run preview`.

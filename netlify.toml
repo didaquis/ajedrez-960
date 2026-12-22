@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Cada despliegue a producción gasta créditos: se cancela si desde el último
+  # solo han cambiado ficheros que no afectan a la web. Netlify cancela cuando
+  # el comando termina con 0. En la primera compilación los dos commits son el
+  # mismo y hay que publicar.
+  ignore = '''
+    [ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] &&
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . \
+      ":(exclude)*.md" ":(exclude)docs" ":(exclude)e2e" \
+      ":(exclude)*.test.*" ":(exclude).github"
+  '''
+
+# Las rutas como /518 no son ficheros: las resuelve la aplicación.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
