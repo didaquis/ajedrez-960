@@ -13,7 +13,7 @@ test('tras la primera visita se puede abrir una posición sin conexión', async 
 
   await expectPosition(page, 518);
 
-  await page.getByRole('link', { name: 'licencia BSD' }).click();
+  await page.goto('/licencia-piezas.txt');
   await expect(page.getByText('Colin M.L. Burnett')).toBeVisible();
 });
 

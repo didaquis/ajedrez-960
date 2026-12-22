@@ -1,9 +1,9 @@
 import { useId, useRef, useState } from 'react';
-import { fenOf, notationOf } from './position';
+import { fenOf } from './position';
 import { urlOf } from './position-url';
 import { texts } from './texts';
 
-const COPYABLES = ['link', 'notation', 'fen'] as const;
+const COPYABLES = ['link', 'fen'] as const;
 
 type Copyable = (typeof COPYABLES)[number];
 
@@ -25,7 +25,7 @@ async function writeToClipboard(text: string): Promise<boolean> {
   }
 }
 
-/** Notación de la posición inicial y botones para copiar sus datos. */
+/** Botones para copiar los datos de la posición inicial. */
 export function PositionData({ positionNumber }: { positionNumber: number }) {
   const fieldId = useId();
   const latestAttempt = useRef(0);
@@ -43,10 +43,8 @@ export function PositionData({ positionNumber }: { positionNumber: number }) {
   const result =
     lastResult?.positionNumber === positionNumber ? lastResult : undefined;
 
-  const notation = notationOf(positionNumber);
   const data: Record<Copyable, string> = {
     link: urlOf(positionNumber),
-    notation,
     fen: fenOf(positionNumber),
   };
 
@@ -62,9 +60,6 @@ export function PositionData({ positionNumber }: { positionNumber: number }) {
 
   return (
     <div>
-      <p className="notation">
-        {texts.dataNames.notation} <strong translate="no">{notation}</strong>
-      </p>
       <div className="copy-buttons">
         {COPYABLES.map((copyable) => (
           <button

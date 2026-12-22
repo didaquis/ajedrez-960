@@ -237,16 +237,6 @@ test('/518/ equivale a /518', () => {
   expect(window.location.pathname).toBe('/518');
 });
 
-test('reconoce la autoría de las piezas y enlaza su licencia', () => {
-  openAt('/518');
-
-  expect(screen.getByText(/Colin M\.L\. Burnett/)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'licencia BSD' })).toHaveAttribute(
-    'href',
-    '/licencia-piezas.txt',
-  );
-});
-
 test.each([
   ['Siguiente', '/518', 519],
   ['Siguiente', '/959', 0],
@@ -652,17 +642,15 @@ function stubClipboard(writeText: (text: string) => Promise<void>) {
   return spy;
 }
 
-test('muestra la notación, pero no el FEN', () => {
+test('no muestra la notación ni el FEN', () => {
   openAt('/518');
 
-  expect(screen.getByText('RNBQKBNR')).toBeInTheDocument();
-  expect(document.body).not.toHaveTextContent(FEN_518);
+  expect(document.body).not.toHaveTextContent('RNBQKBNR');
   expect(screen.queryByDisplayValue(FEN_518)).not.toBeInTheDocument();
 });
 
 test.each([
   ['Copiar enlace', new URL('/518', window.origin).href, 'Enlace copiado'],
-  ['Copiar notación', 'RNBQKBNR', 'Notación copiada'],
   ['Copiar FEN', FEN_518, 'FEN copiado'],
 ])('«%s» copia «%s» y lo confirma', async (button, copied, confirmation) => {
   const writeText = stubClipboard(() => Promise.resolve());
@@ -688,7 +676,6 @@ test('viendo un enroque se copian los datos de la posición inicial', async () =
 
   expect(await screen.findByText('FEN copiado')).toBeInTheDocument();
   expect(writeText).toHaveBeenCalledWith(FEN_518);
-  expect(screen.getByText('RNBQKBNR')).toBeInTheDocument();
 });
 
 test('un lector de pantalla vuelve a anunciar la confirmación si se copia lo mismo otra vez', async () => {
@@ -738,7 +725,6 @@ test('si se cambia de posición antes de terminar de copiar, no se confirma en l
 
 test.each([
   ['Copiar enlace', 'Enlace', new URL('/518', window.origin).href],
-  ['Copiar notación', 'Notación', 'RNBQKBNR'],
   ['Copiar FEN', 'FEN', FEN_518],
 ])(
   'si «%s» falla, avisa y deja el texto para seleccionarlo a mano',

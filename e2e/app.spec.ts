@@ -51,8 +51,7 @@ test('una dirección no válida muestra la página 404 y «atrás» funciona al 
 });
 
 test('la licencia de las piezas se publica con la web', async ({ page }) => {
-  await page.goto('/518');
-  await page.getByRole('link', { name: 'licencia BSD' }).click();
+  await page.goto('/licencia-piezas.txt');
 
   await expect(page.getByText('Colin M.L. Burnett')).toBeVisible();
 });
@@ -136,7 +135,7 @@ test('girar el tablero con el teclado y mantenerlo al cambiar de posición', asy
   ).toBeVisible();
 });
 
-test('copiar el enlace, la notación y el FEN', async ({ page, context }) => {
+test('copiar el enlace y el FEN', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/518');
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
@@ -144,10 +143,6 @@ test('copiar el enlace, la notación y el FEN', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Copiar enlace' }).click();
   await expect(page.getByText('Enlace copiado')).toBeVisible();
   expect(await clipboard()).toBe(page.url());
-
-  await page.getByRole('button', { name: 'Copiar notación' }).click();
-  await expect(page.getByText('Notación copiada')).toBeVisible();
-  expect(await clipboard()).toBe('RNBQKBNR');
 
   await page.getByRole('button', { name: 'Copiar FEN' }).click();
   await expect(page.getByText('FEN copiado')).toBeVisible();

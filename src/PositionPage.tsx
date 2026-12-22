@@ -28,46 +28,38 @@ export function PositionPage({
     view === 'initial' ? undefined : castlingOf(positionNumber, view);
 
   return (
-    <>
-      <main className="layout">
-        <h1 className="app-name">{texts.appName}</h1>
-        {/* Región activa para que un lector de pantalla anuncie cada cambio. */}
-        <h2
-          className="position"
-          ref={headingRef}
-          tabIndex={-1}
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {texts.position(positionNumber)}
-        </h2>
-        <Board
-          positionNumber={positionNumber}
-          castling={castling}
-          orientation={orientation}
-        />
-        <div className="controls">
-          <PositionPicker positionNumber={positionNumber} onPick={onPick} />
-          <div>
-            <div className="board-options">
-              <ViewPicker view={view} onPick={setView} />
-              <FlipButton
-                onFlip={() => {
-                  setOrientation(orientation === 'white' ? 'black' : 'white');
-                }}
-              />
-            </div>
-            <CastlingDescription castling={castling} />
+    <main className="layout">
+      <h1 className="app-name">{texts.appName}</h1>
+      {/* Región activa para que un lector de pantalla anuncie cada cambio. */}
+      <h2
+        className="position"
+        ref={headingRef}
+        tabIndex={-1}
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {texts.position(positionNumber)}
+      </h2>
+      <Board
+        positionNumber={positionNumber}
+        castling={castling}
+        orientation={orientation}
+      />
+      <div className="controls">
+        <PositionPicker positionNumber={positionNumber} onPick={onPick} />
+        <div>
+          <div className="board-options">
+            <ViewPicker view={view} onPick={setView} />
+            <FlipButton
+              onFlip={() => {
+                setOrientation(orientation === 'white' ? 'black' : 'white');
+              }}
+            />
           </div>
-          <PositionData positionNumber={positionNumber} />
+          <CastlingDescription castling={castling} />
         </div>
-      </main>
-      <footer className="credits">
-        <p>
-          {texts.piecesCredit}{' '}
-          <a href="/licencia-piezas.txt">{texts.piecesLicense}</a>
-        </p>
-      </footer>
-    </>
+        <PositionData positionNumber={positionNumber} />
+      </div>
+    </main>
   );
 }
