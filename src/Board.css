@@ -150,11 +150,12 @@
 .castling-arrow {
   fill: none;
   stroke: var(--board-mark);
-  stroke-width: 0.08;
+  /* En unidades del lienzo: una casilla mide 100. */
+  stroke-width: 8;
 }
 
 .castling-arrow-rook {
-  stroke-dasharray: 0.16 0.1;
+  stroke-dasharray: 16 10;
 }
 
 .castling-arrows marker {
