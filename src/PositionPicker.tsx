@@ -28,7 +28,10 @@ export function PositionPicker({
   const fieldId = useId();
   const errorId = useId();
   const [text, setText] = useState('');
-  const [isInvalid, setIsInvalid] = useState(false);
+  // Intentos no válidos con lo escrito. Se cuentan para insertar de nuevo el
+  // aviso en cada uno: si no, un lector de pantalla solo anunciaría el primero.
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const isInvalid = failedAttempts > 0;
 
   // Al cambiar de posición, también con «atrás», lo escrito deja de tener
   // sentido. Se ajusta aquí y no con una `key` para no perder el foco.
@@ -37,14 +40,14 @@ export function PositionPicker({
   if (positionNumber !== shownPositionNumber) {
     setShownPositionNumber(positionNumber);
     setText('');
-    setIsInvalid(false);
+    setFailedAttempts(0);
   }
 
   const pickWritten = (event: SubmitEvent) => {
     event.preventDefault();
     const written = parsePositionNumber(text);
     if (written === undefined) {
-      setIsInvalid(true);
+      setFailedAttempts(failedAttempts + 1);
       return;
     }
     setText('');
@@ -65,12 +68,12 @@ export function PositionPicker({
           aria-describedby={isInvalid ? errorId : undefined}
           onChange={(event) => {
             setText(event.target.value);
-            setIsInvalid(false);
+            setFailedAttempts(0);
           }}
         />{' '}
         <button type="submit">{texts.showPosition}</button>
         {isInvalid && (
-          <p id={errorId} role="alert">
+          <p key={failedAttempts} id={errorId} role="alert">
             {texts.invalidPositionNumber}
           </p>
         )}

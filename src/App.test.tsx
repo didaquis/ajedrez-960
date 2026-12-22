@@ -272,3 +272,14 @@ test('el aviso de número no válido desaparece al cambiar de posición', () => 
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(numberField()).toHaveValue('');
 });
+
+test('un lector de pantalla vuelve a anunciar el aviso si se insiste con el mismo valor', () => {
+  openAt('/518');
+  choose('1200');
+  const firstAlert = screen.getByRole('alert');
+
+  press('Ver posición');
+
+  // Solo se anuncia de nuevo si el aviso se inserta otra vez en el documento.
+  expect(screen.getByRole('alert')).not.toBe(firstAlert);
+});
