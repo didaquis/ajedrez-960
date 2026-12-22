@@ -1,3 +1,38 @@
+import type { Castling } from './castling';
+import type { BoardFile } from './position';
+
+/** Las casillas se nombran en la fila de las blancas. */
+const square = (file: BoardFile) => `${file}1`;
+
+const listFormat = new Intl.ListFormat('es', { type: 'conjunction' });
+
+function describeMovement({ king, rook }: Castling): string {
+  const kingFrom = square(king.from);
+  const kingTo = square(king.to);
+  const rookFrom = square(rook.from);
+  const rookTo = square(rook.to);
+
+  if (king.from === king.to) {
+    return `El rey no se mueve de ${kingFrom} y la torre va de ${rookFrom} a ${rookTo}.`;
+  }
+  if (rook.from === rook.to) {
+    return `El rey va de ${kingFrom} a ${kingTo} y la torre no se mueve de ${rookFrom}.`;
+  }
+  return king.from === rook.to && rook.from === king.to
+    ? `El rey y la torre intercambian sus casillas: el rey va de ${kingFrom} a ${kingTo} y la torre de ${rookFrom} a ${rookTo}.`
+    : `El rey va de ${kingFrom} a ${kingTo} y la torre de ${rookFrom} a ${rookTo}.`;
+}
+
+function describeMustBeFree(files: readonly BoardFile[]): string {
+  if (files.length === 0) {
+    return 'No hace falta que haya ninguna casilla libre.';
+  }
+  const squares = listFormat.format(files.map(square));
+  return files.length === 1
+    ? `Debe estar libre ${squares}.`
+    : `Deben estar libres ${squares}.`;
+}
+
 /** Todos los textos de la interfaz. Los componentes nunca los escriben directamente. */
 export const texts = {
   appName: 'Ajedrez 960',
@@ -11,6 +46,27 @@ export const texts = {
   nextPosition: 'Siguiente',
   drawPosition: 'Sortear',
   boardFromWhite: 'Tablero visto desde las blancas',
+  viewPicker: 'Ver en el tablero',
+  views: {
+    initial: 'Inicial',
+    short: 'Enroque corto',
+    long: 'Enroque largo',
+  },
+  marks: {
+    from: 'origen',
+    to: 'destino',
+    both: 'origen y destino',
+  },
+  castling: {
+    movement: describeMovement,
+    mustBeFree: describeMustBeFree,
+    blackDoesTheSame: 'Las negras hacen lo mismo en la fila 8.',
+    otherRookInTheWay: (file: BoardFile) =>
+      `La otra torre no se muestra: empieza en ${square(file)} y tiene que dejar libre esa casilla antes del enroque.`,
+    hiddenPieces: 'Se ocultan las demás piezas para ver el enroque.',
+    legend:
+      'Casillas: borde discontinuo, origen; borde continuo, destino. Flechas: línea continua, rey; línea discontinua, torre.',
+  },
   pieces: {
     white: {
       K: 'rey blanco',

@@ -2,7 +2,12 @@
 .board {
   --coordinate-size: 1.5rem;
 
+  position: relative;
   width: min(100%, 32rem);
+}
+
+.board table {
+  width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
 }
@@ -47,4 +52,59 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Origen y destino se distinguen por el trazo del borde, no solo por el color. */
+.mark::before,
+.mark::after {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid #14213d;
+}
+
+.mark-from::before,
+.mark-both::before {
+  inset: 8%;
+  border-width: 2px;
+  border-style: dashed;
+  content: '';
+}
+
+.mark-to::after,
+.mark-both::after {
+  inset: 0;
+  border-width: 3px;
+  content: '';
+}
+
+/* Cubre las casillas, sin las coordenadas. */
+.castling-arrows {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% - var(--coordinate-size));
+  pointer-events: none;
+}
+
+.castling-arrow {
+  fill: none;
+  stroke: #14213d;
+  stroke-width: 0.08;
+}
+
+.castling-arrow-rook {
+  stroke-dasharray: 0.16 0.1;
+}
+
+.castling-arrows marker {
+  fill: #14213d;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
