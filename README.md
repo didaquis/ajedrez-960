@@ -77,7 +77,7 @@ Usa el navegador de los tests end-to-end, que tiene que estar instalado.
 
 ## Diseño
 
-Los colores, la tipografía y el espaciado son variables de `src/tokens.css`, con el tema claro y el oscuro. El color de fondo se repite en `index.html` y en el manifiesto (`vite.config.ts`), que no pueden leer variables de CSS.
+Los colores, la tipografía y el espaciado son variables de `src/tokens.css`. Solo hay tema oscuro, sea cual sea el del sistema. El color de fondo se repite en `index.html` y en el manifiesto (`vite.config.ts`), que no pueden leer variables de CSS.
 
 La tipografía es Schibsted Grotesk, con licencia SIL Open Font License 1.1. El texto de la licencia está en `public/licencia-tipografia.txt` y se publica con la web.
 

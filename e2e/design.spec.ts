@@ -3,7 +3,6 @@ import { expect, type Page, test } from '@playwright/test';
 import { failToCopyFen } from './copy';
 
 const VIEWS = ['Inicial', 'Enroque corto', 'Enroque largo'];
-const THEMES = ['light', 'dark'] as const;
 
 /** Mínimo de WCAG 2.1 AA para gráficos y componentes de la interfaz. */
 const MIN_GRAPHIC_CONTRAST = 3;
@@ -128,77 +127,68 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
 });
 
-test('el tema sigue al del sistema, también si cambia con la web abierta', async ({
-  page,
-}) => {
-  const background = async () =>
-    luminance(await colorOf(page, 'body', 'background-color'));
-
+test('el tema es oscuro aunque el sistema pida el claro', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/518');
-  expect(await background()).toBeGreaterThan(0.8);
 
-  await page.emulateMedia({ colorScheme: 'dark' });
-  expect(await background()).toBeLessThan(0.05);
+  expect(
+    luminance(await colorOf(page, 'body', 'background-color')),
+  ).toBeLessThan(0.05);
+  // Con él, el navegador pinta en oscuro las barras de desplazamiento y los campos.
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
 });
 
-for (const colorScheme of THEMES) {
-  test.describe(`tema ${colorScheme}`, () => {
-    test.use({ colorScheme });
+test('cumple WCAG 2.1 AA en todas las vistas y con los avisos de error', async ({
+  page,
+}) => {
+  await page.goto('/518');
+  await page.getByRole('button', { name: 'Ver posición' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await failToCopyFen(page);
 
-    test('cumple WCAG 2.1 AA en todas las vistas y con los avisos de error', async ({
-      page,
-    }) => {
-      await page.goto('/518');
-      await page.getByRole('button', { name: 'Ver posición' }).click();
-      await expect(page.getByRole('alert')).toBeVisible();
-      await failToCopyFen(page);
+  for (const view of VIEWS) {
+    await page.getByRole('radio', { name: view }).check();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(violations).toEqual([]);
+  }
+});
 
-      for (const view of VIEWS) {
-        await page.getByRole('radio', { name: view }).check();
-        const { violations } = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-          .analyze();
-        expect(violations).toEqual([]);
-      }
-    });
+test('la página 404 cumple WCAG 2.1 AA', async ({ page }) => {
+  await page.goto('/hola');
+  await page.getByRole('button', { name: 'Ver posición' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
 
-    test('la página 404 cumple WCAG 2.1 AA', async ({ page }) => {
-      await page.goto('/hola');
-      await page.getByRole('button', { name: 'Ver posición' }).click();
-      await expect(page.getByRole('alert')).toBeVisible();
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(violations).toEqual([]);
+});
 
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      expect(violations).toEqual([]);
-    });
+test('las piezas y las marcas del enroque contrastan con las casillas', async ({
+  page,
+}) => {
+  await page.goto('/518');
+  await page.getByRole('radio', { name: 'Enroque corto' }).check();
 
-    test('las piezas y las marcas del enroque contrastan con las casillas', async ({
-      page,
-    }) => {
-      await page.goto('/518');
-      await page.getByRole('radio', { name: 'Enroque corto' }).check();
+  // a8 es blanca y b8, negra.
+  const squares = [
+    await colorOf(page, 'tbody td:nth-of-type(1)', 'background-color'),
+    await colorOf(page, 'tbody td:nth-of-type(2)', 'background-color'),
+  ];
+  const marks = [
+    await colorOf(page, '.mark-from', 'border-top-color', '::before'),
+    await colorOf(page, '.mark-to', 'border-top-color', '::after'),
+    await colorOf(page, '.castling-arrow', 'stroke'),
+  ];
 
-      // a8 es blanca y b8, negra.
-      const squares = [
-        await colorOf(page, 'tbody td:nth-of-type(1)', 'background-color'),
-        await colorOf(page, 'tbody td:nth-of-type(2)', 'background-color'),
-      ];
-      const marks = [
-        await colorOf(page, '.mark-from', 'border-top-color', '::before'),
-        await colorOf(page, '.mark-to', 'border-top-color', '::after'),
-        await colorOf(page, '.castling-arrow', 'stroke'),
-      ];
-
-      for (const square of squares) {
-        // Las piezas de ambos bandos tienen el contorno negro.
-        for (const drawing of [BLACK, ...marks]) {
-          expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
-            MIN_GRAPHIC_CONTRAST,
-          );
-        }
-      }
-    });
-  });
-}
+  for (const square of squares) {
+    // Las piezas de ambos bandos tienen el contorno negro.
+    for (const drawing of [BLACK, ...marks]) {
+      expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
+        MIN_GRAPHIC_CONTRAST,
+      );
+    }
+  }
+});

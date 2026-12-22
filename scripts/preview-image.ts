@@ -81,7 +81,6 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({
     viewport: { width: previewImage.width, height: previewImage.height },
-    colorScheme: 'light',
   });
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
