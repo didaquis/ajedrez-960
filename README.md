@@ -54,6 +54,12 @@ El service worker guarda la aplicación entera en la primera visita. Cuando se p
 
 Están todos en `src/texts.ts`. Los componentes los importan de ahí.
 
+## Diseño
+
+Los colores, la tipografía y el espaciado son variables de `src/tokens.css`, con el tema claro y el oscuro. El color de fondo se repite en `index.html` y en el manifiesto (`vite.config.ts`), que no pueden leer variables de CSS.
+
+La tipografía es Schibsted Grotesk, con licencia SIL Open Font License 1.1. El texto de la licencia está en `public/licencia-tipografia.txt` y se publica con la web.
+
 ## Piezas
 
 Las piezas de `src/pieces/` son obra de Colin M.L. Burnett y se usan con licencia BSD. El texto de la licencia está en `public/licencia-piezas.txt` y se publica con la web.

@@ -1,0 +1,160 @@
+/* Estilo común de los controles. */
+.button,
+.field {
+  min-height: var(--control-height);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.button {
+  padding: var(--space-1) var(--space-3);
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+  /* Evita el zoom al pulsar dos veces seguidas en un móvil. */
+  touch-action: manipulation;
+}
+
+.button:active {
+  background: var(--accent-soft);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--accent-soft);
+  }
+}
+
+/* La acción principal: solo hay una. */
+.button-primary,
+.button-primary:hover,
+.button-primary:active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-primary:active {
+  opacity: 0.85;
+}
+
+.field {
+  width: 5rem;
+  padding: var(--space-1) var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.field[aria-invalid='true'] {
+  border: 2px solid var(--ink);
+}
+
+.position-picker {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.position-steps {
+  display: flex;
+  /* Con el texto ampliado, los botones pasan a otra fila. */
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.position-steps .button {
+  flex: 1 1 5.25rem;
+  padding-inline: var(--space-1);
+}
+
+.position-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.position-form label {
+  flex: 1;
+  line-height: 1.2;
+}
+
+.position-error {
+  flex-basis: 100%;
+  font-weight: var(--weight-strong);
+}
+
+.view-picker {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.view-picker legend {
+  padding: 0 0 var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.view-option {
+  position: relative;
+  display: grid;
+  flex: 1.4 1 5rem;
+  place-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-1);
+  /* Compensa el grosor de la línea de la opción elegida. */
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--outline);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.view-option:first-of-type {
+  flex: 1 1 3.5rem;
+}
+
+/* La opción elegida se distingue por la línea y el grosor, no solo por el color. */
+.view-option:has(:checked) {
+  padding-bottom: 0;
+  border-bottom: 3px solid var(--accent);
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.view-option:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Invisible, pero ocupa toda la opción para recibir las pulsaciones. */
+.view-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.castling-description p,
+.castling-legend {
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  text-wrap: pretty;
+}
+
+.castling-description p:first-child {
+  margin-top: var(--space-3);
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: var(--weight-strong);
+}

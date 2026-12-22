@@ -55,10 +55,40 @@ export function PositionPicker({
   };
 
   return (
-    <>
-      <form onSubmit={pickWritten}>
-        <label htmlFor={fieldId}>{texts.positionNumber}</label>{' '}
+    <div className="position-picker">
+      <div className="position-steps">
+        <button
+          className="button"
+          type="button"
+          onClick={() => {
+            onPick(previousPositionNumber(positionNumber));
+          }}
+        >
+          {texts.previousPosition}
+        </button>
+        <button
+          className="button button-primary"
+          type="button"
+          onClick={() => {
+            onPick(drawPositionNumber(positionNumber));
+          }}
+        >
+          {texts.drawPosition}
+        </button>
+        <button
+          className="button"
+          type="button"
+          onClick={() => {
+            onPick(nextPositionNumber(positionNumber));
+          }}
+        >
+          {texts.nextPosition}
+        </button>
+      </div>
+      <form className="position-form" onSubmit={pickWritten}>
+        <label htmlFor={fieldId}>{texts.positionNumber}</label>
         <input
+          className="field"
           id={fieldId}
           type="text"
           inputMode="numeric"
@@ -70,38 +100,21 @@ export function PositionPicker({
             setText(event.target.value);
             setFailedAttempts(0);
           }}
-        />{' '}
-        <button type="submit">{texts.showPosition}</button>
+        />
+        <button className="button" type="submit">
+          {texts.showPosition}
+        </button>
         {isInvalid && (
-          <p key={failedAttempts} id={errorId} role="alert">
+          <p
+            key={failedAttempts}
+            id={errorId}
+            className="position-error"
+            role="alert"
+          >
             {texts.invalidPositionNumber}
           </p>
         )}
       </form>
-      <button
-        type="button"
-        onClick={() => {
-          onPick(previousPositionNumber(positionNumber));
-        }}
-      >
-        {texts.previousPosition}
-      </button>{' '}
-      <button
-        type="button"
-        onClick={() => {
-          onPick(nextPositionNumber(positionNumber));
-        }}
-      >
-        {texts.nextPosition}
-      </button>{' '}
-      <button
-        type="button"
-        onClick={() => {
-          onPick(drawPositionNumber(positionNumber));
-        }}
-      >
-        {texts.drawPosition}
-      </button>
-    </>
+    </div>
   );
 }

@@ -1,9 +1,27 @@
-/* Estilo provisional: solo lo necesario para que el tablero se lea bien. */
+/*
+ * Los números de fila cuelgan en el margen de la página: así las casillas se
+ * alinean con el texto y aprovechan todo el ancho del móvil.
+ */
 .board {
-  --coordinate-size: 1.5rem;
+  --coordinate-size: var(--space-3);
 
   position: relative;
-  width: min(100%, 32rem);
+  width: calc(100% + var(--coordinate-size));
+  /* Que quepa entero en una pantalla baja, como un móvil en horizontal. */
+  max-width: max(16rem, 100svh - var(--space-4));
+  margin-left: calc(-1 * var(--coordinate-size));
+}
+
+@media (min-width: 64rem), (min-width: 50rem) and (max-height: 30rem) {
+  .board {
+    /* El ancho que dejan la segunda columna, su separación y los márgenes. */
+    width: min(
+      100vw - var(--panel-width) - var(--space-6) - 2 * var(--space-5),
+      100svh - 2 * var(--space-5),
+      48rem
+    );
+    max-width: none;
+  }
 }
 
 .board table {
@@ -18,26 +36,32 @@
 
 .board th {
   padding: 0;
-  font-weight: normal;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  font-weight: var(--weight-body);
+  line-height: 1;
 }
 
 .board tbody th {
   width: var(--coordinate-size);
+  padding-right: var(--space-1);
+  text-align: right;
 }
 
 .board thead th {
-  height: var(--coordinate-size);
+  height: var(--space-4);
+  vertical-align: bottom;
 }
 
 .board tbody td {
   position: relative;
   padding: 0;
-  background: #f0d9b5;
+  background: var(--square-light);
 }
 
 .board tbody tr:nth-child(odd) td:nth-child(odd),
 .board tbody tr:nth-child(even) td:nth-child(even) {
-  background: #b58863;
+  background: var(--square-dark);
 }
 
 /* Mantiene cuadradas las casillas, también las vacías. */
@@ -58,8 +82,7 @@
 .mark::before,
 .mark::after {
   position: absolute;
-  box-sizing: border-box;
-  border: 0 solid #14213d;
+  border: 0 solid var(--board-mark);
 }
 
 .mark-from::before,
@@ -88,7 +111,7 @@
 
 .castling-arrow {
   fill: none;
-  stroke: #14213d;
+  stroke: var(--board-mark);
   stroke-width: 0.08;
 }
 
@@ -97,7 +120,7 @@
 }
 
 .castling-arrows marker {
-  fill: #14213d;
+  fill: var(--board-mark);
 }
 
 .visually-hidden {

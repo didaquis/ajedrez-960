@@ -11,7 +11,11 @@ export function CastlingDescription({
     <>
       {/* La región activa está siempre en el documento: un lector de pantalla
           solo anuncia los cambios de una región que ya existía. */}
-      <div aria-live="polite" aria-atomic="true">
+      <div
+        className="castling-description"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {castling && (
           <>
             <p>{texts.castling.movement(castling)}</p>
@@ -24,7 +28,7 @@ export function CastlingDescription({
           </>
         )}
       </div>
-      {castling && <p>{texts.castling.legend}</p>}
+      {castling && <p className="castling-legend">{texts.castling.legend}</p>}
     </>
   );
 }
