@@ -1,10 +1,5 @@
 import './Board.css';
-import {
-  type Castling,
-  type CastlingSide,
-  castlingOf,
-  firstRankAfterCastling,
-} from './castling';
+import { type Castling, firstRankAfter } from './castling';
 import { CastlingArrows } from './CastlingArrows';
 import { pieceImages } from './pieces';
 import {
@@ -65,17 +60,16 @@ function markAt(
 interface BoardProps {
   positionNumber: number;
   /** Enroque cuyo resultado se muestra; sin él, se ve la posición inicial. */
-  castlingSide: CastlingSide | undefined;
+  castling: Castling | undefined;
 }
 
 /**
  * Es una tabla para que un lector de pantalla pueda recorrer las casillas y
  * anuncie la coordenada de cada una.
  */
-export function Board({ positionNumber, castlingSide }: BoardProps) {
-  const castling = castlingSide && castlingOf(positionNumber, castlingSide);
-  const firstRank = castlingSide
-    ? firstRankAfterCastling(positionNumber, castlingSide)
+export function Board({ positionNumber, castling }: BoardProps) {
+  const firstRank = castling
+    ? firstRankAfter(castling)
     : firstRankOf(positionNumber);
 
   return (

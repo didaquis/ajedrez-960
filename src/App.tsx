@@ -10,7 +10,8 @@ import { ViewPicker } from './ViewPicker';
 export function App() {
   const { positionNumber, invalidUrl, goTo } = usePosition();
   const [view, setView] = useBoardView(positionNumber);
-  const castlingSide = view === 'initial' ? undefined : view;
+  const castling =
+    view === 'initial' ? undefined : castlingOf(positionNumber, view);
 
   return (
     <>
@@ -22,11 +23,9 @@ export function App() {
         <h2 aria-live="polite" aria-atomic="true">
           {texts.position(positionNumber)}
         </h2>
-        <Board positionNumber={positionNumber} castlingSide={castlingSide} />
+        <Board positionNumber={positionNumber} castling={castling} />
         <ViewPicker view={view} onPick={setView} />
-        <CastlingDescription
-          castling={castlingSide && castlingOf(positionNumber, castlingSide)}
-        />
+        <CastlingDescription castling={castling} />
         <PositionPicker positionNumber={positionNumber} onPick={goTo} />
       </main>
       <footer>

@@ -3,7 +3,7 @@ import type { Castling, Move } from './castling';
 import type { BoardFile } from './position';
 
 /** Medidas en casillas. */
-const PIECES = {
+const ARROW_SHAPES = {
   // El rey y la torre van a distinta altura y algo desplazados para que sus
   // flechas no se tapen, ni siquiera cuando intercambian sus casillas.
   king: { height: 1.1, shift: -0.15 },
@@ -65,7 +65,7 @@ export function CastlingArrows({
             <path
               key={`${piece}${String(rank)}`}
               className={`castling-arrow castling-arrow-${piece}`}
-              d={pathOfMove(castling[piece], PIECES[piece], rank)}
+              d={pathOfMove(castling[piece], ARROW_SHAPES[piece], rank)}
               markerEnd={`url(#${arrowheadId})`}
             />
           )),

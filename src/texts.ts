@@ -18,10 +18,9 @@ function describeMovement({ king, rook }: Castling): string {
   if (rook.from === rook.to) {
     return `El rey va de ${kingFrom} a ${kingTo} y la torre no se mueve de ${rookFrom}.`;
   }
-  const movement = `l rey va de ${kingFrom} a ${kingTo} y la torre de ${rookFrom} a ${rookTo}.`;
   return king.from === rook.to && rook.from === king.to
-    ? `El rey y la torre intercambian sus casillas: e${movement}`
-    : `E${movement}`;
+    ? `El rey y la torre intercambian sus casillas: el rey va de ${kingFrom} a ${kingTo} y la torre de ${rookFrom} a ${rookTo}.`
+    : `El rey va de ${kingFrom} a ${kingTo} y la torre de ${rookFrom} a ${rookTo}.`;
 }
 
 function describeMustBeFree(files: readonly BoardFile[]): string {
@@ -62,7 +61,7 @@ export const texts = {
     movement: describeMovement,
     mustBeFree: describeMustBeFree,
     blackDoesTheSame: 'Las negras hacen lo mismo en la fila 8.',
-    blockingRook: (file: BoardFile) =>
+    otherRookInTheWay: (file: BoardFile) =>
       `La otra torre no se muestra: empieza en ${square(file)} y tiene que dejar libre esa casilla antes del enroque.`,
     hiddenPieces: 'Se ocultan las demás piezas para ver el enroque.',
     legend:

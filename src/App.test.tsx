@@ -457,6 +457,9 @@ test('un lector de pantalla anuncia la descripción del enroque', () => {
     .getByText('El rey va de e1 a g1 y la torre de h1 a f1.')
     .closest('[aria-live="polite"]');
   expect(Array.from(liveRegions)).toContain(region);
+  expect(region).toHaveTextContent(
+    'Se ocultan las demás piezas para ver el enroque.',
+  );
 });
 
 test('al cambiar de posición se vuelve a la vista «Inicial»', async () => {

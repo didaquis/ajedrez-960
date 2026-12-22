@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { castlingOf, firstRankAfterCastling } from './castling';
+import { castlingOf, firstRankAfter } from './castling';
 import { FILES, firstRankOf } from './position';
 
 const allNumbers = Array.from({ length: 960 }, (_, number) => number);
@@ -53,7 +53,7 @@ test.each([
 
     // Tras el enroque quedan el rey, su torre y la otra, salvo que esta
     // empiece en una casilla que debe estar libre.
-    const result = firstRankAfterCastling(positionNumber, side);
+    const result = firstRankAfter(castlingOf(positionNumber, side));
     const otherRook =
       FILES[
         side === 'short' ? firstRank.indexOf('R') : firstRank.lastIndexOf('R')
@@ -70,14 +70,17 @@ test.each([
 });
 
 test.each([
-  [518, 'short', undefined],
+  [518, 'short', 'a', false],
   // BBQNNRKR: la otra torre empieza en f, donde acaba la que enroca.
-  [0, 'short', 'f'],
+  [0, 'short', 'f', true],
   // RKRNNQBB: la otra torre empieza en c, donde acaba el rey.
-  [959, 'long', 'c'],
+  [959, 'long', 'c', true],
 ] as const)(
-  'posición %i, %s: la otra torre estorba en %s',
-  (positionNumber, side, blockingRook) => {
-    expect(castlingOf(positionNumber, side).blockingRook).toBe(blockingRook);
+  'posición %i, %s: la otra torre empieza en %s; estorba: %s',
+  (positionNumber, side, otherRook, isOtherRookInTheWay) => {
+    expect(castlingOf(positionNumber, side)).toMatchObject({
+      otherRook,
+      isOtherRookInTheWay,
+    });
   },
 );

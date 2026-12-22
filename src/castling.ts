@@ -19,8 +19,10 @@ export interface Castling {
   rook: Move;
   /** Casillas de ambos recorridos, sin contar las que ocupan el rey y la torre. */
   mustBeFree: readonly BoardFile[];
-  /** Columna de la otra torre, si empieza en una casilla que debe estar libre. */
-  blockingRook: BoardFile | undefined;
+  /** Columna inicial de la torre que no enroca. */
+  otherRook: BoardFile;
+  /** La otra torre empieza en una casilla que debe estar libre. */
+  isOtherRookInTheWay: boolean;
 }
 
 const DESTINATIONS = {
@@ -68,7 +70,8 @@ export function castlingOf(
     king,
     rook,
     mustBeFree,
-    blockingRook: mustBeFree.includes(otherRook) ? otherRook : undefined,
+    otherRook,
+    isOtherRookInTheWay: mustBeFree.includes(otherRook),
   };
 }
 
@@ -77,22 +80,16 @@ export function castlingOf(
  * omiten. La otra torre sigue en su casilla inicial, salvo que esta deba estar
  * libre: entonces también se omite, porque habrá tenido que moverse antes.
  */
-export function firstRankAfterCastling(
-  positionNumber: number,
-  side: CastlingSide,
-): readonly (FirstRankPiece | undefined)[] {
-  const { king, rook, blockingRook } = castlingOf(positionNumber, side);
-  const firstRank = firstRankOf(positionNumber);
-
-  return FILES.map((file, index) => {
+export function firstRankAfter({
+  king,
+  rook,
+  otherRook,
+}: Castling): readonly (FirstRankPiece | undefined)[] {
+  return FILES.map((file) => {
+    // El destino manda: si la otra torre estorba, es justo en uno de los dos.
     if (file === king.to) {
       return 'K';
     }
-    if (file === rook.to) {
-      return 'R';
-    }
-    const isOtherRook =
-      firstRank[index] === 'R' && file !== rook.from && file !== blockingRook;
-    return isOtherRook ? 'R' : undefined;
+    return file === rook.to || file === otherRook ? 'R' : undefined;
   });
 }

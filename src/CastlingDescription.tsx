@@ -17,18 +17,14 @@ export function CastlingDescription({
             <p>{texts.castling.movement(castling)}</p>
             <p>{texts.castling.mustBeFree(castling.mustBeFree)}</p>
             <p>{texts.castling.blackDoesTheSame}</p>
-            {castling.blockingRook && (
-              <p>{texts.castling.blockingRook(castling.blockingRook)}</p>
+            <p>{texts.castling.hiddenPieces}</p>
+            {castling.isOtherRookInTheWay && (
+              <p>{texts.castling.otherRookInTheWay(castling.otherRook)}</p>
             )}
           </>
         )}
       </div>
-      {castling && (
-        <>
-          <p>{texts.castling.hiddenPieces}</p>
-          <p>{texts.castling.legend}</p>
-        </>
-      )}
+      {castling && <p>{texts.castling.legend}</p>}
     </>
   );
 }
