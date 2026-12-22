@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectPosition } from './board';
 
 test('al abrir la URL de una posición se ve su tablero', async ({ page }) => {
   await page.goto('/518');
@@ -7,13 +8,7 @@ test('al abrir la URL de una posición se ve su tablero', async ({ page }) => {
   await expect(
     page.getByRole('heading', { level: 1, name: 'Ajedrez 960' }),
   ).toBeVisible();
-  await expect(page.getByText('Posición 518')).toBeVisible();
-
-  const pieces = page.getByRole('table').getByRole('img');
-  await expect(pieces).toHaveCount(32);
-  for (const piece of await pieces.all()) {
-    await expect(piece).not.toHaveJSProperty('naturalWidth', 0);
-  }
+  await expectPosition(page, 518);
 });
 
 test('«atrás» no se queda atrapado en la portada', async ({ page }) => {

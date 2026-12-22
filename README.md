@@ -44,6 +44,12 @@ npm run build    # genera dist/
 npm run preview  # sirve dist/ en local
 ```
 
+## Uso sin conexión
+
+La web es una PWA instalable. `vite-plugin-pwa` genera el manifiesto y el service worker al compilar, así que en `npm run dev` no están activos: para probarlos hay que usar `npm run build` y `npm run preview`.
+
+El service worker guarda la aplicación entera en la primera visita. Cuando se publica una versión nueva, la siguiente visita la descarga en segundo plano y la posterior ya la muestra.
+
 ## Textos de la interfaz
 
 Están todos en `src/texts.ts`. Los componentes los importan de ahí.
@@ -51,3 +57,5 @@ Están todos en `src/texts.ts`. Los componentes los importan de ahí.
 ## Piezas
 
 Las piezas de `src/pieces/` son obra de Colin M.L. Burnett y se usan con licencia BSD. El texto de la licencia está en `public/licencia-piezas.txt` y se publica con la web.
+
+Los iconos de `public/icons/` usan el caballo blanco de ese mismo juego. Los PNG se exportan a partir de `icon.svg`; en `icon-maskable-512.png` y `apple-touch-icon.png` el fondo no tiene esquinas redondeadas y la pieza es más pequeña, para que quepa entera cuando el sistema recorta el icono.
