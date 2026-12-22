@@ -6,6 +6,11 @@ Generador de posiciones iniciales de Chess960, para colocar las piezas en un tab
 - Gira el tablero y consulta cómo quedan los enroques.
 - Comparte el enlace de la posición o copia su FEN.
 
+<p>
+  <img src="docs/screenshots/movil-posicion.png" width="300" alt="La posición 300 en un móvil: el tablero con las piezas colocadas y, debajo, los botones para sortear, elegir otra posición y copiar el enlace o el FEN." />
+  <img src="docs/screenshots/movil-enroque.png" width="300" alt="El enroque corto de la posición 300: una flecha lleva el rey de e1 a g1 y un texto explica el movimiento." />
+</p>
+
 Es una aplicación estática hecha con Vite, React y TypeScript.
 
 ## Documentación
@@ -90,6 +95,8 @@ Usa el navegador de los tests end-to-end, que tiene que estar instalado.
 ## Diseño
 
 El sistema de diseño se describe en [`DESIGN.md`](DESIGN.md).
+
+Las capturas de este README están en `docs/screenshots/`. Hay que repetirlas a mano si cambia el aspecto de la web: posición 300, 390 × 960 px y densidad 2.
 
 Los colores, la tipografía y el espaciado son variables de `src/tokens.css`. Solo hay tema oscuro, sea cual sea el del sistema. El color de fondo se repite en `index.html` y en el manifiesto (`vite.config.ts`), que no pueden leer variables de CSS.
 

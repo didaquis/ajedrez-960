@@ -557,6 +557,9 @@ function arrows() {
   const { ranks, files } = coordinates();
   const svg = document.querySelector('.castling-arrows');
   const squareSize = Number(svg?.getAttribute('viewBox')?.split(' ')[2]) / 8;
+  const arrowheadLength = Number(
+    svg?.querySelector('marker')?.getAttribute('markerWidth'),
+  );
   const squareAt = (x: number, y: number) => {
     // La flecha toca el borde interior de la primera o de la última fila.
     const row = y === squareSize ? 0 : y === 7 * squareSize ? 7 : NaN;
@@ -565,12 +568,14 @@ function arrows() {
 
   return Array.from(svg?.querySelectorAll('.castling-arrow') ?? [], (arrow) => {
     // M x y V giro H x V y
-    const [startX, startY, , endX, endY] = Array.from(
+    const [startX, startY, turnY = NaN, endX, baseY = NaN] = Array.from(
       arrow.getAttribute('d')?.matchAll(/\d+/g) ?? [],
       Number,
     );
+    // La línea acaba en la base de la punta, que sigue en la misma dirección.
+    const endY = baseY + Math.sign(baseY - turnY) * arrowheadLength;
     const piece = arrow.matches('.castling-arrow-king') ? 'rey' : 'torre';
-    return `${piece} ${squareAt(startX ?? NaN, startY ?? NaN)}-${squareAt(endX ?? NaN, endY ?? NaN)}`;
+    return `${piece} ${squareAt(startX ?? NaN, startY ?? NaN)}-${squareAt(endX ?? NaN, endY)}`;
   }).sort();
 }
 
