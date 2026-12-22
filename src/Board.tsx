@@ -1,6 +1,11 @@
 import './Board.css';
 import { pieceImages } from './pieces';
-import { type Color, firstRankOf, type Piece } from './position';
+import {
+  type Color,
+  type FirstRankPiece,
+  firstRankOf,
+  type Piece,
+} from './position';
 import { texts } from './texts';
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
@@ -12,15 +17,16 @@ interface PlacedPiece {
 }
 
 function pieceAt(
-  firstRank: readonly Piece[],
+  firstRank: readonly FirstRankPiece[],
   rank: number,
   fileIndex: number,
 ): PlacedPiece | undefined {
-  const piece = rank === 1 || rank === 8 ? firstRank[fileIndex] : 'P';
-  if (!piece || (rank > 2 && rank < 7)) {
+  if (rank > 2 && rank < 7) {
     return undefined;
   }
-  return { color: rank <= 2 ? 'white' : 'black', piece };
+  const color = rank <= 2 ? 'white' : 'black';
+  const piece = rank === 2 || rank === 7 ? 'P' : firstRank[fileIndex];
+  return piece && { color, piece };
 }
 
 /**

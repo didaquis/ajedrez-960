@@ -1,9 +1,11 @@
-/** Inicial inglesa de cada pieza, la que usan la notación y el FEN. */
-export type Piece = 'K' | 'Q' | 'R' | 'B' | 'N' | 'P';
+/** Inicial inglesa de cada pieza de la primera fila, la que usa la notación. */
+export type FirstRankPiece = 'K' | 'Q' | 'R' | 'B' | 'N';
+
+export type Piece = FirstRankPiece | 'P';
 
 export type Color = 'white' | 'black';
 
-export const POSITION_COUNT = 960;
+const POSITION_COUNT = 960;
 
 /** Las diez formas de repartir dos caballos en cinco casillas libres, en el orden de Scharnagl. */
 const KNIGHT_PLACEMENTS = [
@@ -27,29 +29,31 @@ export function isPositionNumber(value: number): boolean {
  * Piezas de la primera fila de las blancas, de la columna a a la h, según la
  * numeración de Scharnagl.
  */
-export function firstRankOf(positionNumber: number): readonly Piece[] {
+export function firstRankOf(positionNumber: number): readonly FirstRankPiece[] {
   if (!isPositionNumber(positionNumber)) {
     throw new RangeError(`Invalid position number: ${String(positionNumber)}`);
   }
 
-  const lightBishop = positionNumber % 4;
-  const darkBishop = Math.floor(positionNumber / 4) % 4;
-  const queen = Math.floor(positionNumber / 16) % 6;
-  const knights = KNIGHT_PLACEMENTS[Math.floor(positionNumber / 96)] ?? [];
+  const lightBishopSlot = positionNumber % 4;
+  const darkBishopSlot = Math.floor(positionNumber / 4) % 4;
+  const queenSlot = Math.floor(positionNumber / 16) % 6;
+  const knightSlots = KNIGHT_PLACEMENTS[Math.floor(positionNumber / 96)] ?? [];
 
   // Se construye en orden inverso al de Scharnagl (alfiles, dama, caballos y el
   // resto): al insertar, cada pieza queda en la casilla libre que le corresponde.
-  const rank: Piece[] = ['R', 'K', 'R'];
-  for (const knight of knights) {
-    rank.splice(knight, 0, 'N');
+  const rank: FirstRankPiece[] = ['R', 'K', 'R'];
+  for (const slot of knightSlots) {
+    rank.splice(slot, 0, 'N');
   }
-  rank.splice(queen, 0, 'Q');
+  rank.splice(queenSlot, 0, 'Q');
 
   // Los alfiles van en casillas fijas; insertarlos de izquierda a derecha deja
   // cada uno en la suya.
-  const bishops = [2 * lightBishop + 1, 2 * darkBishop].sort((a, b) => a - b);
-  for (const bishop of bishops) {
-    rank.splice(bishop, 0, 'B');
+  const bishopSquares = [2 * lightBishopSlot + 1, 2 * darkBishopSlot].sort(
+    (a, b) => a - b,
+  );
+  for (const square of bishopSquares) {
+    rank.splice(square, 0, 'B');
   }
 
   return rank;
