@@ -168,7 +168,7 @@
 
 .position-form label {
   flex-basis: 100%;
-  /* Tan cerca de su campo como la leyenda del selector de vista. */
+  /* Más cerca de su campo que los controles entre sí. */
   margin-bottom: calc(var(--space-1) - var(--space-2));
   color: var(--ink-soft);
   font-size: var(--text-small);
@@ -192,12 +192,6 @@
   margin: 0;
   padding: 0;
   border: 0;
-}
-
-.view-picker legend {
-  padding: 0 0 var(--space-1);
-  color: var(--ink-soft);
-  font-size: var(--text-small);
 }
 
 .view-option {

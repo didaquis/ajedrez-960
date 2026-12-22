@@ -42,7 +42,7 @@
   --text-small: 0.875rem;
   --text-body: 1rem;
   --text-title: clamp(1.25rem, 8.5vw, 1.75rem);
-  --text-display: clamp(2rem, 15.5vw, 3.75rem);
+  --text-display: clamp(2rem, 10.25vw, 2.5rem);
   --weight-body: 400;
   --weight-strong: 600;
 
@@ -63,6 +63,13 @@
   --panel-min-width: var(--panel-width);
   --columns-gap: var(--space-6);
   --columns-margin: var(--space-5);
+}
+
+/* En escritorio, el titular no le quita sitio al tablero. */
+@media (min-width: 64rem) {
+  :root {
+    --text-display: 3.75rem;
+  }
 }
 
 /*

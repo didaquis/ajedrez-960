@@ -13,7 +13,7 @@ export function ViewPicker({ view, onPick }: ViewPickerProps) {
 
   return (
     <fieldset className="view-picker">
-      <legend>{texts.viewPicker}</legend>
+      <legend className="visually-hidden">{texts.viewPicker}</legend>
       {VIEWS.map((option) => (
         <label key={option} className="view-option">
           <input

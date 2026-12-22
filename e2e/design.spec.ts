@@ -113,7 +113,7 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
   await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
   for (const name of [
     'Posición 517',
-    'Sortear',
+    'Sortear posición',
     'Posición 519',
     'Ver posición',
     'Girar el tablero',
@@ -138,10 +138,24 @@ test('en el móvil, el selector de enroque se ve sin desplazarse', async ({
   await page.goto('/518');
 
   await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('button', { name: 'Sortear' })).toBeInViewport({
+  await expect(
+    page.getByRole('button', { name: 'Sortear posición' }),
+  ).toBeInViewport({
     ratio: 1,
   });
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
+});
+
+test('en el móvil, al elegir un enroque asoma su explicación', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/93');
+  await page.getByRole('radio', { name: 'Enroque largo' }).check();
+
+  await expect(
+    page.getByText('El rey va de e1 a c1 y la torre de c1 a d1.'),
+  ).toBeInViewport({ ratio: 1 });
 });
 
 test('a 320 px de ancho la etiqueta del número ocupa como mucho dos líneas', async ({
@@ -201,7 +215,7 @@ for (const { width, height } of [
     await expect(board).toBeInViewport({ ratio: 1 });
     for (const name of [
       'Posición 517',
-      'Sortear',
+      'Sortear posición',
       'Posición 519',
       'Ver posición',
     ]) {
