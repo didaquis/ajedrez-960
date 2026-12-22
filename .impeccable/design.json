@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T19:58:09.062Z",
+  "generatedAt": "2026-12-22T19:59:40.905Z",
   "title": "Design System: Ajedrez 960",
   "extensions": {
     "colorMeta": {
@@ -321,12 +321,12 @@
       "Don't recurrir al ajedrez de lujo: ni madera, ni dorados, ni texturas, ni serifas ornamentales.",
       "Don't añadir un segundo acento, tampoco rojo para los errores.",
       "Don't oscurecer las casillas hasta que el contorno negro de las piezas baje de 3:1.",
-      "Don't animar nada más que el deslizamiento de las piezas."
+      "Don't animar como decoración. Una animación tiene que ayudar a entender un cambio, ser breve y desactivarse con movimiento reducido."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "e65f3078198f6277862931a14db678218a3774404793cc4e8da7b19d8d266aa1"
+    "digest": "24025ce3310120888eae8b2e20ce212904c2cb00221e135d30ea73114fc75d74"
   }
 }

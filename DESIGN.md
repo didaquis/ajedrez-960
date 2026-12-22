@@ -243,4 +243,4 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 - **Don't** recurrir al ajedrez de lujo: ni madera, ni dorados, ni texturas, ni serifas ornamentales.
 - **Don't** añadir un segundo acento, tampoco rojo para los errores.
 - **Don't** oscurecer las casillas hasta que el contorno negro de las piezas baje de 3:1.
-- **Don't** animar nada más que el deslizamiento de las piezas.
+- **Don't** animar como decoración. Una animación tiene que ayudar a entender un cambio, ser breve y desactivarse con movimiento reducido.
