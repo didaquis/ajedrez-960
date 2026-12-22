@@ -50,7 +50,7 @@ export const texts = {
     heading: 'Esta dirección no corresponde a ninguna posición',
     nextStep: 'Sortea una o escribe su número.',
   },
-  positionNumber: 'Posición (0 a 959)',
+  positionNumber: 'Posición de 0 a 959',
   showPosition: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',
   previousPosition: 'Anterior',

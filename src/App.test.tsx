@@ -303,7 +303,7 @@ function choose(text: string) {
 }
 
 function numberField() {
-  return screen.getByRole('textbox', { name: 'Posición (0 a 959)' });
+  return screen.getByRole('textbox', { name: 'Posición de 0 a 959' });
 }
 
 test.each([
