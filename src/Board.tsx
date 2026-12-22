@@ -1,7 +1,8 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import './Board.css';
 import { type Castling, firstRankAfter } from './castling';
 import { CastlingArrows } from './CastlingArrows';
+import { pieceFilesOf } from './piece-id';
 import { pieceImages } from './pieces';
 import {
   type BoardFile,
@@ -12,6 +13,7 @@ import {
   type Piece,
 } from './position';
 import { texts } from './texts';
+import { useSlidingPieces } from './use-sliding-pieces';
 
 /** Filas y columnas en el orden en que se ven, de arriba abajo y de izquierda a derecha. */
 const LAYOUTS: Record<
@@ -84,13 +86,20 @@ export function Board({ positionNumber, castling, orientation }: BoardProps) {
     ? firstRankAfter(castling)
     : firstRankOf(positionNumber);
 
+  const tableRef = useRef<HTMLTableElement>(null);
+  const pieceFiles = pieceFilesOf(firstRank, castling);
+  const pieceIds = new Map(
+    Array.from(pieceFiles, ([id, fileIndex]) => [FILES[fileIndex], id]),
+  );
+  useSlidingPieces(tableRef, pieceFiles, orientation);
+
   return (
     <div className="board">
       {/* Da nombre a la tabla y, como región activa, anuncia cada giro. */}
       <p id={nameId} className="visually-hidden" aria-live="polite">
         {texts.boardSeenFrom[orientation]}
       </p>
-      <table aria-labelledby={nameId}>
+      <table ref={tableRef} aria-labelledby={nameId}>
         {/* Los encabezados van primero en el documento para que se asocien a sus
           columnas; el CSS los coloca debajo del tablero. */}
         <thead>
@@ -116,6 +125,10 @@ export function Board({ positionNumber, castling, orientation }: BoardProps) {
                       <img
                         src={pieceImages[placed.color][placed.piece]}
                         alt={texts.pieces[placed.color][placed.piece]}
+                        data-piece={
+                          // Los peones no se mueven.
+                          placed.piece === 'P' ? undefined : pieceIds.get(file)
+                        }
                       />
                     )}
                     {mark && (
