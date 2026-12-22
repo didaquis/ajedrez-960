@@ -62,3 +62,20 @@ export function firstRankOf(positionNumber: number): readonly FirstRankPiece[] {
 export function randomPositionNumber(): number {
   return Math.floor(Math.random() * POSITION_COUNT);
 }
+
+/** Sorteo: todas las posiciones son equiprobables salvo la que se está mostrando. */
+export function drawPositionNumber(shownPositionNumber: number): number {
+  const drawn = Math.floor(Math.random() * (POSITION_COUNT - 1));
+  // Saltarse la que se muestra deja las otras 959 con la misma probabilidad.
+  return drawn < shownPositionNumber ? drawn : drawn + 1;
+}
+
+/** De la última se pasa a la primera. */
+export function nextPositionNumber(positionNumber: number): number {
+  return (positionNumber + 1) % POSITION_COUNT;
+}
+
+/** De la primera se pasa a la última. */
+export function previousPositionNumber(positionNumber: number): number {
+  return (positionNumber + POSITION_COUNT - 1) % POSITION_COUNT;
+}

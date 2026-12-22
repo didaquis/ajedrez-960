@@ -33,3 +33,30 @@ test('la licencia de las piezas se publica con la web', async ({ page }) => {
 
   await expect(page.getByText('Colin M.L. Burnett')).toBeVisible();
 });
+
+test('elegir un número, avanzar, sortear y volver atrás', async ({ page }) => {
+  await page.goto('/518');
+
+  const field = page.getByRole('textbox', { name: 'Número de posición' });
+  await field.fill('958');
+  await field.press('Enter');
+  await expect(page).toHaveURL('/958');
+  await expect(page.getByText('Posición 958')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page).toHaveURL('/959');
+  await expect(page.getByText('Posición 959')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Sortear' }).click();
+  await expect(page).not.toHaveURL('/959');
+  await expect(page).toHaveURL(/\/\d{1,3}$/);
+  await expect(page.getByText('Posición 959')).toBeHidden();
+
+  await page.goBack();
+  await expect(page).toHaveURL('/959');
+  await expect(page.getByText('Posición 959')).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL('/958');
+  await expect(page.getByText('Posición 958')).toBeVisible();
+});
