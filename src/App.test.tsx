@@ -455,7 +455,7 @@ test('se abre en la vista «Inicial», sin nada del enroque', () => {
     screen.getByText('Enroque largo'),
   ]);
   expect(screen.getByRole('radio', { name: 'Inicial' })).toBeChecked();
-  expect(screen.queryByText(/Se ocultan/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/^El rey/)).not.toBeInTheDocument();
   expect(marksInRank('1')).toEqual([]);
 });
 
@@ -487,9 +487,6 @@ test('el enroque corto muestra el resultado en ambos bandos, solo con reyes y to
   for (const rank of ['2', '3', '4', '5', '6', '7']) {
     expect(piecesInRank(rank)).toEqual(Array(8).fill(''));
   }
-  expect(
-    screen.getByText('Se ocultan las demás piezas para ver el enroque.'),
-  ).toBeInTheDocument();
   expect(window.location.pathname).toBe('/518');
 });
 
@@ -562,9 +559,6 @@ test.each([
 
   expect(screen.getByText(movement)).toBeInTheDocument();
   expect(screen.getByText(mustBeFree)).toBeInTheDocument();
-  expect(
-    screen.getByText('Las negras hacen lo mismo en la fila 8.'),
-  ).toBeInTheDocument();
 });
 
 test('si la otra torre estorba, no se muestra y se explica por qué', () => {
@@ -601,9 +595,7 @@ test('un lector de pantalla anuncia la descripción del enroque', () => {
     .getByText('El rey va de e1 a g1 y la torre de h1 a f1.')
     .closest('[aria-live="polite"]');
   expect(Array.from(liveRegions)).toContain(region);
-  expect(region).toHaveTextContent(
-    'Se ocultan las demás piezas para ver el enroque.',
-  );
+  expect(region).toHaveTextContent('Deben estar libres f1 y g1.');
 });
 
 test('al cambiar de posición se vuelve a la vista «Inicial»', async () => {
@@ -627,7 +619,7 @@ test('se puede volver a la vista «Inicial» sin cambiar de posición', () => {
   show('Inicial');
 
   expect(piecesInRank('2')).toEqual(Array(8).fill('peón blanco'));
-  expect(screen.queryByText(/Se ocultan/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/^El rey/)).not.toBeInTheDocument();
 });
 
 test('la orientación se mantiene al cambiar de posición y no pasa a la URL', async () => {

@@ -181,15 +181,15 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Texto normal, etiquetas y campos."
+        "purpose": "Texto normal, etiquetas, campos y la descripción del enroque."
       },
       "body-strong": {
         "displayName": "Body strong",
-        "purpose": "Botones, nombre de la web, errores y primera frase del enroque."
+        "purpose": "Botones, nombre de la web y errores."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Coordenadas, leyendas, opciones de vista y explicaciones."
+        "purpose": "Coordenadas, leyendas y opciones de vista."
       }
     },
     "shadows": [],

@@ -158,9 +158,9 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 - **Display** (600, `clamp(2rem, 15.5vw, 3.75rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil, «Posición 518» llena casi todo el ancho. En un móvil en horizontal mide 3rem.
 - **Title** (600, `clamp(1.25rem, 8.5vw, 1.75rem)`, interlineado 1,2, tracking -0,02em): el titular de la página 404, con líneas equilibradas.
-- **Body** (400, 1rem, interlineado 1,5): el texto normal, las etiquetas y los campos.
-- **Body strong** (600, 1rem, interlineado 1,5): los botones, el nombre de la web, los errores y la primera frase del enroque.
-- **Small** (400, 0,875rem, interlineado 1,5; 1,2 dentro de un control y 1 en las coordenadas): coordenadas, leyendas, opciones de vista y explicaciones. Con grosor 600, la vista elegida y los botones de copiar.
+- **Body** (400, 1rem, interlineado 1,5): el texto normal, las etiquetas, los campos y la descripción del enroque.
+- **Body strong** (600, 1rem, interlineado 1,5): los botones, el nombre de la web y los errores.
+- **Small** (400, 0,875rem, interlineado 1,5; 1,2 dentro de un control y 1 en las coordenadas): coordenadas, leyendas y opciones de vista. Con grosor 600, la vista elegida y los botones de copiar.
 
 ### Named Rules
 

@@ -20,8 +20,6 @@ export function CastlingDescription({
           <>
             <p>{texts.castling.movement(castling)}</p>
             <p>{texts.castling.mustBeFree(castling.mustBeFree)}</p>
-            <p>{texts.castling.blackDoesTheSame}</p>
-            <p>{texts.castling.hiddenPieces}</p>
             {castling.isOtherRookInTheWay && (
               <p>{texts.castling.otherRookInTheWay(castling.otherRook)}</p>
             )}
