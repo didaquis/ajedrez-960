@@ -76,7 +76,7 @@ components:
     typography: '{typography.body}'
     rounded: '{rounded.radius}'
     padding: '0.25rem 0.5rem'
-    width: '5rem'
+    width: '3.75rem'
     height: '2.75rem'
   view-option:
     textColor: '{colors.ink-soft}'
@@ -172,7 +172,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 **Ritmo:** 0,5rem entre controles de un mismo grupo, 1rem entre filas relacionadas y 1,5rem entre grupos. Los botones de una fila se reparten el ancho y saltan de línea cuando el texto se amplía.
 
-**404:** una sola columna del ancho del panel, también en escritorio.
+**404:** una sola columna. En el móvil es la misma que la de una posición; con dos columnas, se queda en el ancho del panel.
 
 ### Named Rules
 
@@ -208,7 +208,7 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 
 ### Inputs / Fields
 
-- **Campo** (`.field`): del alto de un botón y con su mismo borde, de 5rem de ancho y con la etiqueta siempre visible a la izquierda.
+- **Campo** (`.field`): del alto de un botón y con su mismo borde, de 3,75rem de ancho y con la etiqueta siempre visible a la izquierda.
 - **Error:** borde de 2px en Tiza y, debajo, el aviso en negrita a todo el ancho. Desaparece al volver a escribir.
 
 ### Navigation

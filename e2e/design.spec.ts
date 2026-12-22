@@ -125,6 +125,38 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
     });
   }
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(
+    720,
+  );
+});
+
+test('a 320 px de ancho la etiqueta del número ocupa como mucho dos líneas', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/518');
+
+  const lines = await page
+    .getByText('Posición de 0 a 959')
+    .evaluate(
+      (label) =>
+        label.getBoundingClientRect().height /
+        parseFloat(getComputedStyle(label).lineHeight),
+    );
+  expect(Math.round(lines)).toBeLessThanOrEqual(2);
+});
+
+test('en el móvil, la página 404 se alinea con la de una posición', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 412, height: 732 });
+  const nameBox = () =>
+    page.getByRole('heading', { name: 'Ajedrez 960' }).boundingBox();
+  await page.goto('/518');
+  const expected = await nameBox();
+
+  await page.goto('/hola');
+  expect(await nameBox()).toEqual(expected);
 });
 
 // Sin las barras del navegador ni, en un iPhone, los márgenes de la muesca.
