@@ -1,6 +1,18 @@
 # Ajedrez 960
 
-Generador de posiciones iniciales de Chess960. Aplicación estática hecha con Vite, React y TypeScript.
+Generador de posiciones iniciales de Chess960, para colocar las piezas en un tablero físico: <https://ajedrez960.netlify.app>.
+
+- Sortea una posición o elígela por su número, de 0 a 959.
+- Gira el tablero y consulta cómo quedan los enroques.
+- Comparte el enlace de la posición o copia su FEN.
+
+Es una aplicación estática hecha con Vite, React y TypeScript.
+
+## Documentación
+
+- [`PRODUCT.md`](PRODUCT.md): para quién es la web, qué hace y qué queda fuera.
+- [`DESIGN.md`](DESIGN.md): el sistema de diseño.
+- [`CONTEXT.md`](CONTEXT.md): el vocabulario del proyecto.
 
 ## Requisitos
 
@@ -46,7 +58,7 @@ npm run preview  # sirve dist/ en local
 
 ## Desplegar
 
-La web está en <https://ajedrez960.netlify.app>. Netlify compila y publica cada cambio que llega a `main`, con la configuración de `netlify.toml`. No espera a la CI: conviene fusionar solo las PR que la tengan en verde.
+Netlify compila y publica cada cambio que llega a `main`, con la configuración de `netlify.toml`. No espera a la CI: conviene fusionar solo las PR que la tengan en verde.
 
 - **Vista previa**: cada PR tiene la suya, en una URL pública que Netlify enlaza en la propia PR.
 - **Direcciones**: al compilar se genera `dist/_redirects`, con una regla por posición. Las demás direcciones responden con el código 404. `npm run preview` no aplica estas reglas y siempre responde 200: el código se comprueba en la vista previa de la PR.
@@ -76,6 +88,8 @@ npm run preview-image
 Usa el navegador de los tests end-to-end, que tiene que estar instalado.
 
 ## Diseño
+
+El sistema de diseño se describe en [`DESIGN.md`](DESIGN.md).
 
 Los colores, la tipografía y el espaciado son variables de `src/tokens.css`. Solo hay tema oscuro, sea cual sea el del sistema. El color de fondo se repite en `index.html` y en el manifiesto (`vite.config.ts`), que no pueden leer variables de CSS.
 
