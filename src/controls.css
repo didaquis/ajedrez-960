@@ -76,44 +76,107 @@
   opacity: 0.85;
 }
 
+/* Más oscuros que la página: son un hueco para el texto, no un botón. */
+.field,
+.number-field {
+  background: var(--hollow);
+}
+
 .field {
-  width: 3.75rem;
   padding: var(--space-1) var(--space-2);
+}
+
+/* El número y su botón, dentro del mismo hueco. */
+.number-field {
+  --line: 1px;
+
+  display: flex;
+  flex: 1 0 7.5rem;
+  min-height: var(--control-height);
+  border: var(--line) solid var(--outline);
+  border-radius: var(--radius);
+}
+
+.number-field:has([aria-invalid='true']) {
+  --line: 2px;
+
+  border-color: var(--ink);
+}
+
+.number-field:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.number-field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  /* Compensa el grosor de la línea, para que el error no mueva el número. */
+  padding: 0 0 0 calc(var(--space-2) - var(--line));
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
   font-variant-numeric: tabular-nums;
 }
 
-.field[aria-invalid='true'] {
-  border: 2px solid var(--ink);
+.number-field input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
 }
 
-.position-picker {
-  display: grid;
-  gap: var(--space-3);
+/*
+ * Tan alto como el hueco, para pulsarlo bien. El borde transparente deja ver
+ * alrededor el fondo del hueco.
+ */
+.number-field button {
+  flex: none;
+  margin: calc(-1 * var(--line));
+  padding: 0 var(--space-2);
+  border: var(--space-1) solid transparent;
+  border-radius: calc(var(--radius) + var(--space-1));
+  background: var(--accent-soft) padding-box;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.position-steps {
+/* El anillo cabe en el borde transparente, sin tapar el número. */
+.number-field button:focus-visible {
+  outline-offset: -2px;
+}
+
+.number-field button:active {
+  opacity: 0.85;
+}
+
+.button-draw {
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.position-form {
   display: flex;
   /* Con el texto ampliado, los botones pasan a otra fila. */
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.position-steps .button {
-  flex: 1 1 5.25rem;
-  padding-inline: var(--space-1);
-}
-
-.position-form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
 .position-form label {
-  flex: 1;
-  line-height: 1.2;
-  text-wrap: balance;
+  flex-basis: 100%;
+  /* Tan cerca de su campo como la leyenda del selector de vista. */
+  margin-bottom: calc(var(--space-1) - var(--space-2));
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.position-form .button-step {
+  flex: 1 0 4.5rem;
+  padding-inline: var(--space-1);
 }
 
 .position-error {
@@ -224,5 +287,7 @@
 
 .copy-by-hand .field {
   flex: 1;
+  /* Sin esto, el ancho propio del campo ensancharía la página. */
+  width: 0;
   min-width: 0;
 }

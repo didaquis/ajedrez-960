@@ -21,6 +21,7 @@
 
   /* Color. `--paper` se repite en `index.html` y en el manifiesto. */
   --paper: #17251f;
+  --hollow: #0a130f;
   --ink: #e9f0ec;
   --ink-soft: #a9bab1;
   --outline: #7c9287;

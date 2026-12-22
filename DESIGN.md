@@ -3,6 +3,7 @@ name: Ajedrez 960
 description: Un tablero sobre fieltro verde oscuro, con lo justo alrededor para colocar las piezas.
 colors:
   paper: '#17251f'
+  hollow: '#0a130f'
   ink: '#e9f0ec'
   ink-soft: '#a9bab1'
   outline: '#7c9287'
@@ -72,11 +73,17 @@ components:
     padding: '0'
     size: '2.75rem'
   field:
+    backgroundColor: '{colors.hollow}'
     textColor: '{colors.ink}'
     typography: '{typography.body}'
     rounded: '{rounded.radius}'
     padding: '0.25rem 0.5rem'
-    width: '3.75rem'
+    height: '2.75rem'
+  field-button:
+    backgroundColor: '{colors.accent-soft}'
+    textColor: '{colors.ink}'
+    typography: '{typography.body-strong}'
+    rounded: '{rounded.radius}'
     height: '2.75rem'
   view-option:
     textColor: '{colors.ink-soft}'
@@ -118,13 +125,14 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 - **Verde fieltro** (`accent`, #86cfae): el botón «Sortear», la línea de la vista elegida y el anillo de foco. Nada más.
 - **Tinta sobre fieltro** (`on-accent`, #0d1f17): el texto sobre Verde fieltro (contraste 9,4:1).
-- **Fieltro en sombra** (`accent-soft`, #263d33): el fondo de un botón secundario al pasar el ratón o pulsarlo.
+- **Fieltro en sombra** (`accent-soft`, #263d33): el fondo de un botón secundario al pasar el ratón o pulsarlo, y el del botón «Ver», dentro del campo.
 
 ### Neutral
 
 - **Fieltro nocturno** (`paper`, #17251f): el fondo de la página. Está repetido en `index.html` y en el manifiesto, y los tres tienen que cambiar a la vez.
+- **Hueco** (`hollow`, #0a130f): el fondo de los campos. Es más oscuro que la página para que un campo vacío no parezca un botón sin texto.
 - **Tiza** (`ink`, #e9f0ec): el texto principal, los iconos y el borde de un campo con error (13,7:1 sobre el fondo).
-- **Tiza gastada** (`ink-soft`, #a9bab1): el nombre de la web, las coordenadas, las leyendas y las vistas no elegidas (7,8:1 sobre el fondo).
+- **Tiza gastada** (`ink-soft`, #a9bab1): el nombre de la web, las coordenadas, las leyendas, las vistas no elegidas y el número actual dentro del campo (7,8:1 sobre el fondo).
 - **Costura** (`outline`, #7c9287): los bordes de botones y campos y la línea base del selector de vista (4,8:1 sobre el fondo).
 
 ### Tablero
@@ -162,11 +170,11 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ## Layout
 
-**Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. El margen y la separación son de 1rem.
+**Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. Los controles van de lo que más ayuda a empezar la partida a lo que menos: «Sortear», el selector de vista con el botón de girar, el número de posición con las contiguas y copiar. A 390 × 664 px, el selector de vista se ve sin desplazarse. El margen y la separación son de 1rem.
 
 **Escritorio** (desde 64rem de ancho): el tablero ocupa la primera columna y todo lo demás se apila en un panel de 22rem a la derecha, separado 4rem. El margen de la página es de 2,5rem.
 
-**Móvil en horizontal** (desde 40rem de ancho, si la altura no pasa de 30rem): las mismas dos columnas, más apretadas para que el tablero sea lo más grande posible. El panel mide entre 18 y 22rem, la separación es de 1,5rem y el margen, de 1rem. El tablero se queda fijo mientras se recorren los controles. La condición de las dos composiciones está repetida en `App.css` y `Board.css`, y las medidas cambian en `tokens.css`.
+**Móvil en horizontal** (desde 40rem de ancho, si la altura no pasa de 30rem): las mismas dos columnas, más apretadas para que el tablero sea lo más grande posible. El panel mide entre 18 y 22rem, la separación es de 1,5rem y el margen, de 1rem. También se reduce el espacio entre filas y entre grupos. El tablero se queda fijo mientras se recorren los controles. La condición de las dos composiciones está repetida en `App.css` y `Board.css`, y las medidas cambian en `tokens.css`.
 
 **Tablero:** los números de fila cuelgan en el margen de la página, de modo que las casillas se alinean con el texto y aprovechan todo el ancho. Siempre cabe entero en la altura de la pantalla, y en escritorio no pasa de 48rem.
 
@@ -204,12 +212,14 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 
 - **Secundario** (`.button`): transparente, con borde Costura y texto Tiza en negrita. Al pasar el ratón o pulsarlo, el fondo pasa a Fieltro en sombra.
 - **Principal** (`.button-primary`): fondo y borde Verde fieltro, con Tinta sobre fieltro. No cambia al pasar el ratón y baja a una opacidad de 0,85 al pulsarlo. Solo hay uno: «Sortear».
-- **Contiguo** (`.button-step`): un botón secundario con el número de la posición a la que lleva, en cifras tabulares, y una flecha hacia su lado. Su nombre accesible es «Posición 93». No dice «Anterior», que junto a «Sortear» se entendería como volver a la que se veía antes.
+- **Contiguo** (`.button-step`): un botón secundario con el número de la posición a la que lleva, en cifras tabulares, y una flecha hacia su lado. Su nombre accesible es «Posición 93». No dice «Anterior», que se entendería como volver a la que se veía antes. Los dos van a los lados del campo de número.
 - **De icono** (`.button-icon`): cuadrado de 2,75rem, con el nombre accesible en `aria-label` y `title`. Solo se usa para girar el tablero.
 
 ### Inputs / Fields
 
-- **Campo** (`.field`): del alto de un botón y con su mismo borde, de 3,75rem de ancho y con la etiqueta siempre visible a la izquierda.
+- **Campo de número** (`.number-field`): un hueco del alto de un botón y con su mismo borde, con el fondo Hueco. La etiqueta, en Small, está siempre visible encima. Muestra en Tiza gastada el número de la posición actual, que desaparece al escribir.
+- **Botón dentro del campo:** «Ver», relleno de Fieltro en sombra y sin borde. Se dibuja más bajo que el hueco, pero se puede pulsar en los 44px de alto. Al pulsarlo baja a una opacidad de 0,85. Su nombre accesible es «Ver posición». El foco del campo rodea el conjunto; el del botón, solo el botón.
+- **Campo de solo lectura** (`.field`): el mismo hueco, sin botón. Se usa para copiar a mano.
 - **Error:** borde de 2px en Tiza y, debajo, el aviso en negrita a todo el ancho. Desaparece al volver a escribir.
 
 ### Navigation

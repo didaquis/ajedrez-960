@@ -123,7 +123,12 @@ p {
     align-self: start;
   }
 
+  .layout {
+    row-gap: var(--space-2);
+  }
+
   .controls {
+    gap: var(--space-3);
     margin-top: 0;
   }
 }
