@@ -37,13 +37,12 @@ test('una dirección no válida muestra la página 404 y «atrás» funciona al 
   await page.getByRole('button', { name: 'Sortear' }).click();
   await expect(page).toHaveURL(/\/\d{1,3}$/);
   await expect(page.getByRole('table')).toBeVisible();
-  await expect(page).toHaveTitle(
-    'Ajedrez 960: posiciones iniciales de Chess960',
-  );
+  await expect(page).toHaveTitle(/^Posición \d{1,3} · Ajedrez 960$/);
 
   await page.goBack();
   await expect(page).toHaveURL('/hola');
   await expect(heading).toBeVisible();
+  await expect(page).toHaveTitle('Página no encontrada · Ajedrez 960');
 
   await page.goBack();
   await expect(page).toHaveURL('/518');

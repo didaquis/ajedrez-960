@@ -59,7 +59,7 @@
 }
 
 .field {
-  width: 5rem;
+  width: 3.75rem;
   padding: var(--space-1) var(--space-2);
   font-variant-numeric: tabular-nums;
 }

@@ -125,7 +125,75 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
     });
   }
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(
+    720,
+  );
 });
+
+test('a 320 px de ancho la etiqueta del número ocupa como mucho dos líneas', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/518');
+
+  const lines = await page
+    .getByText('Posición de 0 a 959')
+    .evaluate(
+      (label) =>
+        label.getBoundingClientRect().height /
+        parseFloat(getComputedStyle(label).lineHeight),
+    );
+  expect(Math.round(lines)).toBeLessThanOrEqual(2);
+});
+
+test('en el móvil, la página 404 se alinea con la de una posición', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 412, height: 732 });
+  const nameBox = () =>
+    page.getByRole('heading', { name: 'Ajedrez 960' }).boundingBox();
+  await page.goto('/518');
+  const expected = await nameBox();
+
+  await page.goto('/hola');
+  expect(await nameBox()).toEqual(expected);
+});
+
+// Sin las barras del navegador ni, en un iPhone, los márgenes de la muesca.
+for (const { width, height } of [
+  { width: 640, height: 320 },
+  { width: 667, height: 331 },
+  { width: 734, height: 342 },
+  { width: 844, height: 390 },
+  { width: 932, height: 430 },
+]) {
+  test(`en un móvil en horizontal de ${String(width)} × ${String(height)} px el tablero se ve a la vez que los controles`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/518');
+
+    const board = page.getByRole('table');
+    await expect(board).toBeInViewport({ ratio: 1 });
+    for (const name of ['Anterior', 'Sortear', 'Siguiente', 'Ver posición']) {
+      await expect(page.getByRole('button', { name })).toBeInViewport({
+        ratio: 1,
+      });
+    }
+
+    // El panel es más alto que la pantalla: al recorrerlo, el tablero no se va.
+    for (const view of VIEWS) {
+      await page.getByRole('radio', { name: view }).check();
+      await page
+        .getByRole('button', { name: 'Copiar FEN' })
+        .scrollIntoViewIfNeeded();
+      await expect(board).toBeInViewport({ ratio: 1 });
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+}
 
 test('el tema es oscuro aunque el sistema pida el claro', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -166,29 +234,50 @@ test('la página 404 cumple WCAG 2.1 AA', async ({ page }) => {
   expect(violations).toEqual([]);
 });
 
-test('las piezas y las marcas del enroque contrastan con las casillas', async ({
-  page,
-}) => {
-  await page.goto('/518');
-  await page.getByRole('radio', { name: 'Enroque corto' }).check();
+for (const { name, media } of [
+  { name: 'con los colores de la web', media: {} },
+  {
+    name: 'con colores forzados oscuros',
+    media: { forcedColors: 'active', colorScheme: 'dark' },
+  },
+  {
+    name: 'con colores forzados claros',
+    media: { forcedColors: 'active', colorScheme: 'light' },
+  },
+] as const) {
+  test(`las piezas y las marcas del enroque contrastan con las casillas ${name}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia(media);
+    await page.goto('/518');
+    await page.getByRole('radio', { name: 'Enroque corto' }).check();
 
-  // a8 es blanca y b8, negra.
-  const squares = [
-    await colorOf(page, 'tbody td:nth-of-type(1)', 'background-color'),
-    await colorOf(page, 'tbody td:nth-of-type(2)', 'background-color'),
-  ];
-  const marks = [
-    await colorOf(page, '.mark-from', 'border-top-color', '::before'),
-    await colorOf(page, '.mark-to', 'border-top-color', '::after'),
-    await colorOf(page, '.castling-arrow', 'stroke'),
-  ];
+    // a8 es blanca y b8, negra.
+    const lightSquare = await colorOf(
+      page,
+      'tbody td:nth-of-type(1)',
+      'background-color',
+    );
+    const darkSquare = await colorOf(
+      page,
+      'tbody td:nth-of-type(2)',
+      'background-color',
+    );
+    const marks = [
+      await colorOf(page, '.mark-from', 'border-top-color', '::before'),
+      await colorOf(page, '.mark-to', 'border-top-color', '::after'),
+      await colorOf(page, '.castling-arrow', 'stroke'),
+      await colorOf(page, '.castling-arrows marker', 'fill'),
+    ];
 
-  for (const square of squares) {
-    // Las piezas de ambos bandos tienen el contorno negro.
-    for (const drawing of [BLACK, ...marks]) {
-      expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
-        MIN_GRAPHIC_CONTRAST,
-      );
+    expect(lightSquare).not.toEqual(darkSquare);
+    for (const square of [lightSquare, darkSquare]) {
+      // Las piezas de ambos bandos tienen el contorno negro.
+      for (const drawing of [BLACK, ...marks]) {
+        expect(contrast(drawing, square)).toBeGreaterThanOrEqual(
+          MIN_GRAPHIC_CONTRAST,
+        );
+      }
     }
-  }
-});
+  });
+}

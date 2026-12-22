@@ -19,3 +19,11 @@
   from = "/*"
   to = "/index.html"
   status = 404
+
+# El nombre de estos ficheros cambia con su contenido: el navegador puede
+# guardarlos sin volver a preguntar. El resto, como el HTML y el service worker,
+# conserva su dirección al publicar y se comprueba en cada visita.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public,max-age=31536000,immutable"

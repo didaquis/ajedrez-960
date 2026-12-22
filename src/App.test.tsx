@@ -163,6 +163,14 @@ test('/index.html equivale a la portada', () => {
   expect(window.location.pathname).toBe('/0');
 });
 
+test('el título de la página dice qué posición se muestra', () => {
+  openAt('/518');
+  expect(document.title).toBe('Posición 518 · Ajedrez 960');
+
+  press('Siguiente');
+  expect(document.title).toBe('Posición 519 · Ajedrez 960');
+});
+
 const notFoundHeading = () =>
   screen.getByRole('heading', {
     level: 2,
@@ -194,7 +202,7 @@ test('en la página 404, «Sortear» lleva a una posición y el foco pasa a su t
     'Posición 0',
   );
   expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
-  expect(document.title).toBe('Ajedrez 960: posiciones iniciales de Chess960');
+  expect(document.title).toBe('Posición 0 · Ajedrez 960');
   expect(window.location.pathname).toBe('/0');
   expect(window.history).toHaveLength(entries + 1);
 });

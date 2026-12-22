@@ -36,7 +36,7 @@ function describeMustBeFree(files: readonly BoardFile[]): string {
 /** Todos los textos de la interfaz. Los componentes nunca los escriben directamente. */
 export const texts = {
   appName: 'Ajedrez 960',
-  /** Los del HTML servido: pestaña, buscadores y enlaces compartidos. */
+  /** Los del HTML servido: buscadores y enlaces compartidos. */
   page: {
     title: 'Ajedrez 960: posiciones iniciales de Chess960',
     description:
@@ -45,6 +45,9 @@ export const texts = {
       'Ajedrez 960, con las ocho piezas blancas de una posición inicial en su primera fila.',
   },
   position: (positionNumber: number) => `Posición ${String(positionNumber)}`,
+  /** Distingue cada posición en las pestañas, el historial y los marcadores. */
+  positionPageTitle: (positionNumber: number) =>
+    `Posición ${String(positionNumber)} · Ajedrez 960`,
   notFound: {
     pageTitle: 'Página no encontrada · Ajedrez 960',
     heading: 'Esta dirección no corresponde a ninguna posición',

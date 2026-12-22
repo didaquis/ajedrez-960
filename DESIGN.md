@@ -76,7 +76,7 @@ components:
     typography: '{typography.body}'
     rounded: '{rounded.radius}'
     padding: '0.25rem 0.5rem'
-    width: '5rem'
+    width: '3.75rem'
     height: '2.75rem'
   view-option:
     textColor: '{colors.ink-soft}'
@@ -136,7 +136,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 **The Un Solo Fieltro Rule.** Hay un único color de acento y una única acción principal por pantalla. Si dos elementos compiten por el Verde fieltro, uno sobra.
 
-**The Contorno Negro Rule.** Las piezas de ambos bandos tienen el contorno negro, así que ninguna casilla puede ser muy oscura, aunque el fondo lo sea. Piezas y marcas mantienen al menos 3:1 con las dos casillas; `e2e/design.spec.ts` lo comprueba.
+**The Contorno Negro Rule.** Las piezas de ambos bandos tienen el contorno negro, así que ninguna casilla puede ser muy oscura, aunque el fondo lo sea. Piezas y marcas mantienen al menos 3:1 con las dos casillas; `e2e/design.spec.ts` lo comprueba. Con colores forzados (el contraste alto del sistema), el tablero conserva los suyos y el resto de la página adopta los del usuario.
 
 **The Sin Rojo Rule.** Un error no introduce otro color: se distingue por un borde más grueso y por el texto en negrita.
 
@@ -148,7 +148,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ### Hierarchy
 
-- **Display** (600, `clamp(2rem, 15.5vw, 3.75rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil, «Posición 518» llena casi todo el ancho.
+- **Display** (600, `clamp(2rem, 15.5vw, 3.75rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil, «Posición 518» llena casi todo el ancho. En un móvil en horizontal mide 3rem.
 - **Title** (600, `clamp(1.25rem, 8.5vw, 1.75rem)`, interlineado 1,2, tracking -0,02em): el titular de la página 404, con líneas equilibradas.
 - **Body** (400, 1rem, interlineado 1,5): el texto normal, las etiquetas y los campos.
 - **Body strong** (600, 1rem, interlineado 1,5): los botones, el nombre de la web, los errores y la primera frase del enroque.
@@ -164,13 +164,15 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 **Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. El margen y la separación son de 1rem.
 
-**Escritorio y móvil ancho en horizontal** (desde 64rem de ancho, o desde 50rem si la altura no pasa de 30rem): el tablero ocupa la primera columna y todo lo demás se apila en un panel de 22rem a la derecha, separado 4rem. El margen de la página es de 2,5rem. La condición está repetida en `App.css` y `Board.css`.
+**Escritorio** (desde 64rem de ancho): el tablero ocupa la primera columna y todo lo demás se apila en un panel de 22rem a la derecha, separado 4rem. El margen de la página es de 2,5rem.
+
+**Móvil en horizontal** (desde 40rem de ancho, si la altura no pasa de 30rem): las mismas dos columnas, más apretadas para que el tablero sea lo más grande posible. El panel mide entre 18 y 22rem, la separación es de 1,5rem y el margen, de 1rem. El tablero se queda fijo mientras se recorren los controles. La condición de las dos composiciones está repetida en `App.css` y `Board.css`, y las medidas cambian en `tokens.css`.
 
 **Tablero:** los números de fila cuelgan en el margen de la página, de modo que las casillas se alinean con el texto y aprovechan todo el ancho. Siempre cabe entero en la altura de la pantalla, y en escritorio no pasa de 48rem.
 
 **Ritmo:** 0,5rem entre controles de un mismo grupo, 1rem entre filas relacionadas y 1,5rem entre grupos. Los botones de una fila se reparten el ancho y saltan de línea cuando el texto se amplía.
 
-**404:** una sola columna del ancho del panel, también en escritorio.
+**404:** una sola columna. En el móvil es la misma que la de una posición; con dos columnas, se queda en el ancho del panel.
 
 ### Named Rules
 
@@ -206,7 +208,7 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 
 ### Inputs / Fields
 
-- **Campo** (`.field`): del alto de un botón y con su mismo borde, de 5rem de ancho y con la etiqueta siempre visible a la izquierda.
+- **Campo** (`.field`): del alto de un botón y con su mismo borde, de 3,75rem de ancho y con la etiqueta siempre visible a la izquierda.
 - **Error:** borde de 2px en Tiza y, debajo, el aviso en negrita a todo el ancho. Desaparece al volver a escribir.
 
 ### Navigation

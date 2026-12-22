@@ -14,12 +14,16 @@
   margin-left: calc(-1 * var(--coordinate-size));
 }
 
-@media (min-width: 64rem), (min-width: 50rem) and (max-height: 30rem) {
+@media (min-width: 64rem), (min-width: 40rem) and (max-height: 30rem) {
   .board {
-    /* El ancho que dejan la segunda columna, su separación y los márgenes. */
+    /*
+     * El ancho que dejan la segunda columna, su separación y los márgenes. Las
+     * letras hacen el tablero `--space-2` más alto que ancho.
+     */
     width: min(
-      100vw - var(--panel-width) - var(--space-6) - 2 * var(--space-5),
-      100svh - 2 * var(--space-5),
+      100vw - var(--panel-min-width) - var(--columns-gap) - 2 *
+        var(--columns-margin),
+      100svh - 2 * var(--columns-margin) - var(--space-2),
       48rem
     );
     max-width: none;
@@ -64,6 +68,34 @@
 .board tbody tr:nth-child(odd) td:nth-child(odd),
 .board tbody tr:nth-child(even) td:nth-child(even) {
   background: var(--square-dark);
+}
+
+/*
+ * Las piezas son imágenes y conservan sus colores en el modo de contraste alto
+ * del sistema. Las casillas, sus marcas y las flechas también tienen que
+ * conservarlos: sobre un fondo negro, las piezas negras no se verían.
+ */
+.board::before,
+.board tbody td,
+.castling-arrows {
+  forced-color-adjust: none;
+}
+
+/*
+ * Detrás de las casillas. Si no miden un número entero de píxeles, Safari deja
+ * entre ellas una rendija por la que se vería el fondo de la página. Una de las
+ * dos casillas de cada rendija es siempre oscura, y así no se nota. El margen
+ * evita que asome por el borde del tablero.
+ */
+.board::before {
+  position: absolute;
+  z-index: -1;
+  top: 1px;
+  right: 1px;
+  width: calc(100% - var(--coordinate-size) - 2px);
+  aspect-ratio: 1;
+  background: var(--square-dark);
+  content: '';
 }
 
 /* Mantiene cuadradas las casillas, también las vacías. */
