@@ -177,22 +177,10 @@
   font-weight: var(--weight-strong);
 }
 
-.notation {
-  color: var(--ink-soft);
-}
-
-.notation strong {
-  margin-left: var(--space-1);
-  color: var(--ink);
-  font-weight: var(--weight-strong);
-  letter-spacing: 0.08em;
-}
-
 .copy-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-2);
 }
 
 .copy-buttons .button {

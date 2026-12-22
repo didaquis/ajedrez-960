@@ -119,7 +119,6 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
     'Ver posición',
     'Girar el tablero',
     'Copiar enlace',
-    'Copiar notación',
     'Copiar FEN',
   ]) {
     await expect(page.getByRole('button', { name })).toBeInViewport({

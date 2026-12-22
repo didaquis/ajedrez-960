@@ -83,6 +83,6 @@ La tipografía es Schibsted Grotesk, con licencia SIL Open Font License 1.1. El 
 
 ## Piezas
 
-Las piezas de `src/pieces/` son obra de Colin M.L. Burnett y se usan con licencia BSD. El texto de la licencia está en `public/licencia-piezas.txt` y se publica con la web.
+Las piezas de `src/pieces/` son obra de Colin M.L. Burnett y se usan con licencia BSD. El texto de la licencia está en `public/licencia-piezas.txt` y se publica con la web, en `/licencia-piezas.txt`. Ninguna página lo enlaza, pero no hay que borrarlo: la licencia exige que acompañe a las piezas.
 
 Los iconos de `public/icons/` usan el caballo blanco de ese mismo juego. Los PNG se exportan a partir de `icon.svg`; en `icon-maskable-512.png` y `apple-touch-icon.png` el fondo no tiene esquinas redondeadas y la pieza es más pequeña, para que quepa entera cuando el sistema recorta el icono.

@@ -63,17 +63,14 @@ export const texts = {
   },
   dataNames: {
     link: 'Enlace',
-    notation: 'Notación',
     fen: 'FEN',
   },
   copy: {
     link: 'Copiar enlace',
-    notation: 'Copiar notación',
     fen: 'Copiar FEN',
   },
   copied: {
     link: 'Enlace copiado',
-    notation: 'Notación copiada',
     fen: 'FEN copiado',
   },
   copyFailed:
@@ -117,6 +114,4 @@ export const texts = {
       P: 'peón negro',
     },
   },
-  piecesCredit: 'Piezas de Colin M.L. Burnett,',
-  piecesLicense: 'licencia BSD',
 } as const;

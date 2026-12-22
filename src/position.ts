@@ -65,7 +65,7 @@ export function firstRankOf(positionNumber: number): readonly FirstRankPiece[] {
 }
 
 /** Notación de la posición, p. ej. «RNBQKBNR». */
-export function notationOf(positionNumber: number): string {
+function notationOf(positionNumber: number): string {
   return firstRankOf(positionNumber).join('');
 }
 
