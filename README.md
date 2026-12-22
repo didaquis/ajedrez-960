@@ -47,3 +47,7 @@ npm run preview  # sirve dist/ en local
 ## Textos de la interfaz
 
 Están todos en `src/texts.ts`. Los componentes los importan de ahí.
+
+## Piezas
+
+Las piezas de `src/pieces/` son obra de Colin M.L. Burnett y se usan con licencia BSD. El texto de la licencia está en `public/licencia-piezas.txt` y se publica con la web.
