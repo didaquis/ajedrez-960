@@ -10,6 +10,12 @@ const SQUARE = 100;
 
 const toCanvas = (squares: number) => String(Math.round(squares * SQUARE));
 
+/**
+ * Largo de la punta, en casillas. La línea acaba en su base: si llegara al
+ * extremo, que es más fino que ella, asomaría por los lados.
+ */
+const ARROWHEAD_LENGTH = 0.32;
+
 /** Medidas en casillas. */
 const ARROW_SHAPES = {
   // El rey y la torre van a distinta altura y algo desplazados para que sus
@@ -46,9 +52,12 @@ export function CastlingArrows({
     const isTopRow = row === 0;
     const edge = isTopRow ? row + 1 : row;
     const turn = isTopRow ? edge + height : edge - height;
+    const arrowBase = isTopRow
+      ? edge + ARROWHEAD_LENGTH
+      : edge - ARROWHEAD_LENGTH;
     const startX = files.indexOf(from) + 0.5 + shift;
     const endX = files.indexOf(to) + 0.5 + shift;
-    return `M ${toCanvas(startX)} ${toCanvas(edge)} V ${toCanvas(turn)} H ${toCanvas(endX)} V ${toCanvas(edge)}`;
+    return `M ${toCanvas(startX)} ${toCanvas(edge)} V ${toCanvas(turn)} H ${toCanvas(endX)} V ${toCanvas(arrowBase)}`;
   };
 
   return (
@@ -61,10 +70,11 @@ export function CastlingArrows({
         <marker
           id={arrowheadId}
           viewBox="0 0 10 10"
-          refX="10"
+          refX="0"
           refY="5"
-          markerWidth="4"
-          markerHeight="4"
+          markerUnits="userSpaceOnUse"
+          markerWidth={toCanvas(ARROWHEAD_LENGTH)}
+          markerHeight={toCanvas(ARROWHEAD_LENGTH)}
           orient="auto"
         >
           <path d="M 0 0 L 10 5 L 0 10 z" />

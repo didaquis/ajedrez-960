@@ -266,6 +266,18 @@ test('cumple WCAG 2.1 AA en todas las vistas y con los avisos de error', async (
   }
 });
 
+test('con colores forzados, el botón del campo no lleva un marco grueso', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/518');
+
+  await expect(page.getByRole('button', { name: 'Ver posición' })).toHaveCSS(
+    'border-width',
+    '0px 0px 0px 1px',
+  );
+});
+
 test('la página 404 cumple WCAG 2.1 AA', async ({ page }) => {
   await page.goto('/hola');
   await page.getByRole('button', { name: 'Ver posición' }).click();
