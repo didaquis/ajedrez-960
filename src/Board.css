@@ -75,9 +75,27 @@
  * del sistema. Las casillas, sus marcas y las flechas también tienen que
  * conservarlos: sobre un fondo negro, las piezas negras no se verían.
  */
+.board::before,
 .board tbody td,
 .castling-arrows {
   forced-color-adjust: none;
+}
+
+/*
+ * Detrás de las casillas. Si no miden un número entero de píxeles, Safari deja
+ * entre ellas una rendija por la que se vería el fondo de la página. Una de las
+ * dos casillas de cada rendija es siempre oscura, y así no se nota. El margen
+ * evita que asome por el borde del tablero.
+ */
+.board::before {
+  position: absolute;
+  z-index: -1;
+  top: 1px;
+  right: 1px;
+  width: calc(100% - var(--coordinate-size) - 2px);
+  aspect-ratio: 1;
+  background: var(--square-dark);
+  content: '';
 }
 
 /* Mantiene cuadradas las casillas, también las vacías. */
