@@ -34,3 +34,11 @@ _Avoid_: Generación, barajado
 **Orientación**:
 Bando desde cuyo lado se ve el tablero: blancas o negras. No altera la posición inicial.
 _Avoid_: Vista, perspectiva
+
+**Enroque corto**:
+Enroque con la torre situada a la derecha del rey, vista desde las blancas. El rey acaba en la columna g y la torre en la f, sea cual sea la posición inicial.
+_Avoid_: Enroque de rey, enroque del lado h, O-O
+
+**Enroque largo**:
+Enroque con la torre situada a la izquierda del rey, vista desde las blancas. El rey acaba en la columna c y la torre en la d, sea cual sea la posición inicial.
+_Avoid_: Enroque de dama, enroque del lado a, O-O-O
