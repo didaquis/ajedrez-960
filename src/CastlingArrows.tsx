@@ -2,6 +2,14 @@ import { useId } from 'react';
 import type { Castling, Move } from './castling';
 import type { BoardFile } from './position';
 
+/**
+ * Lado de una casilla en el lienzo. Con medidas mucho más pequeñas, Safari en
+ * iOS pierde precisión y dibuja las líneas finas y torcidas.
+ */
+const SQUARE = 100;
+
+const toCanvas = (squares: number) => String(Math.round(squares * SQUARE));
+
 /** Medidas en casillas. */
 const ARROW_SHAPES = {
   // El rey y la torre van a distinta altura y algo desplazados para que sus
@@ -40,11 +48,15 @@ export function CastlingArrows({
     const turn = isTopRow ? edge + height : edge - height;
     const startX = files.indexOf(from) + 0.5 + shift;
     const endX = files.indexOf(to) + 0.5 + shift;
-    return `M ${String(startX)} ${String(edge)} V ${String(turn)} H ${String(endX)} V ${String(edge)}`;
+    return `M ${toCanvas(startX)} ${toCanvas(edge)} V ${toCanvas(turn)} H ${toCanvas(endX)} V ${toCanvas(edge)}`;
   };
 
   return (
-    <svg className="castling-arrows" viewBox="0 0 8 8" aria-hidden="true">
+    <svg
+      className="castling-arrows"
+      viewBox={`0 0 ${toCanvas(8)} ${toCanvas(8)}`}
+      aria-hidden="true"
+    >
       <defs>
         <marker
           id={arrowheadId}
