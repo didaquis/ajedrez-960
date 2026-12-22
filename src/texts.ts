@@ -91,10 +91,8 @@ export const texts = {
   castling: {
     movement: describeMovement,
     mustBeFree: describeMustBeFree,
-    blackDoesTheSame: 'Las negras hacen lo mismo en la fila 8.',
     otherRookInTheWay: (file: BoardFile) =>
       `La otra torre no se muestra: empieza en ${square(file)} y tiene que dejar libre esa casilla antes del enroque.`,
-    hiddenPieces: 'Se ocultan las demás piezas para ver el enroque.',
     legend:
       'El borde discontinuo marca las casillas de origen y el continuo, las de destino. La flecha continua es la del rey y la discontinua, la de la torre.',
   },

@@ -244,19 +244,22 @@
   cursor: pointer;
 }
 
-.castling-description p,
-.castling-legend {
+/* Lo que hay que saber ante el tablero se lee a distancia de brazo. */
+.castling-description p {
   margin-top: var(--space-2);
-  color: var(--ink-soft);
-  font-size: var(--text-small);
   text-wrap: pretty;
 }
 
 .castling-description p:first-child {
   margin-top: var(--space-3);
-  color: var(--ink);
-  font-size: var(--text-body);
-  font-weight: var(--weight-strong);
+}
+
+/* La leyenda solo explica el dibujo: más pequeña y separada. */
+.castling-legend {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  text-wrap: pretty;
 }
 
 .copy-buttons {
