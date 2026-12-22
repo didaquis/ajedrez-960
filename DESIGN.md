@@ -16,7 +16,7 @@ colors:
 typography:
   display:
     fontFamily: "'Schibsted Grotesk', system-ui, sans-serif"
-    fontSize: 'clamp(2rem, 10.25vw, 2.5rem)'
+    fontSize: 'clamp(1.625rem, 8.2vw, 2rem)'
     fontWeight: 600
     lineHeight: 1
     letterSpacing: '-0.04em'
@@ -156,7 +156,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ### Hierarchy
 
-- **Display** (600, `clamp(2rem, 10.25vw, 2.5rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil es el texto más grande, pero deja que mande el tablero. En escritorio, donde no le quita sitio, mide 3,75rem, y en un móvil en horizontal, 3rem.
+- **Display** (600, `clamp(1.625rem, 8.2vw, 2rem)`, interlineado 1, tracking -0,04em): solo el número de posición. En el móvil es el texto más grande, pero deja que mande el tablero. En escritorio, donde no le quita sitio, mide 3,75rem, y en un móvil en horizontal, 3rem.
 - **Title** (600, `clamp(1.25rem, 8.5vw, 1.75rem)`, interlineado 1,2, tracking -0,02em): el titular de la página 404, con líneas equilibradas.
 - **Body** (400, 1rem, interlineado 1,5): el texto normal, las etiquetas, los campos y la descripción del enroque.
 - **Body strong** (600, 1rem, interlineado 1,5): los botones, el nombre de la web y los errores.
