@@ -1,5 +1,9 @@
 import { expect, test, vi } from 'vitest';
-import { firstRankOf, randomPositionNumber } from './position';
+import {
+  drawPositionNumber,
+  firstRankOf,
+  randomPositionNumber,
+} from './position';
 
 const allNumbers = Array.from({ length: 960 }, (_, number) => number);
 const allFirstRanks = allNumbers.map((number) => firstRankOf(number).join(''));
@@ -49,3 +53,18 @@ test('el azar da la misma probabilidad a las 960 posiciones', () => {
 
   expect(new Set(drawn)).toEqual(new Set(allNumbers));
 });
+
+test.each([0, 518, 959])(
+  'el sorteo excluye la posición %i y da la misma probabilidad a las demás',
+  (shown) => {
+    const others = allNumbers.filter((number) => number !== shown);
+    const random = vi.spyOn(Math, 'random');
+    const drawn = others.map((_, slice) => {
+      random.mockReturnValueOnce((slice + 0.5) / 959);
+      return drawPositionNumber(shown);
+    });
+    random.mockRestore();
+
+    expect(new Set(drawn)).toEqual(new Set(others));
+  },
+);

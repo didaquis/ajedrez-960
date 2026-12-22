@@ -1,21 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Board } from './Board';
-import { openPosition, pathOf } from './position-url';
+import { PositionPicker } from './PositionPicker';
 import { texts } from './texts';
+import { usePosition } from './use-position';
 
 export function App() {
-  const [{ positionNumber, invalidUrl }] = useState(() =>
-    openPosition(window.location.pathname),
-  );
-
-  // Sustituye la entrada del historial en lugar de añadir otra: así «atrás» no
-  // vuelve a una URL que llevaría de nuevo a una posición al azar.
-  useEffect(() => {
-    const path = pathOf(positionNumber);
-    if (window.location.pathname !== path) {
-      window.history.replaceState(null, '', path);
-    }
-  }, [positionNumber]);
+  const { positionNumber, invalidUrl, goTo } = usePosition();
 
   return (
     <>
@@ -23,8 +12,12 @@ export function App() {
       <main>
         <h1>{texts.appName}</h1>
         {invalidUrl && <p role="status">{texts.invalidUrl}</p>}
-        <h2>{texts.position(positionNumber)}</h2>
+        {/* Región activa para que un lector de pantalla anuncie cada cambio. */}
+        <h2 aria-live="polite" aria-atomic="true">
+          {texts.position(positionNumber)}
+        </h2>
         <Board positionNumber={positionNumber} />
+        <PositionPicker positionNumber={positionNumber} onPick={goTo} />
       </main>
       <footer>
         <p>

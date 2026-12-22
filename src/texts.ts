@@ -4,6 +4,12 @@ export const texts = {
   position: (positionNumber: number) => `Posición ${String(positionNumber)}`,
   invalidUrl:
     'Esa dirección no corresponde a ninguna posición. Te mostramos una al azar.',
+  positionNumber: 'Número de posición',
+  showPosition: 'Ver posición',
+  invalidPositionNumber: 'Escribe un número entre 0 y 959',
+  previousPosition: 'Anterior',
+  nextPosition: 'Siguiente',
+  drawPosition: 'Sortear',
   boardFromWhite: 'Tablero visto desde las blancas',
   pieces: {
     white: {
