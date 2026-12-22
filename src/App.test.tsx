@@ -283,3 +283,202 @@ test('un lector de pantalla vuelve a anunciar el aviso si se insiste con el mism
   // Solo se anuncia de nuevo si el aviso se inserta otra vez en el documento.
   expect(screen.getByRole('alert')).not.toBe(firstAlert);
 });
+
+function show(view: string) {
+  fireEvent.click(screen.getByRole('radio', { name: view }));
+}
+
+/** Marcas de las casillas de una fila, p. ej. «e1 origen». */
+function marksInRank(rank: string) {
+  const row = screen.getByRole('row', { name: new RegExp(`^${rank}`) });
+  return within(row)
+    .getAllByRole('cell')
+    .flatMap((cell, index) =>
+      cell.textContent
+        ? [`${'abcdefgh'.charAt(index)}${rank} ${cell.textContent}`]
+        : [],
+    );
+}
+
+test('se abre en la vista «Inicial», sin nada del enroque', () => {
+  openAt('/518');
+
+  expect(
+    screen.getAllByRole('radio').map((radio) => radio.closest('label')),
+  ).toEqual([
+    screen.getByText('Inicial'),
+    screen.getByText('Enroque corto'),
+    screen.getByText('Enroque largo'),
+  ]);
+  expect(screen.getByRole('radio', { name: 'Inicial' })).toBeChecked();
+  expect(screen.queryByText(/Se ocultan/)).not.toBeInTheDocument();
+  expect(marksInRank('1')).toEqual([]);
+});
+
+test('el enroque corto muestra el resultado en ambos bandos, solo con reyes y torres', () => {
+  openAt('/518');
+
+  show('Enroque corto');
+
+  expect(piecesInRank('1')).toEqual([
+    'torre blanca',
+    '',
+    '',
+    '',
+    '',
+    'torre blanca',
+    'rey blanco',
+    '',
+  ]);
+  expect(piecesInRank('8')).toEqual([
+    'torre negra',
+    '',
+    '',
+    '',
+    '',
+    'torre negra',
+    'rey negro',
+    '',
+  ]);
+  for (const rank of ['2', '3', '4', '5', '6', '7']) {
+    expect(piecesInRank(rank)).toEqual(Array(8).fill(''));
+  }
+  expect(
+    screen.getByText('Se ocultan las demás piezas para ver el enroque.'),
+  ).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/518');
+});
+
+test('marca las casillas de origen y destino en ambos bandos', () => {
+  openAt('/518');
+
+  show('Enroque largo');
+
+  expect(marksInRank('1')).toEqual([
+    'a1 origen',
+    'c1 destino',
+    'd1 destino',
+    'e1 origen',
+  ]);
+  expect(marksInRank('8')).toEqual([
+    'a8 origen',
+    'c8 destino',
+    'd8 destino',
+    'e8 origen',
+  ]);
+});
+
+test('una casilla puede ser origen y destino a la vez', () => {
+  // 3 = BQNNRKRB
+  openAt('/3');
+
+  show('Enroque corto');
+
+  expect(marksInRank('1')).toEqual([
+    'f1 origen y destino',
+    'g1 origen y destino',
+  ]);
+});
+
+test.each([
+  [
+    '/518',
+    'Enroque corto',
+    'El rey va de e1 a g1 y la torre de h1 a f1.',
+    'Deben estar libres f1 y g1.',
+  ],
+  [
+    '/518',
+    'Enroque largo',
+    'El rey va de e1 a c1 y la torre de a1 a d1.',
+    'Deben estar libres b1, c1 y d1.',
+  ],
+  [
+    '/0',
+    'Enroque corto',
+    'El rey no se mueve de g1 y la torre va de h1 a f1.',
+    'Debe estar libre f1.',
+  ],
+  [
+    '/10',
+    'Enroque largo',
+    'El rey va de g1 a c1 y la torre no se mueve de d1.',
+    'Deben estar libres c1, e1 y f1.',
+  ],
+  [
+    '/3',
+    'Enroque corto',
+    'El rey y la torre intercambian sus casillas: el rey va de f1 a g1 y la torre de g1 a f1.',
+    'No hace falta que haya ninguna casilla libre.',
+  ],
+])('%s, %s: describe el movimiento', (path, view, movement, mustBeFree) => {
+  openAt(path);
+
+  show(view);
+
+  expect(screen.getByText(movement)).toBeInTheDocument();
+  expect(screen.getByText(mustBeFree)).toBeInTheDocument();
+  expect(
+    screen.getByText('Las negras hacen lo mismo en la fila 8.'),
+  ).toBeInTheDocument();
+});
+
+test('si la otra torre estorba, no se muestra y se explica por qué', () => {
+  // 0 = BBQNNRKR: la otra torre empieza en f1, donde acaba la que enroca.
+  openAt('/0');
+
+  show('Enroque corto');
+
+  expect(piecesInRank('1')).toEqual([
+    '',
+    '',
+    '',
+    '',
+    '',
+    'torre blanca',
+    'rey blanco',
+    '',
+  ]);
+  expect(
+    screen.getByText(
+      'La otra torre no se muestra: empieza en f1 y tiene que dejar libre esa casilla antes del enroque.',
+    ),
+  ).toBeInTheDocument();
+});
+
+test('un lector de pantalla anuncia la descripción del enroque', () => {
+  openAt('/518');
+  const liveRegions = document.querySelectorAll('[aria-live="polite"]');
+
+  show('Enroque corto');
+
+  // La región debe existir antes de recibir el texto para que se anuncie.
+  const region = screen
+    .getByText('El rey va de e1 a g1 y la torre de h1 a f1.')
+    .closest('[aria-live="polite"]');
+  expect(Array.from(liveRegions)).toContain(region);
+});
+
+test('al cambiar de posición se vuelve a la vista «Inicial»', async () => {
+  openAt('/518');
+  show('Enroque corto');
+
+  press('Siguiente');
+  expect(screen.getByRole('radio', { name: 'Inicial' })).toBeChecked();
+  expect(piecesInRank('2')).toEqual(Array(8).fill('peón blanco'));
+
+  show('Enroque largo');
+  window.history.back();
+  expect(await screen.findByText('Posición 518')).toBeInTheDocument();
+  expect(screen.getByRole('radio', { name: 'Inicial' })).toBeChecked();
+});
+
+test('se puede volver a la vista «Inicial» sin cambiar de posición', () => {
+  openAt('/518');
+  show('Enroque corto');
+
+  show('Inicial');
+
+  expect(piecesInRank('2')).toEqual(Array(8).fill('peón blanco'));
+  expect(screen.queryByText(/Se ocultan/)).not.toBeInTheDocument();
+});

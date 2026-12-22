@@ -60,3 +60,21 @@ test('elegir un número, avanzar, sortear y volver atrás', async ({ page }) => 
   await expect(page).toHaveURL('/958');
   await expect(page.getByText('Posición 958')).toBeVisible();
 });
+
+test('ver un enroque y volver a la vista inicial al cambiar de posición', async ({
+  page,
+}) => {
+  await page.goto('/518');
+  const pieces = page.getByRole('table').getByRole('img');
+
+  await page.getByRole('radio', { name: 'Enroque corto' }).check();
+  await expect(
+    page.getByText('El rey va de e1 a g1 y la torre de h1 a f1.'),
+  ).toBeVisible();
+  await expect(pieces).toHaveCount(6);
+  await expect(page).toHaveURL('/518');
+
+  await page.getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page.getByRole('radio', { name: 'Inicial' })).toBeChecked();
+  await expect(pieces).toHaveCount(32);
+});
