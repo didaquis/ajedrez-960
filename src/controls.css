@@ -154,6 +154,18 @@
   opacity: 0.85;
 }
 
+/*
+ * Los colores forzados pintarían el borde transparente como un marco grueso.
+ * En su lugar, una línea separa el botón del número.
+ */
+@media (forced-colors: active) {
+  .number-field button {
+    margin: 0;
+    border-width: 0 0 0 1px;
+    border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
+  }
+}
+
 .button-draw {
   width: 100%;
   margin-bottom: var(--space-3);
@@ -212,6 +224,12 @@
 
 .view-option:first-of-type {
   flex: 1 1 3.5rem;
+}
+
+@media (hover: hover) {
+  .view-option:hover {
+    color: var(--ink);
+  }
 }
 
 /* La opción elegida se distingue por la línea y el grosor, no solo por el color. */

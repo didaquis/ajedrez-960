@@ -218,19 +218,19 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 ### Inputs / Fields
 
 - **Campo de número** (`.number-field`): un hueco del alto de un botón y con su mismo borde, con el fondo Hueco. La etiqueta, en Small, está siempre visible encima. Muestra en Tiza gastada el número de la posición actual, que desaparece al escribir.
-- **Botón dentro del campo:** «Ver», relleno de Fieltro en sombra y sin borde. Se dibuja más bajo que el hueco, pero se puede pulsar en los 44px de alto. Al pulsarlo baja a una opacidad de 0,85. Su nombre accesible es «Ver posición». El foco del campo rodea el conjunto; el del botón, solo el botón.
+- **Botón dentro del campo:** «Ver», relleno de Fieltro en sombra y sin borde. Se dibuja más bajo que el hueco, pero se puede pulsar en los 44px de alto. Al pulsarlo baja a una opacidad de 0,85. Su nombre accesible es «Ver posición». El foco del campo rodea el conjunto; el del botón, solo el botón. Con colores forzados no hay relleno, y lo separa del número una línea de 1px.
 - **Campo de solo lectura** (`.field`): el mismo hueco, sin botón. Se usa para copiar a mano.
 - **Error:** borde de 2px en Tiza y, debajo, el aviso en negrita a todo el ancho. Desaparece al volver a escribir.
 
 ### Navigation
 
-- **Selector de vista** (`.view-picker`): parece una fila de pestañas, pero es un grupo de botones de opción. Comparten una línea base de 1px; la opción elegida lleva una línea de 3px en Verde fieltro, texto Tiza y negrita. Toda la superficie de la opción se puede pulsar. Su leyenda, «Ver en el tablero», es solo para lectores de pantalla: las opciones se entienden sin ella.
+- **Selector de vista** (`.view-picker`): parece una fila de pestañas, pero es un grupo de botones de opción. Comparten una línea base de 1px; la opción elegida lleva una línea de 3px en Verde fieltro, texto Tiza y negrita. Al pasar el ratón por otra opción, su texto pasa a Tiza. Toda la superficie de la opción se puede pulsar. Su leyenda, «Ver en el tablero», es solo para lectores de pantalla: las opciones se entienden sin ella.
 
 ### Tablero (componente propio)
 
 - **Casillas y piezas:** cada pieza ocupa toda su casilla. Las coordenadas van fuera, en Tiza gastada: filas a la izquierda y columnas debajo.
 - **Marcas de enroque:** origen con borde discontinuo de 2px, metido un 8 % en la casilla; destino con borde continuo de 3px, a ras de la casilla. Una casilla puede llevar las dos.
-- **Flechas de enroque:** salen de la casilla hacia el centro, avanzan y vuelven en ángulo recto. La del rey es continua y la de la torre, discontinua; van a distinta altura para no taparse.
+- **Flechas de enroque:** salen de la casilla hacia el centro, avanzan y vuelven en ángulo recto. La del rey es continua y la de la torre, discontinua; van a distinta altura para no taparse. La línea acaba en la base de la punta, para no asomar por el extremo.
 - **Movimiento:** al cambiar de posición o de vista, las piezas se deslizan en horizontal durante 250 ms (`ease-in-out`). Es la única animación. No se usa al girar el tablero ni con movimiento reducido.
 
 ### Copiar
