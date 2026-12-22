@@ -129,7 +129,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ### Tablero
 
-- **Casilla clara** (`square-light`, #c3d0c8) y **Casilla oscura** (`square-dark`, #6d8a7b): solo para las casillas.
+- **Casilla clara** (`square-light`, #c3d0c8) y **Casilla oscura** (`square-dark`, #6d8a7b): solo para las casillas. El icono de la web es un caballo blanco sobre una Casilla oscura, y repite ese color porque un SVG suelto no puede leer variables de CSS.
 - **Marca de enroque** (`board-mark`, #0a3324): los bordes y las flechas del enroque, siempre sobre las casillas (3,7:1 en la oscura y 8,7:1 en la clara).
 
 ### Named Rules
