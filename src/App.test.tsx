@@ -379,6 +379,24 @@ test('elegir la posición que ya se muestra no repite la entrada del historial',
   expect(window.history).toHaveLength(entries);
 });
 
+test('el campo muestra el número actual sin darlo por escrito', () => {
+  openAt('/518');
+  expect(numberField()).toHaveAttribute('placeholder', '518');
+  expect(numberField()).toHaveValue('');
+
+  press('Posición 519');
+  expect(numberField()).toHaveAttribute('placeholder', '519');
+});
+
+test('en la página 404 no hay posiciones contiguas ni número actual', () => {
+  openAt('/abc');
+
+  expect(numberField()).not.toHaveAttribute('placeholder');
+  expect(
+    screen.queryByRole('button', { name: /^Posición/ }),
+  ).not.toBeInTheDocument();
+});
+
 test('el aviso de número no válido desaparece al corregirlo', () => {
   openAt('/518');
   choose('1200');

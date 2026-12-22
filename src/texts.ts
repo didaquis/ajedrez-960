@@ -54,7 +54,9 @@ export const texts = {
     nextStep: 'Sortea una o escribe su número.',
   },
   positionNumber: 'Posición de 0 a 959',
-  showPosition: 'Ver posición',
+  /** Lo que se ve en el botón y su nombre completo, para un lector de pantalla. */
+  showPosition: 'Ver',
+  showPositionName: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',
   drawPosition: 'Sortear',
   flipBoard: 'Girar el tablero',

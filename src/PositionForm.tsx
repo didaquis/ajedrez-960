@@ -1,5 +1,10 @@
 import { type SubmitEvent, useId, useState } from 'react';
-import { isPositionNumber } from './position';
+import {
+  isPositionNumber,
+  nextPositionNumber,
+  previousPositionNumber,
+} from './position';
+import { StepButton } from './StepButton';
 import { texts } from './texts';
 
 interface PositionFormProps {
@@ -16,7 +21,10 @@ function parsePositionNumber(text: string): number | undefined {
   return isPositionNumber(positionNumber) ? positionNumber : undefined;
 }
 
-/** Campo para elegir una posición por su número. */
+/**
+ * Campo para elegir una posición por su número. Si ya se muestra una, a los
+ * lados están las contiguas.
+ */
 export function PositionForm({ positionNumber, onPick }: PositionFormProps) {
   const fieldId = useId();
   const errorId = useId();
@@ -50,23 +58,39 @@ export function PositionForm({ positionNumber, onPick }: PositionFormProps) {
   return (
     <form className="position-form" onSubmit={pickWritten}>
       <label htmlFor={fieldId}>{texts.positionNumber}</label>
-      <input
-        className="field"
-        id={fieldId}
-        type="text"
-        inputMode="numeric"
-        autoComplete="off"
-        value={text}
-        aria-invalid={isInvalid}
-        aria-describedby={isInvalid ? errorId : undefined}
-        onChange={(event) => {
-          setText(event.target.value);
-          setFailedAttempts(0);
-        }}
-      />
-      <button className="button" type="submit">
-        {texts.showPosition}
-      </button>
+      {positionNumber !== undefined && (
+        <StepButton
+          direction="previous"
+          target={previousPositionNumber(positionNumber)}
+          onPick={onPick}
+        />
+      )}
+      <div className="number-field">
+        <input
+          id={fieldId}
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder={positionNumber?.toString()}
+          value={text}
+          aria-invalid={isInvalid}
+          aria-describedby={isInvalid ? errorId : undefined}
+          onChange={(event) => {
+            setText(event.target.value);
+            setFailedAttempts(0);
+          }}
+        />
+        <button type="submit" aria-label={texts.showPositionName}>
+          {texts.showPosition}
+        </button>
+      </div>
+      {positionNumber !== undefined && (
+        <StepButton
+          direction="next"
+          target={nextPositionNumber(positionNumber)}
+          onPick={onPick}
+        />
+      )}
       {isInvalid && (
         <p
           key={failedAttempts}

@@ -130,6 +130,20 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
   );
 });
 
+test('en el móvil, el selector de enroque se ve sin desplazarse', async ({
+  page,
+}) => {
+  // Un móvil de 390 × 844 px con las barras del navegador.
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/518');
+
+  await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Sortear' })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
+});
+
 test('a 320 px de ancho la etiqueta del número ocupa como mucho dos líneas', async ({
   page,
 }) => {
@@ -144,6 +158,16 @@ test('a 320 px de ancho la etiqueta del número ocupa como mucho dos líneas', a
         parseFloat(getComputedStyle(label).lineHeight),
     );
   expect(Math.round(lines)).toBeLessThanOrEqual(2);
+
+  // El campo y las dos posiciones contiguas comparten fila.
+  const tops = await Promise.all(
+    [
+      page.getByRole('button', { name: 'Posición 517' }),
+      page.locator('.number-field'),
+      page.getByRole('button', { name: 'Posición 519' }),
+    ].map(async (control) => (await control.boundingBox())?.y),
+  );
+  expect(new Set(tops).size).toBe(1);
 });
 
 test('en el móvil, la página 404 se alinea con la de una posición', async ({

@@ -3,9 +3,9 @@ import { Board } from './Board';
 import { castlingOf } from './castling';
 import { CastlingDescription } from './CastlingDescription';
 import { FlipButton } from './FlipButton';
-import type { Color } from './position';
+import { type Color, drawPositionNumber } from './position';
 import { PositionData } from './PositionData';
-import { PositionPicker } from './PositionPicker';
+import { PositionForm } from './PositionForm';
 import { texts } from './texts';
 import { useBoardView } from './use-board-view';
 import { ViewPicker } from './ViewPicker';
@@ -46,8 +46,16 @@ export function PositionPage({
         orientation={orientation}
       />
       <div className="controls">
-        <PositionPicker positionNumber={positionNumber} onPick={onPick} />
         <div>
+          <button
+            className="button button-primary button-draw"
+            type="button"
+            onClick={() => {
+              onPick(drawPositionNumber(positionNumber));
+            }}
+          >
+            {texts.drawPosition}
+          </button>
           <div className="board-options">
             <ViewPicker view={view} onPick={setView} />
             <FlipButton
@@ -58,6 +66,7 @@ export function PositionPage({
           </div>
           <CastlingDescription castling={castling} />
         </div>
+        <PositionForm positionNumber={positionNumber} onPick={onPick} />
         <PositionData positionNumber={positionNumber} />
       </div>
     </main>
