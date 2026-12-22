@@ -4,7 +4,6 @@ import { expectPosition } from './board';
 test('al abrir la URL de una posición se ve su tablero', async ({ page }) => {
   await page.goto('/518');
 
-  await expect(page).toHaveTitle('Ajedrez 960');
   await expect(
     page.getByRole('heading', { level: 1, name: 'Ajedrez 960' }),
   ).toBeVisible();

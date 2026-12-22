@@ -36,6 +36,14 @@ function describeMustBeFree(files: readonly BoardFile[]): string {
 /** Todos los textos de la interfaz. Los componentes nunca los escriben directamente. */
 export const texts = {
   appName: 'Ajedrez 960',
+  /** Los del HTML servido: pestaña, buscadores y enlaces compartidos. */
+  page: {
+    title: 'Ajedrez 960: posiciones iniciales de Chess960',
+    description:
+      'Elige o sortea una de las 960 posiciones iniciales de Chess960 y mira cómo se colocan las piezas.',
+    imageAlt:
+      'Ajedrez 960, con las ocho piezas blancas de una posición inicial en su primera fila.',
+  },
   position: (positionNumber: number) => `Posición ${String(positionNumber)}`,
   invalidUrl:
     'Esa dirección no corresponde a ninguna posición. Te mostramos una al azar.',

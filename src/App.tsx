@@ -23,7 +23,6 @@ export function App() {
 
   return (
     <>
-      <title>{texts.appName}</title>
       <main className="layout">
         <h1 className="app-name">{texts.appName}</h1>
         {invalidUrl && (
