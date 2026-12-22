@@ -191,12 +191,12 @@ test.each(['/1200', '/960', '/-1', '/abc', '/5.5', '/0518', '/518/abc'])(
   },
 );
 
-test('en la página 404, «Sortear» lleva a una posición y el foco pasa a su titular', () => {
+test('en la página 404, «Sortear posición» lleva a una posición y el foco pasa a su titular', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   openAt('/abc');
   const entries = window.history.length;
 
-  press('Sortear');
+  press('Sortear posición');
 
   expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
     'Posición 0',
@@ -278,11 +278,11 @@ test.each([
   expect(window.history).toHaveLength(entries + 1);
 });
 
-test('«Sortear» muestra otra posición y la pone en la URL', () => {
+test('«Sortear posición» muestra otra posición y la pone en la URL', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   openAt('/0');
 
-  press('Sortear');
+  press('Sortear posición');
 
   expect(screen.getByText('Posición 1')).toBeInTheDocument();
   expect(window.location.pathname).toBe('/1');

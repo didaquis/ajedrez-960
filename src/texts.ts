@@ -58,7 +58,7 @@ export const texts = {
   showPosition: 'Ver',
   showPositionName: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',
-  drawPosition: 'Sortear',
+  drawPosition: 'Sortear posición',
   flipBoard: 'Girar el tablero',
   boardSeenFrom: {
     white: 'Tablero visto desde las blancas',

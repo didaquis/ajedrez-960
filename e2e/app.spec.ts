@@ -34,7 +34,7 @@ test('una dirección no válida muestra la página 404 y «atrás» funciona al 
   await expect(page).toHaveTitle('Página no encontrada · Ajedrez 960');
   await expect(page.locator('head > title, body > title')).toHaveCount(1);
 
-  await page.getByRole('button', { name: 'Sortear' }).click();
+  await page.getByRole('button', { name: 'Sortear posición' }).click();
   await expect(page).toHaveURL(/\/\d{1,3}$/);
   await expect(page.getByRole('table')).toBeVisible();
   await expect(page).toHaveTitle(/^Posición \d{1,3} · Ajedrez 960$/);
@@ -68,7 +68,7 @@ test('elegir un número, avanzar, sortear y volver atrás', async ({ page }) => 
   await expect(page).toHaveURL('/959');
   await expect(page.getByText('Posición 959')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Sortear' }).click();
+  await page.getByRole('button', { name: 'Sortear posición' }).click();
   await expect(page).not.toHaveURL('/959');
   await expect(page).toHaveURL(/\/\d{1,3}$/);
   await expect(page.getByText('Posición 959')).toBeHidden();

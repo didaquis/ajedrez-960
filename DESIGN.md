@@ -123,7 +123,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ### Primary
 
-- **Verde fieltro** (`accent`, #86cfae): el botón «Sortear», la línea de la vista elegida y el anillo de foco. Nada más.
+- **Verde fieltro** (`accent`, #86cfae): el botón «Sortear posición», la línea de la vista elegida y el anillo de foco. Nada más.
 - **Tinta sobre fieltro** (`on-accent`, #0d1f17): el texto sobre Verde fieltro (contraste 9,4:1).
 - **Fieltro en sombra** (`accent-soft`, #263d33): el fondo de un botón secundario al pasar el ratón o pulsarlo, y el del botón «Ver», dentro del campo.
 
@@ -170,7 +170,7 @@ Una paleta monocroma: todos los colores comparten el tono del fieltro (en torno 
 
 ## Layout
 
-**Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. Los controles van de lo que más ayuda a empezar la partida a lo que menos: «Sortear», el selector de vista con el botón de girar, el número de posición con las contiguas y copiar. A 390 × 664 px, el selector de vista se ve sin desplazarse y, al elegir un enroque, asoma debajo el principio de su explicación. El margen y la separación son de 1rem.
+**Móvil:** una columna de hasta 36rem en el orden del documento: nombre, número, tablero y controles. Los controles van de lo que más ayuda a empezar la partida a lo que menos: «Sortear posición», el selector de vista con el botón de girar, el número de posición con las contiguas y copiar. A 390 × 664 px, el selector de vista se ve sin desplazarse y, al elegir un enroque, asoma debajo el principio de su explicación. El margen y la separación son de 1rem.
 
 **Escritorio** (desde 64rem de ancho): el tablero ocupa la primera columna y todo lo demás se apila en un panel de 22rem a la derecha, separado 4rem. El margen de la página es de 2,5rem.
 
@@ -211,7 +211,7 @@ Los controles son sobrios y firmes: al menos 2,75rem de alto (44px), contorno fi
 ### Buttons
 
 - **Secundario** (`.button`): transparente, con borde Costura y texto Tiza en negrita. Al pasar el ratón o pulsarlo, el fondo pasa a Fieltro en sombra.
-- **Principal** (`.button-primary`): fondo y borde Verde fieltro, con Tinta sobre fieltro. No cambia al pasar el ratón y baja a una opacidad de 0,85 al pulsarlo. Solo hay uno: «Sortear».
+- **Principal** (`.button-primary`): fondo y borde Verde fieltro, con Tinta sobre fieltro. No cambia al pasar el ratón y baja a una opacidad de 0,85 al pulsarlo. Solo hay uno: «Sortear posición».
 - **Contiguo** (`.button-step`): un botón secundario con el número de la posición a la que lleva, en cifras tabulares, y una flecha hacia su lado. Su nombre accesible es «Posición 93». No dice «Anterior», que se entendería como volver a la que se veía antes. Los dos van a los lados del campo de número.
 - **De icono** (`.button-icon`): cuadrado de 2,75rem, con el nombre accesible en `aria-label` y `title`. Solo se usa para girar el tablero.
 

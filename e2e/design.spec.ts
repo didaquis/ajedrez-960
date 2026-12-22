@@ -113,7 +113,7 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
   await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
   for (const name of [
     'Posición 517',
-    'Sortear',
+    'Sortear posición',
     'Posición 519',
     'Ver posición',
     'Girar el tablero',
@@ -138,7 +138,9 @@ test('en el móvil, el selector de enroque se ve sin desplazarse', async ({
   await page.goto('/518');
 
   await expect(page.getByRole('table')).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('button', { name: 'Sortear' })).toBeInViewport({
+  await expect(
+    page.getByRole('button', { name: 'Sortear posición' }),
+  ).toBeInViewport({
     ratio: 1,
   });
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
@@ -213,7 +215,7 @@ for (const { width, height } of [
     await expect(board).toBeInViewport({ ratio: 1 });
     for (const name of [
       'Posición 517',
-      'Sortear',
+      'Sortear posición',
       'Posición 519',
       'Ver posición',
     ]) {

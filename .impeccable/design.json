@@ -217,7 +217,7 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "La única acción principal de la pantalla: sortear una posición.",
-      "html": "<button class=\"ds-button-primary\" type=\"button\">Sortear</button>",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">Sortear posición</button>",
       "css": ".ds-button-primary { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); padding: var(--space-1) var(--space-3); font: var(--weight-strong) var(--text-body) / 1.5 var(--font); cursor: pointer; touch-action: manipulation; border-color: var(--accent); background: var(--accent); color: var(--on-accent); } .ds-button-primary:active { opacity: 0.85; } .ds-button-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
     },
     {
