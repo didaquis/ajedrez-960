@@ -25,7 +25,7 @@ function describeMovement({ king, rook }: Castling): string {
 
 function describeMustBeFree(files: readonly BoardFile[]): string {
   if (files.length === 0) {
-    return 'No hace falta que haya ninguna casilla libre.';
+    return 'No hace falta dejar libre ninguna casilla.';
   }
   const squares = listFormat.format(files.map(square));
   return files.length === 1
@@ -48,9 +48,9 @@ export const texts = {
   notFound: {
     pageTitle: 'Página no encontrada · Ajedrez 960',
     heading: 'Esta dirección no corresponde a ninguna posición',
-    validNumbers: 'Las posiciones van de la 0 a la 959.',
+    nextStep: 'Sortea una o escribe su número.',
   },
-  positionNumber: 'Número de posición',
+  positionNumber: 'Posición de 0 a 959',
   showPosition: 'Ver posición',
   invalidPositionNumber: 'Escribe un número entre 0 y 959',
   previousPosition: 'Anterior',
@@ -73,8 +73,7 @@ export const texts = {
     link: 'Enlace copiado',
     fen: 'FEN copiado',
   },
-  copyFailed:
-    'El navegador no permite copiar. Selecciona el texto y cópialo a mano.',
+  copyFailed: 'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
   viewPicker: 'Ver en el tablero',
   views: {
     initial: 'Inicial',
@@ -94,7 +93,7 @@ export const texts = {
       `La otra torre no se muestra: empieza en ${square(file)} y tiene que dejar libre esa casilla antes del enroque.`,
     hiddenPieces: 'Se ocultan las demás piezas para ver el enroque.',
     legend:
-      'Casillas: borde discontinuo, origen; borde continuo, destino. Flechas: línea continua, rey; línea discontinua, torre.',
+      'El borde discontinuo marca las casillas de origen y el continuo, las de destino. La flecha continua es la del rey y la discontinua, la de la torre.',
   },
   pieces: {
     white: {

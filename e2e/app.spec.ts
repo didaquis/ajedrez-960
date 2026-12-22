@@ -59,7 +59,7 @@ test('la licencia de las piezas se publica con la web', async ({ page }) => {
 test('elegir un número, avanzar, sortear y volver atrás', async ({ page }) => {
   await page.goto('/518');
 
-  const field = page.getByRole('textbox', { name: 'Número de posición' });
+  const field = page.getByRole('textbox', { name: 'Posición de 0 a 959' });
   await field.fill('958');
   await field.press('Enter');
   await expect(page).toHaveURL('/958');

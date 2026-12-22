@@ -25,7 +25,7 @@ export function NotFoundPage({ headingRef, onPick }: NotFoundPageProps) {
       <h2 className="not-found-heading" ref={headingRef} tabIndex={-1}>
         {texts.notFound.heading}
       </h2>
-      <p>{texts.notFound.validNumbers}</p>
+      <p>{texts.notFound.nextStep}</p>
       <button
         className="button button-primary"
         type="button"

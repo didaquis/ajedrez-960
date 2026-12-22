@@ -303,7 +303,7 @@ function choose(text: string) {
 }
 
 function numberField() {
-  return screen.getByRole('textbox', { name: 'Número de posición' });
+  return screen.getByRole('textbox', { name: 'Posición de 0 a 959' });
 }
 
 test.each([
@@ -510,7 +510,7 @@ test.each([
     '/3',
     'Enroque corto',
     'El rey y la torre intercambian sus casillas: el rey va de f1 a g1 y la torre de g1 a f1.',
-    'No hace falta que haya ninguna casilla libre.',
+    'No hace falta dejar libre ninguna casilla.',
   ],
 ])('%s, %s: describe el movimiento', (path, view, movement, mustBeFree) => {
   openAt(path);
@@ -735,7 +735,7 @@ test.each([
     press(button);
 
     const message = await screen.findByText(
-      'El navegador no permite copiar. Selecciona el texto y cópialo a mano.',
+      'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
     );
     expect(message.closest('[aria-live="polite"]')).not.toBeNull();
     const field = screen.getByRole<HTMLInputElement>('textbox', {
