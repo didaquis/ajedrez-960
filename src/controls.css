@@ -38,6 +38,24 @@
 
 .button-icon svg {
   width: 1.5rem;
+}
+
+/* El número de la posición contigua, con una flecha hacia su lado. */
+.button-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.button-step svg {
+  flex: none;
+  height: 1.5rem;
+}
+
+.button-icon svg,
+.button-step svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;

@@ -209,8 +209,8 @@
       "name": "Botón secundario",
       "kind": "button",
       "refersTo": "button",
-      "description": "Las demás acciones: anterior, siguiente, ver posición y copiar.",
-      "html": "<button class=\"ds-button\" type=\"button\">Siguiente</button>",
+      "description": "Las demás acciones: posiciones contiguas, ver posición y copiar.",
+      "html": "<button class=\"ds-button\" type=\"button\">Ver posición</button>",
       "css": ".ds-button { box-sizing: border-box; min-height: var(--control-height); border: 1px solid var(--outline); border-radius: var(--radius); background: transparent; color: var(--ink); padding: var(--space-1) var(--space-3); font: var(--weight-strong) var(--text-body) / 1.5 var(--font); cursor: pointer; touch-action: manipulation; } .ds-button:hover, .ds-button:active { background: var(--accent-soft); } .ds-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
     },
     {
