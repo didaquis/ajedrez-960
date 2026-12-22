@@ -14,12 +14,13 @@
   margin-left: calc(-1 * var(--coordinate-size));
 }
 
-@media (min-width: 64rem), (min-width: 50rem) and (max-height: 30rem) {
+@media (min-width: 64rem), (min-width: 40rem) and (max-height: 30rem) {
   .board {
     /* El ancho que dejan la segunda columna, su separación y los márgenes. */
     width: min(
-      100vw - var(--panel-width) - var(--space-6) - 2 * var(--space-5),
-      100svh - 2 * var(--space-5),
+      100vw - var(--panel-min-width) - var(--columns-gap) - 2 *
+        var(--columns-margin),
+      100svh - 2 * var(--columns-margin),
       48rem
     );
     max-width: none;

@@ -127,6 +127,42 @@ test('en una pantalla de escritorio el tablero y los controles se ven sin despla
   await expect(page.getByRole('group')).toBeInViewport({ ratio: 1 });
 });
 
+// Sin las barras del navegador ni, en un iPhone, los márgenes de la muesca.
+for (const { width, height } of [
+  { width: 640, height: 320 },
+  { width: 667, height: 331 },
+  { width: 734, height: 342 },
+  { width: 844, height: 390 },
+  { width: 932, height: 430 },
+]) {
+  test(`en un móvil en horizontal de ${String(width)} × ${String(height)} px el tablero se ve a la vez que los controles`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/518');
+
+    const board = page.getByRole('table');
+    await expect(board).toBeInViewport({ ratio: 1 });
+    for (const name of ['Anterior', 'Sortear', 'Siguiente', 'Ver posición']) {
+      await expect(page.getByRole('button', { name })).toBeInViewport({
+        ratio: 1,
+      });
+    }
+
+    // El panel es más alto que la pantalla: al recorrerlo, el tablero no se va.
+    for (const view of VIEWS) {
+      await page.getByRole('radio', { name: view }).check();
+      await page
+        .getByRole('button', { name: 'Copiar FEN' })
+        .scrollIntoViewIfNeeded();
+      await expect(board).toBeInViewport({ ratio: 1 });
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+}
+
 test('el tema es oscuro aunque el sistema pida el claro', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/518');

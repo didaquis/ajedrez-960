@@ -192,7 +192,7 @@
       },
       {
         "name": "two-columns-landscape",
-        "value": "(min-width: 50rem) and (max-height: 30rem)"
+        "value": "(min-width: 40rem) and (max-height: 30rem)"
       }
     ]
   },
