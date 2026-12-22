@@ -1,4 +1,11 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { App } from './App';
 
@@ -21,6 +28,7 @@ function press(button: string) {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 test('muestra el nombre de la aplicación como encabezado principal', () => {
@@ -577,4 +585,168 @@ test('girar el tablero conserva el enroque que se muestra y sus marcas', () => {
     'f1 destino',
     'e1 origen',
   ]);
+});
+
+const FEN_518 = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+/** Sustituye el portapapeles, que jsdom no tiene. */
+function stubClipboard(writeText: (text: string) => Promise<void>) {
+  const spy = vi.fn(writeText);
+  vi.stubGlobal(
+    'navigator',
+    Object.create(navigator, { clipboard: { value: { writeText: spy } } }),
+  );
+  return spy;
+}
+
+test('muestra la notación, pero no el FEN', () => {
+  openAt('/518');
+
+  expect(screen.getByText('RNBQKBNR')).toBeInTheDocument();
+  expect(document.body).not.toHaveTextContent(FEN_518);
+  expect(screen.queryByDisplayValue(FEN_518)).not.toBeInTheDocument();
+});
+
+test.each([
+  ['Copiar enlace', new URL('/518', window.origin).href, 'Enlace copiado'],
+  ['Copiar notación', 'RNBQKBNR', 'Notación copiada'],
+  ['Copiar FEN', FEN_518, 'FEN copiado'],
+])('«%s» copia «%s» y lo confirma', async (button, copied, confirmation) => {
+  const writeText = stubClipboard(() => Promise.resolve());
+  openAt('/518');
+  const liveRegions = document.querySelectorAll('[aria-live="polite"]');
+
+  press(button);
+
+  const message = await screen.findByText(confirmation);
+  // La región debe existir antes de recibir el texto para que se anuncie.
+  expect(Array.from(liveRegions)).toContain(
+    message.closest('[aria-live="polite"]'),
+  );
+  expect(writeText.mock.calls).toEqual([[copied]]);
+});
+
+test('viendo un enroque se copian los datos de la posición inicial', async () => {
+  const writeText = stubClipboard(() => Promise.resolve());
+  openAt('/518');
+  show('Enroque corto');
+
+  press('Copiar FEN');
+
+  expect(await screen.findByText('FEN copiado')).toBeInTheDocument();
+  expect(writeText).toHaveBeenCalledWith(FEN_518);
+  expect(screen.getByText('RNBQKBNR')).toBeInTheDocument();
+});
+
+test('un lector de pantalla vuelve a anunciar la confirmación si se copia lo mismo otra vez', async () => {
+  stubClipboard(() => Promise.resolve());
+  openAt('/518');
+  press('Copiar FEN');
+  const first = await screen.findByText('FEN copiado');
+
+  press('Copiar FEN');
+
+  // Solo se anuncia de nuevo si la confirmación se inserta otra vez en el documento.
+  await waitFor(() => {
+    expect(screen.getByText('FEN copiado')).not.toBe(first);
+  });
+});
+
+test('la confirmación desaparece al cambiar de posición', async () => {
+  stubClipboard(() => Promise.resolve());
+  openAt('/518');
+  press('Copiar FEN');
+  await screen.findByText('FEN copiado');
+
+  press('Siguiente');
+
+  expect(screen.queryByText('FEN copiado')).not.toBeInTheDocument();
+});
+
+test('si se cambia de posición antes de terminar de copiar, no se confirma en la nueva', async () => {
+  let finish = () => {};
+  stubClipboard(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  );
+  openAt('/518');
+  press('Copiar FEN');
+  press('Siguiente');
+
+  await act(async () => {
+    finish();
+    await Promise.resolve();
+  });
+
+  expect(screen.queryByText('FEN copiado')).not.toBeInTheDocument();
+});
+
+test.each([
+  ['Copiar enlace', 'Enlace', new URL('/518', window.origin).href],
+  ['Copiar notación', 'Notación', 'RNBQKBNR'],
+  ['Copiar FEN', 'FEN', FEN_518],
+])(
+  'si «%s» falla, avisa y deja el texto para seleccionarlo a mano',
+  async (button, label, text) => {
+    stubClipboard(() => Promise.reject(new Error('denied')));
+    openAt('/518');
+
+    press(button);
+
+    const message = await screen.findByText(
+      'El navegador no permite copiar. Selecciona el texto y cópialo a mano.',
+    );
+    expect(message.closest('[aria-live="polite"]')).not.toBeNull();
+    const field = screen.getByRole<HTMLInputElement>('textbox', {
+      name: label,
+    });
+    expect(field).toHaveValue(text);
+    expect(field).toHaveAttribute('readonly');
+
+    fireEvent.focus(field);
+    expect([field.selectionStart, field.selectionEnd]).toEqual([
+      0,
+      text.length,
+    ]);
+  },
+);
+
+test('avisa también si el navegador no tiene portapapeles', async () => {
+  // Pasa al abrir la web sin HTTPS.
+  vi.stubGlobal(
+    'navigator',
+    Object.create(navigator, { clipboard: { value: undefined } }),
+  );
+  openAt('/518');
+
+  press('Copiar FEN');
+
+  expect(await screen.findByRole('textbox', { name: 'FEN' })).toHaveValue(
+    FEN_518,
+  );
+});
+
+test('una copia que termina tarde no borra la confirmación de otra posterior', async () => {
+  let finishFirst = () => {};
+  const writeText = stubClipboard(() => Promise.resolve());
+  writeText.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        finishFirst = resolve;
+      }),
+  );
+  openAt('/518');
+  press('Copiar FEN');
+  press('Siguiente');
+  press('Copiar enlace');
+  await screen.findByText('Enlace copiado');
+
+  await act(async () => {
+    finishFirst();
+    await Promise.resolve();
+  });
+
+  expect(screen.getByText('Enlace copiado')).toBeInTheDocument();
 });

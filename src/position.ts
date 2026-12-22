@@ -64,6 +64,19 @@ export function firstRankOf(positionNumber: number): readonly FirstRankPiece[] {
   return rank;
 }
 
+/** Notación de la posición, p. ej. «RNBQKBNR». */
+export function notationOf(positionNumber: number): string {
+  return firstRankOf(positionNumber).join('');
+}
+
+/** FEN de la posición inicial: mueven las blancas y nadie ha enrocado. */
+export function fenOf(positionNumber: number): string {
+  const white = notationOf(positionNumber);
+  // En el FEN, las piezas negras van en minúscula.
+  const black = white.toLowerCase();
+  return `${black}/pppppppp/8/8/8/8/PPPPPPPP/${white} w KQkq - 0 1`;
+}
+
 export function randomPositionNumber(): number {
   return Math.floor(Math.random() * POSITION_COUNT);
 }

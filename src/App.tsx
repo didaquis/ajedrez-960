@@ -7,6 +7,7 @@ import { castlingOf } from './castling';
 import { CastlingDescription } from './CastlingDescription';
 import { FlipButton } from './FlipButton';
 import type { Color } from './position';
+import { PositionData } from './PositionData';
 import { PositionPicker } from './PositionPicker';
 import { texts } from './texts';
 import { useBoardView } from './use-board-view';
@@ -52,6 +53,7 @@ export function App() {
             </div>
             <CastlingDescription castling={castling} />
           </div>
+          <PositionData positionNumber={positionNumber} />
         </div>
       </main>
       <footer className="credits">

@@ -50,6 +50,23 @@ export const texts = {
     white: 'Tablero visto desde las blancas',
     black: 'Tablero visto desde las negras',
   },
+  dataNames: {
+    link: 'Enlace',
+    notation: 'Notación',
+    fen: 'FEN',
+  },
+  copy: {
+    link: 'Copiar enlace',
+    notation: 'Copiar notación',
+    fen: 'Copiar FEN',
+  },
+  copied: {
+    link: 'Enlace copiado',
+    notation: 'Notación copiada',
+    fen: 'FEN copiado',
+  },
+  copyFailed:
+    'El navegador no permite copiar. Selecciona el texto y cópialo a mano.',
   viewPicker: 'Ver en el tablero',
   views: {
     initial: 'Inicial',

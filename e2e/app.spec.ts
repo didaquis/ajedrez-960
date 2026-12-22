@@ -107,3 +107,23 @@ test('girar el tablero con el teclado y mantenerlo al cambiar de posición', asy
     page.getByRole('table', { name: 'Tablero visto desde las blancas' }),
   ).toBeVisible();
 });
+
+test('copiar el enlace, la notación y el FEN', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/518');
+  const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
+
+  await page.getByRole('button', { name: 'Copiar enlace' }).click();
+  await expect(page.getByText('Enlace copiado')).toBeVisible();
+  expect(await clipboard()).toBe(page.url());
+
+  await page.getByRole('button', { name: 'Copiar notación' }).click();
+  await expect(page.getByText('Notación copiada')).toBeVisible();
+  expect(await clipboard()).toBe('RNBQKBNR');
+
+  await page.getByRole('button', { name: 'Copiar FEN' }).click();
+  await expect(page.getByText('FEN copiado')).toBeVisible();
+  expect(await clipboard()).toBe(
+    'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+  );
+});
