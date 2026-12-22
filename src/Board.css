@@ -4,6 +4,8 @@
  */
 .board {
   --coordinate-size: var(--space-3);
+  /* La misma separación que los números: el alto del texto y `--space-1`. */
+  --files-height: calc(var(--text-small) + var(--space-1));
 
   position: relative;
   /* Los `z-index` de dentro solo cuentan dentro. */
@@ -17,13 +19,14 @@
 @media (min-width: 64rem), (min-width: 40rem) and (max-height: 30rem) {
   .board {
     /*
-     * El ancho que dejan la segunda columna, su separación y los márgenes. Las
-     * letras hacen el tablero `--space-2` más alto que ancho.
+     * El ancho que dejan la segunda columna, su separación y los márgenes. El
+     * alto del tablero cambia el margen de los números por la fila de letras.
      */
     width: min(
       100vw - var(--panel-min-width) - var(--columns-gap) - 2 *
         var(--columns-margin),
-      100svh - 2 * var(--columns-margin) - var(--space-2),
+      100svh - 2 * var(--columns-margin) + var(--coordinate-size) -
+        var(--files-height),
       48rem
     );
     max-width: none;
@@ -55,7 +58,7 @@
 }
 
 .board thead th {
-  height: var(--space-4);
+  height: var(--files-height);
   vertical-align: bottom;
 }
 
