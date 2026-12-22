@@ -9,9 +9,18 @@ import {
 const allNumbers = Array.from({ length: 960 }, (_, number) => number);
 const allFirstRanks = allNumbers.map((number) => firstRankOf(number).join(''));
 
+// Una por cada forma de colocar los caballos, según la tabla publicada en
+// https://en.wikipedia.org/wiki/Chess960_numbering_scheme
 test.each([
   [0, 'BBQNNRKR'],
+  [128, 'BBNRQNKR'],
+  [208, 'BBNQRKNR'],
+  [336, 'BBNRKQRN'],
+  [464, 'BBRNNKRQ'],
   [518, 'RNBQKBNR'],
+  [640, 'BBRNKRQN'],
+  [672, 'BBQRKNNR'],
+  [800, 'BBRKQNRN'],
   [959, 'RKRNNQBB'],
 ])('la posición %i es %s', (number, firstRank) => {
   expect(firstRankOf(number).join('')).toBe(firstRank);
